@@ -20,7 +20,8 @@ New-Item -ItemType Directory -Path $testRoot | Out-Null
 $results = New-Object System.Collections.Generic.List[object]
 $savedEnv = @{}
 foreach ($name in 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'TEMP', 'TMP', 'ProgramData', 'CODEX_HOME', 'PATH') { $savedEnv[$name] = [Environment]::GetEnvironmentVariable($name) }
-$appId = 'Abduljalil.abduljalil-mcp.Test.' + [guid]::NewGuid().ToString('N')
+# Inno Setup hashes the registry key name of a long AppId, so keep this one short.
+$appId = 'Abduljalil.abduljalil-mcp.Test.' + [guid]::NewGuid().ToString('N').Substring(0, 16)
 $installedApps = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\${appId}_is1"
 $year = $Product.PackedYears[0]
 
