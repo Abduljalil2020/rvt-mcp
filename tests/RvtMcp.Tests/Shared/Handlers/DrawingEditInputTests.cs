@@ -39,6 +39,14 @@ namespace RvtMcp.Tests
         }
 
         [Theory]
+        [InlineData(500, 3900, 600, 2200)]
+        [InlineData(0, 80, 40, 40)]
+        public void Tag_heights_to_try_are_inside_the_room(double bottom, double top, double first, double second)
+        {
+            Assert.Equal(new[] { first, second }, TagMoveRequest.HeightsInside(bottom, top));
+        }
+
+        [Theory]
         [InlineData("center", 20, 15)]
         [InlineData("TOP_LEFT", 10, 20)]
         [InlineData("top_right", 30, 20)]

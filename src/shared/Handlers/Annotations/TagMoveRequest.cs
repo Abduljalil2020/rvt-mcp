@@ -51,6 +51,13 @@ namespace RvtMcp.Plugin.Handlers
             return null;
         }
 
+        /// <summary>Heights to try for a point that must be inside a room: just above its floor, then its middle.</summary>
+        public static double[] HeightsInside(double bottomMm, double topMm)
+        {
+            var middle = (bottomMm + topMm) / 2;
+            return new[] { System.Math.Min(bottomMm + 100, middle), middle };
+        }
+
         private static string ParseOne(JToken token, out TagMoveRequest move)
         {
             move = null;
