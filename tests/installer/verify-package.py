@@ -151,7 +151,7 @@ def main():
                 assert inner.testzip() is None
                 for name in inner.namelist():
                     safe_path(name)
-                for required in ("AbduljalilMcp.Plugin.dll", f"RvtMcp.R{plugin['year']-2000}.addin",
+                for required in ("AbduljalilMcp.Plugin.dll", f"AbduljalilMcp.R{plugin['year']-2000}.addin",
                                  "e_sqlite3.dll", "runtimes/win-x64/native/e_sqlite3.dll"):
                     assert required in inner.namelist(), (plugin["year"], required)
                 plugin_hashes[str(plugin["year"])] = digest(inner.read("AbduljalilMcp.Plugin.dll"))
