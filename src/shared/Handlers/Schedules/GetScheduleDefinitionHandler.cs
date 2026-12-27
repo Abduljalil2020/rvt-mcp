@@ -255,6 +255,7 @@ namespace RvtMcp.Plugin.Handlers
                     formula = formula,
                     combinedSegments = combinedSegments.ToArray(),
                     specTypeId = specTypeId,
+                    format = ScheduleFieldFormat.Read(field),
                     hidden = hidden,
                     columnWidth = columnWidthMm,
                     isTotal = isTotal,

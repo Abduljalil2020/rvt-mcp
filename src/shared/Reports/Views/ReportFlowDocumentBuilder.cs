@@ -10,6 +10,7 @@ using System.Windows.Input;
 using RvtMcp.Plugin.Localization;
 using RvtMcp.Plugin.Reports.Model;
 using RvtMcp.Plugin.Reports.Presentation;
+using RvtMcp.Plugin.Views;
 
 namespace RvtMcp.Plugin.Reports.Views
 {
@@ -137,6 +138,7 @@ namespace RvtMcp.Plugin.Reports.Views
                     };
                     if (block.Level >= 3) heading.Foreground = p.TextSecondary;
                     AddInlines(heading.Inlines, block.Inlines, links, p);
+                    FollowText(heading);
                     return heading;
                 }
                 case MarkdownBlockKind.List:
@@ -146,6 +148,7 @@ namespace RvtMcp.Plugin.Reports.Views
                     var code = new Paragraph
                     {
                         FontFamily = ReportsStyles.Mono, FontSize = 11.5, Background = p.CodeBackground,
+                        FlowDirection = FlowDirection.LeftToRight,
                         BorderBrush = p.CodeBorder, BorderThickness = new Thickness(1),
                         Padding = new Thickness(8, 6, 8, 6), Margin = new Thickness(0, 0, 0, 8)
                     };
@@ -167,6 +170,7 @@ namespace RvtMcp.Plugin.Reports.Views
                 {
                     var paragraph = new Paragraph { Margin = new Thickness(0, 0, 0, 8) };
                     AddInlines(paragraph.Inlines, block.Inlines, links, p);
+                    FollowText(paragraph);
                     return paragraph;
                 }
             }
@@ -196,8 +200,12 @@ namespace RvtMcp.Plugin.Reports.Views
                 AddInlines(paragraph.Inlines, item.Inlines, links, p);
                 list.ListItems.Add(new ListItem(paragraph) { Margin = new Thickness(0, 2, 0, 2) });
             }
+            FollowText(root);
             return root;
         }
+
+        private static void FollowText(Block block) =>
+            block.FlowDirection = UiDirection.ForText(new TextRange(block.ContentStart, block.ContentEnd).Text);
 
         /// <summary>An ordered list starts at its first number; a number that is not an int ≥ 1 is written as a prefix.</summary>
         private static List NewList(MarkdownListItem first)
@@ -275,6 +283,7 @@ namespace RvtMcp.Plugin.Reports.Views
                 }
                 group.Rows.Add(row);
             }
+            FollowText(table);
             return table;
         }
 
@@ -307,7 +316,8 @@ namespace RvtMcp.Plugin.Reports.Views
                     }
                     case MarkdownInlineKind.Code:
                         frame.Target.Add(Styled(new Run(inline.Text ?? "")
-                            { FontFamily = ReportsStyles.Mono, FontSize = 11.5, Background = p.CodeBackground }, frame));
+                            { FontFamily = ReportsStyles.Mono, FontSize = 11.5, Background = p.CodeBackground,
+                                FlowDirection = FlowDirection.LeftToRight }, frame));
                         break;
                     case MarkdownInlineKind.LineBreak:
                         frame.Target.Add(new LineBreak());

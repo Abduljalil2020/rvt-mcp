@@ -38,9 +38,9 @@ namespace RvtMcp.Plugin.Reports.Storage
     /// </summary>
     public static class ReportShareFile
     {
-        public const string Format = "bimwright-report";
+        public const string Format = "abduljalil-report";
         public const int FormatVersion = 1;
-        public const string Product = "rvt-mcp";
+        public const string Product = "abduljalil-mcp";
         public const string Extension = ".bwreport";
         public const long MaxBytes = 2L * 1024 * 1024;
         public const int SharedByLength = 80;
@@ -52,7 +52,7 @@ namespace RvtMcp.Plugin.Reports.Storage
 
         private static readonly Dictionary<string, string> Hosts = new Dictionary<string, string>(StringComparer.Ordinal)
         {
-            ["rvt-mcp"] = "Revit", ["dwg-mcp"] = "AutoCAD", ["nwd-mcp"] = "Navisworks", ["ipt-mcp"] = "Inventor"
+            ["abduljalil-mcp"] = "Revit", ["dwg-mcp"] = "AutoCAD", ["nwd-mcp"] = "Navisworks", ["ipt-mcp"] = "Inventor"
         };
 
         private static readonly HashSet<string> ReservedNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase)

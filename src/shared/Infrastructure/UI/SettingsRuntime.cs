@@ -72,7 +72,7 @@ namespace RvtMcp.Plugin.Infrastructure.UI
                 {
                     LocaleRequested = language, LocaleEffective = L.Locale,
                     LocaleSource = IsLanguageWriteDisabled ? InvariantLanguageText.SourceEnvironmentOverride
-                        : (_snapshot.UiLanguage == null ? InvariantLanguageText.AutoOption : InvariantLanguageText.SourceSavedSetting),
+                        : (_snapshot.UiLanguage == null ? InvariantLanguageText.SourceDefault : InvariantLanguageText.SourceSavedSetting),
                     RevitYear = AuthToken.RevitVersion ?? "-", TransportKind = TransportKind,
                     ReadAtUtc = DateTimeOffset.UtcNow,
                 },
@@ -119,7 +119,7 @@ namespace RvtMcp.Plugin.Infrastructure.UI
             }
             if (blocked)
             {
-                var message = SettingsText.Text("security.warningPolicy.environmentOverride", "BIMWRIGHT_WARNING_POLICY overrides the saved setting in this Revit process.");
+                var message = SettingsText.Text("security.warningPolicy.environmentOverride", "ABDULJALIL_WARNING_POLICY overrides the saved setting in this Revit process.");
                 report.Failed.Add(message);
                 report.FieldErrors["warningPolicy"] = message;
             }

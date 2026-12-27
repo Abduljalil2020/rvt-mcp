@@ -10,7 +10,7 @@ namespace RvtMcp.Server
 {
     /// <summary>
     /// Snapshot of a Revit plugin advertising itself via a discovery file in
-    /// %LOCALAPPDATA%\Bimwright\rvt-mcp\revit-YYYY.json.
+    /// %LOCALAPPDATA%\Abduljalil\abduljalil-mcp\revit-YYYY.json.
     /// </summary>
     internal sealed class DiscoveredRevit
     {
@@ -42,7 +42,7 @@ namespace RvtMcp.Server
         {
             return DiscoveryDirOverride ?? Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "Bimwright", "rvt-mcp");
+                "Abduljalil", "abduljalil-mcp");
         }
 
         public static string DiscoveryFileName(string year)

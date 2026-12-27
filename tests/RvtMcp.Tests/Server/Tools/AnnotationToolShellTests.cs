@@ -23,6 +23,8 @@ namespace RvtMcp.Tests
             "revit_find_undimensioned_elements",
             "revit_find_untagged_elements",
             "revit_list_keynotes",
+            "revit_move_tags",
+            "revit_set_grid_bubble_elbow",
             "revit_tag_all_by_category",
             "revit_tag_all_rooms",
             "revit_tag_all_walls",
@@ -133,6 +135,29 @@ namespace RvtMcp.Tests
             Assert.Equal(50, json.Value<double>("end_y"));
             Assert.Equal(7, json.Value<long>("view_id"));
             Assert.Equal(9, json.Value<long>("line_style_id"));
+        }
+
+        [Fact]
+        public async Task Move_tags_sends_the_parsed_array()
+        {
+            var sent = await Capture.Send(() => AnnotationTools.MoveTags("[{\"tag_id\":5,\"dx_mm\":600}]"));
+
+            Assert.Equal("move_tags", sent.Command);
+            Assert.Equal(5, sent.Json()["moves"]![0]!.Value<long>("tag_id"));
+            Assert.False(sent.Json().Value<bool>("dry_run"));
+        }
+
+        [Fact]
+        public async Task Grid_bubble_elbow_sends_the_paper_offset()
+        {
+            var sent = await Capture.Send(() => AnnotationTools.SetGridBubbleElbow(-8, gridName: "C", viewId: 7));
+
+            Assert.Equal("set_grid_bubble_elbow", sent.Command);
+            var json = sent.Json();
+            Assert.Equal(-8, json.Value<double>("offset_mm"));
+            Assert.Equal("C", json.Value<string>("grid_name"));
+            Assert.Equal(7, json.Value<long>("view_id"));
+            Assert.Equal("visible", json.Value<string>("end"));
         }
 
         [Fact]

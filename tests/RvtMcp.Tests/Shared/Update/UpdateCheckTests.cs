@@ -22,7 +22,7 @@ namespace RvtMcp.Tests
         private static string Release(string tag, bool prerelease = false, bool draft = false, string body = null) =>
             "{\"tag_name\":\"" + tag + "\",\"prerelease\":" + (prerelease ? "true" : "false") +
             ",\"draft\":" + (draft ? "true" : "false") +
-            ",\"html_url\":\"https://github.com/bimwright/rvt-mcp/releases/tag/" + tag + "\"" +
+            ",\"html_url\":\"https://github.com/abduljalil2020/rvt-mcp/releases/tag/" + tag + "\"" +
             (body == null ? "" : ",\"body\":" + Newtonsoft.Json.JsonConvert.SerializeObject(body)) + "}";
 
         [Theory]
@@ -111,11 +111,11 @@ namespace RvtMcp.Tests
         [Fact]
         public void Agent_prompt_names_both_versions_and_the_release_page()
         {
-            var info = new UpdateInfo { CurrentVersion = "v0.8.2", LatestVersion = "v0.9.0", ReleaseUrl = "https://github.com/bimwright/rvt-mcp/releases/tag/v0.9.0" };
+            var info = new UpdateInfo { CurrentVersion = "v0.8.2", LatestVersion = "v0.9.0", ReleaseUrl = "https://github.com/abduljalil2020/rvt-mcp/releases/tag/v0.9.0" };
             var prompt = UpdateNoticeText.BuildAgentPrompt(info);
             Assert.Contains("v0.8.2", prompt);
             Assert.Contains("v0.9.0", prompt);
-            Assert.Contains("RvtMcp.Setup-v0.9.0-win-x64.zip", prompt);
+            Assert.Contains("AbduljalilMcp.Setup-v0.9.0-win-x64.zip", prompt);
             Assert.DoesNotContain("vv0.9.0", prompt);
             Assert.Contains(info.ReleaseUrl, prompt);
         }
@@ -123,7 +123,7 @@ namespace RvtMcp.Tests
         [Fact]
         public async Task Release_notes_are_formatted_cached_and_trimmed_before_distribution()
         {
-            var body = "Summary of **changes**.\n\n### Fixed\n- Fix [#71](https://github.com/bimwright/rvt-mcp/issues/71): `CLIENT_SANDBOXED`.\n\n### Distribution\nSetup ZIP details.\n\nSource commit: abc123.";
+            var body = "Summary of **changes**.\n\n### Fixed\n- Fix [#71](https://github.com/abduljalil2020/rvt-mcp/issues/71): `CLIENT_SANDBOXED`.\n\n### Distribution\nSetup ZIP details.\n\nSource commit: abc123.";
             var now = new DateTime(2026, 11, 26, 12, 0, 0, DateTimeKind.Utc);
             var info = await UpdateChecker.CheckAsync("2.5.1", StatePath, _ => Task.FromResult(Release("v2.5.2", body: body)), now);
 
@@ -175,7 +175,7 @@ namespace RvtMcp.Tests
         public void Composed_instructions_lead_with_the_notice_and_stay_under_the_cap()
         {
             var baseText = "keywords paragraph\n\n" + string.Join("\n", new string[40].Select((_, i) => "- toolset" + i + ": tool_a, tool_b"));
-            var notice = "rvt-mcp v0.9.0 is available (running v0.8.2).";
+            var notice = "abduljalil-mcp v0.9.0 is available (running v0.8.2).";
             var text = UpdateNoticeText.ComposeInstructions(baseText, notice, 512);
             Assert.StartsWith("UPDATE: " + notice, text);
             Assert.True(Encoding.UTF8.GetByteCount(text) <= 512);

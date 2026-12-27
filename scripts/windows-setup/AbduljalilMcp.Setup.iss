@@ -1,4 +1,4 @@
-; Windows Setup (.exe) for rvt-mcp. Build it with scripts/package-windows-setup.ps1.
+; Windows Setup (.exe) for abduljalil-mcp. Build it with scripts/package-windows-setup.ps1.
 ;
 ; The wizard is a front end for the files of the client setup ZIP: install.ps1
 ; does every install step and uninstall-all.ps1 every removal step
@@ -12,16 +12,16 @@
 #if Ver < EncodeVer(6, 5, 2)
   #error Inno Setup 6.5.2 or later is needed for the .png images
 #endif
-#define Product "rvt-mcp"
-#define Repo "https://github.com/bimwright/rvt-mcp"
+#define Product "Abduljalil MCP"
+#define Repo "https://github.com/abduljalil2020/rvt-mcp"
 
 [Setup]
 AppId={#AppId}
 AppName={#Product}
 AppVersion={#Version}
 AppVerName={#Product} {#Version}
-AppPublisher=BIMwright
-AppPublisherURL=https://bimwright.dev
+AppPublisher=Abduljalil
+AppPublisherURL=https://github.com/abduljalil2020/rvt-mcp
 AppSupportURL={#Repo}/issues
 VersionInfoVersion={#NumericVersion}
 VersionInfoProductTextVersion={#Version}
@@ -40,13 +40,13 @@ MinVersion=10.0
 CloseApplications=no
 RestartApplications=no
 UninstallDisplayName={#Product} (Revit MCP gateway)
-UninstallDisplayIcon={app}\rvt-mcp.ico
+UninstallDisplayIcon={app}\abduljalil-mcp.ico
 SetupLogging=yes
 UninstallLogging=yes
 WizardStyle=modern
 WizardImageFile=welcome.png
-WizardSmallImageFile=rvt-mcp.png
-SetupIconFile=rvt-mcp.ico
+WizardSmallImageFile=abduljalil-mcp.png
+SetupIconFile=abduljalil-mcp.ico
 Compression=lzma2/max
 SolidCompression=yes
 OutputDir={#OutputDir}
@@ -59,7 +59,7 @@ Source: "{#Stage}\install.ps1"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Stage}\install-contract.ps1"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Stage}\uninstall-all.ps1"; DestDir: "{app}"; Flags: ignoreversion
 Source: "setup-bridge.ps1"; DestDir: "{app}"; Flags: ignoreversion
-Source: "rvt-mcp.ico"; DestDir: "{app}"; Flags: ignoreversion
+Source: "abduljalil-mcp.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [UninstallDelete]
 ; Empty only after "delete my data as well", or when there was no data.
@@ -70,9 +70,9 @@ Type: dirifempty; Name: "{app}\.."
 WelcomeLabel1=Connect your AI app to Revit
 WelcomeLabel2=This installs [name/ver] for your Windows account. It needs no administrator rights.%n%nSave your work and close Revit before you continue. AI apps can stay open; restart them afterwards.%n%nNext, Setup checks which Revit versions and AI apps this PC has. Nothing changes until you click Install.
 ReadyLabel1=Check the plan below. Nothing has changed on this PC yet.
-ConfirmUninstall=Remove %1?%n%nThis removes the add-in from every Revit version, the server, and the rvt-mcp entry in your AI apps. Close Revit first.
+ConfirmUninstall=Remove %1?%n%nThis removes the add-in from every Revit version, the server, and the abduljalil-mcp entry in your AI apps. Close Revit first.
 ; Also shown after "Leave them and finish", so it does not claim that everything is gone.
-UninstalledAll=The uninstaller has finished. Restart the AI apps that used rvt-mcp.
+UninstalledAll=The uninstaller has finished. Restart the AI apps that used abduljalil-mcp.
 
 [Code]
 var
@@ -88,7 +88,7 @@ begin
   Result := GetEnv('LOCALAPPDATA');
   if Result = '' then
     Result := ExpandConstant('{localappdata}');
-  Result := Result + '\Bimwright\rvt-mcp\setup';
+  Result := Result + '\Abduljalil\abduljalil-mcp\setup';
 end;
 
 { --- setup-bridge.ps1 ------------------------------------------------------ }
@@ -214,7 +214,7 @@ begin
     Action := Fact('years', 'action' + IntToStr(I));
     Text := 'Revit ' + Years[I];
     if (Action = 'updated') or (Action = 'refreshed') or (Action = 'unchanged') then
-      Text := Text + '  (has rvt-mcp; tick to update)'
+      Text := Text + '  (has abduljalil-mcp; tick to update)'
     else if Action = 'dropped' then
       Text := Text + '  (not in this release, stays as it is)'
     else if Action = 'blocked' then
@@ -227,7 +227,7 @@ begin
   if GetArrayLength(Years) = 0 then
     SetIntro(YearsPage, 'Setup found no Revit 2022-2027 on this PC. Install Revit, then click Back and Next to check again.')
   else
-    SetIntro(YearsPage, 'Choose where to add or update rvt-mcp, then click Next. A version you leave unticked stays as it is.');
+    SetIntro(YearsPage, 'Choose where to add or update abduljalil-mcp, then click Next. A version you leave unticked stays as it is.');
 end;
 
 procedure FillClients;
@@ -255,11 +255,11 @@ begin
     if State = 'connected' then
       Text := Text + '  (already connected)'
     else if State = 'old' then
-      Text := Text + '  (starts an older rvt-mcp; tick to update)'
+      Text := Text + '  (starts an older abduljalil-mcp; tick to update)'
     else if State = 'link' then
       Text := Text + '  (you finish this one with a link on the last page)'
     else if State = 'custom' then
-      Text := Text + '  (has its own rvt-mcp setting; Setup leaves it as it is)'
+      Text := Text + '  (has its own abduljalil-mcp setting; Setup leaves it as it is)'
     else if State = 'unusable' then
       Text := Text + '  (' + Fact('clients', 'reason' + IntToStr(I)) + ')';
     ClientsPage.Add(Text);
@@ -278,7 +278,7 @@ end;
 procedure InitializeWizard;
 begin
   YearsPage := CreateInputOptionPage(wpWelcome, 'Revit versions', 'Setup checked this PC for Revit 2022-2027.', ' ', False, True);
-  ClientsPage := CreateInputOptionPage(YearsPage.ID, 'AI apps', 'Choose which AI apps may start rvt-mcp.', ' ', False, True);
+  ClientsPage := CreateInputOptionPage(YearsPage.ID, 'AI apps', 'Choose which AI apps may start abduljalil-mcp.', ' ', False, True);
   BusyPage := CreateOutputMarqueeProgressPage('Please wait', 'This can take a minute.');
 end;
 
@@ -315,7 +315,7 @@ var
   Code: Integer;
 begin
   repeat
-    Code := RunInstaller('Install', Choices, 'Installing rvt-mcp {#Version}...');
+    Code := RunInstaller('Install', Choices, 'Installing abduljalil-mcp {#Version}...');
     { 40: installed, but an AI app could not be connected; the last page names it. }
     Result := (Code = 0) or (Code = 40);
     if Code <> 10 then
@@ -353,9 +353,9 @@ begin
     Result := Result + 'Please note:' + NewLine + Text + NewLine;
   Text := Fact('result', 'installed');
   if Text <> '' then
-    Result := Result + 'Update rvt-mcp ' + Text + ' to {#Version}' + NewLine
+    Result := Result + 'Update abduljalil-mcp ' + Text + ' to {#Version}' + NewLine
   else
-    Result := Result + 'Install rvt-mcp {#Version}' + NewLine;
+    Result := Result + 'Install abduljalil-mcp {#Version}' + NewLine;
   Result := Result + NewLine + 'Revit add-in:' + NewLine;
   { From the preview, so the page shows what install.ps1 will do with each version. }
   for I := 0 to FactCount('years') - 1 do begin
@@ -375,7 +375,7 @@ begin
       Text := Text + Space + ClientNames[I] + NewLine;
   if Text = '' then
     Text := Space + 'None; no AI app setting changes' + NewLine;
-  Result := Result + Text + NewLine + 'Your rvt-mcp settings and history are kept.';
+  Result := Result + Text + NewLine + 'Your abduljalil-mcp settings and history are kept.';
 end;
 
 procedure OpenLink(Sender: TObject);
@@ -410,7 +410,7 @@ begin
   if CurPageID <> wpFinished then
     exit;
   { "Installed" is all Setup can vouch for; the steps below are what is left. }
-  WizardForm.FinishedHeadingLabel.Caption := 'rvt-mcp {#Version} is installed';
+  WizardForm.FinishedHeadingLabel.Caption := 'abduljalil-mcp {#Version} is installed';
   Text := '';
   for I := 0 to FactCount('clients') - 1 do
     if Fact('clients', 'action' + IntToStr(I)) = 'failed' then
@@ -454,11 +454,11 @@ begin
     exit;
   end;
   Result := False;
-  case TaskDialogMsgBox('Keep your rvt-mcp settings and history?',
-    'Keep them if you may install rvt-mcp again. They include your settings, change history, reports and baked tools.',
+  case TaskDialogMsgBox('Keep your abduljalil-mcp settings and history?',
+    'Keep them if you may install abduljalil-mcp again. They include your settings, change history, reports and baked tools.',
     mbConfirmation, MB_YESNOCANCEL, ['Keep them', 'Delete them as well'], 0) of
     IDNO:
-      if MsgBox('Delete your rvt-mcp settings, change history, reports and baked tools for good? Your Revit models are not touched.',
+      if MsgBox('Delete your abduljalil-mcp settings, change history, reports and baked tools for good? Your Revit models are not touched.',
           mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES then
         Result := True
       else
@@ -483,7 +483,7 @@ begin
   for I := 0 to GetArrayLength(Names) - 1 do begin
     Name := Names[I];
     if not CopyFile(ExpandConstant('{app}\') + Name, Engine + '\' + Name, False) then
-      RaiseException('Cannot read ' + ExpandConstant('{app}\') + Name + '. Run the rvt-mcp Setup again, then uninstall.');
+      RaiseException('Cannot read ' + ExpandConstant('{app}\') + Name + '. Run the abduljalil-mcp Setup again, then uninstall.');
   end;
   while True do begin
     Code := RunBridge(Engine + '\setup-bridge.ps1', Engine, 'Uninstall', Extra);
@@ -500,7 +500,7 @@ begin
       case SuppressibleTaskDialogMsgBox('Some parts could not be removed',
         'Close the programs that use them, such as your AI apps, then click Try again.' + #13#10#13#10 + Kept,
         mbError, MB_YESNOCANCEL, ['Try again', 'Leave them and finish' + #13#10 +
-        'They stay on this PC, and rvt-mcp is no longer listed in Installed apps.'], 0, IDCANCEL) of
+        'They stay on this PC, and abduljalil-mcp is no longer listed in Installed apps.'], 0, IDCANCEL) of
         IDNO: exit;
         IDCANCEL: Abort;
       end;

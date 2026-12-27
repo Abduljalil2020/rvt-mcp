@@ -46,9 +46,9 @@ internal sealed class ToastPreview : Window
 
     private readonly string[] _identities =
     {
-        "rvt-mcp 2027 · Claude",
-        "rvt-mcp 2024 · Codex",
-        "rvt-mcp 2022 · Antigravity"
+        "abduljalil-mcp 2027 · Claude",
+        "abduljalil-mcp 2024 · Codex",
+        "abduljalil-mcp 2022 · Antigravity"
     };
 
     private readonly (string Name, bool Success, int? CaptureKind, bool IsReport)[] _commands =
@@ -102,7 +102,7 @@ internal sealed class ToastPreview : Window
                 Log("Settings gear clicked on toast footer -> focused preview controls.");
             });
 
-        Title = "rvt-mcp — Interactive Toast Sandbox";
+        Title = "abduljalil-mcp — Interactive Toast Sandbox";
         Width = 720;
         Height = 680;
         MinWidth = 640;
@@ -118,7 +118,7 @@ internal sealed class ToastPreview : Window
 
         panel.Children.Add(new TextBlock
         {
-            Text = "rvt-mcp Interactive Toast Sandbox",
+            Text = "abduljalil-mcp Interactive Toast Sandbox",
             FontSize = 20,
             FontWeight = FontWeights.SemiBold
         });
@@ -256,7 +256,7 @@ internal sealed class ToastPreview : Window
             StopSequence();
             _manager.DismissAllImmediate();
             _activity.Reset();
-            _activity.ShowStatus("Agent connected", "rvt-mcp 2027 is ready (simulated)", 60);
+            _activity.ShowStatus("Agent connected", "abduljalil-mcp 2027 is ready (simulated)", 60);
             _manager.Render();
             Log("Showed status card (try dragging it while firing +1 Success to test deferred CardId switch).");
         });

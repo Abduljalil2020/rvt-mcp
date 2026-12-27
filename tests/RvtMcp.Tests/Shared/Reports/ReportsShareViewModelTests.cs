@@ -49,7 +49,7 @@ namespace RvtMcp.Tests.Shared.Reports
                 ReportId = id, TaskId = "task-" + id, Summary = id, Outcome = "completed", CreatedUtc = "2026-10-28T09:00:00Z",
                 Source = new ReportSource { HostYear = 2024 },
                 Documents = { new ReportDocument { Ref = "d0", Title = matchName + "_jdoe", MatchName = matchName } },
-                Share = new ReportShare { SourceProduct = "rvt-mcp", SourceReportId = "source-" + id, SharedBy = "Nguyen Van A",
+                Share = new ReportShare { SourceProduct = "abduljalil-mcp", SourceReportId = "source-" + id, SharedBy = "Nguyen Van A",
                     SharedNote = "Check level 3", ImportedUtc = importedUtc }
             };
             if (withLink)
@@ -317,7 +317,7 @@ namespace RvtMcp.Tests.Shared.Reports
         public async Task Copy_prompt_names_the_skill_and_the_imported_file()
         {
             var runtime = new FakeReportsRuntime { Reports = new[] { Imported("imp", "MEP_TowerA") } };
-            runtime.ImportedFiles["imp"] = @"C:\Users\someone\AppData\Local\Bimwright\rvt-mcp\reports\imported\20261028T100000000Z-imp.json";
+            runtime.ImportedFiles["imp"] = @"C:\Users\someone\AppData\Local\Abduljalil\abduljalil-mcp\reports\imported\20261028T100000000Z-imp.json";
             using (var vm = new ReportsViewModel(runtime, new FakeNavigation(), DisplayMode.Wide))
             {
                 vm.Filter = ReportFilter.All;

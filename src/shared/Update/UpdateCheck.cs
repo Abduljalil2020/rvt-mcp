@@ -84,7 +84,7 @@ namespace RvtMcp.Plugin.Update
     }
 
     /// <summary>Persisted result of the last update check (one small JSON file
-    /// next to the add-in's other state in %LOCALAPPDATA%\Bimwright\rvt-mcp).</summary>
+    /// next to the add-in's other state in %LOCALAPPDATA%\Abduljalil\abduljalil-mcp).</summary>
     public sealed class UpdateCheckState
     {
         [JsonProperty("lastCheckedUtc")] public DateTime? LastCheckedUtc { get; set; }
@@ -94,7 +94,7 @@ namespace RvtMcp.Plugin.Update
         [JsonProperty("skippedVersion")] public string SkippedVersion { get; set; }
 
         public static string DefaultPath =>
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Bimwright", "rvt-mcp", "update-check.json");
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Abduljalil", "abduljalil-mcp", "update-check.json");
 
         public static UpdateCheckState Load(string path = null)
         {
@@ -139,9 +139,9 @@ namespace RvtMcp.Plugin.Update
     /// </summary>
     public static class UpdateChecker
     {
-        public const string LatestReleaseApiUrl = "https://api.github.com/repos/bimwright/rvt-mcp/releases/latest";
-        public const string ReleasesLatestUrl = "https://github.com/bimwright/rvt-mcp/releases/latest";
-        public const string DisableEnvVar = "BIMWRIGHT_DISABLE_UPDATE_CHECK";
+        public const string LatestReleaseApiUrl = "https://api.github.com/repos/abduljalil2020/rvt-mcp/releases/latest";
+        public const string ReleasesLatestUrl = "https://github.com/abduljalil2020/rvt-mcp/releases/latest";
+        public const string DisableEnvVar = "ABDULJALIL_DISABLE_UPDATE_CHECK";
         public static readonly TimeSpan CheckInterval = TimeSpan.FromHours(24);
         public static readonly TimeSpan InteractiveCheckInterval = TimeSpan.FromMinutes(30);
         public static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(5);
@@ -175,7 +175,7 @@ namespace RvtMcp.Plugin.Update
                 var tag = o.Value<string>("tag_name");
                 if (!SemanticVersion.TryParse(tag, out var v) || v.IsPrerelease) return null;
                 var url = o.Value<string>("html_url");
-                if (string.IsNullOrWhiteSpace(url) || !url.StartsWith("https://github.com/bimwright/rvt-mcp/", StringComparison.Ordinal))
+                if (string.IsNullOrWhiteSpace(url) || !url.StartsWith("https://github.com/abduljalil2020/rvt-mcp/", StringComparison.Ordinal))
                     url = ReleasesLatestUrl;
                 var notes = FormatReleaseNotes(o.Value<string>("body"));
                 return Tuple.Create(tag, url, notes);
@@ -332,7 +332,7 @@ namespace RvtMcp.Plugin.Update
             using (var http = new HttpClient { Timeout = RequestTimeout })
             using (var request = new HttpRequestMessage(HttpMethod.Get, LatestReleaseApiUrl))
             {
-                request.Headers.UserAgent.ParseAdd("rvt-mcp-update-check");
+                request.Headers.UserAgent.ParseAdd("abduljalil-mcp-update-check");
                 request.Headers.Accept.ParseAdd("application/vnd.github+json");
                 using (var response = await http.SendAsync(request, token).ConfigureAwait(false))
                 {
@@ -351,7 +351,7 @@ namespace RvtMcp.Plugin.Update
         {
             if (info == null) return string.Empty;
             var sb = new StringBuilder();
-            sb.AppendLine("Please help me update rvt-mcp (the Revit MCP server and add-in by bimwright).");
+            sb.AppendLine("Please help me update abduljalil-mcp (the Revit MCP server and add-in by abduljalil).");
             sb.AppendLine("Installed version: " + info.CurrentVersion);
             sb.AppendLine("Latest version: " + info.LatestVersion);
             sb.AppendLine("Release page: " + info.ReleaseUrl);
@@ -359,7 +359,7 @@ namespace RvtMcp.Plugin.Update
             sb.AppendLine("Steps:");
             sb.AppendLine("1. Open the release page and read the release notes and install instructions (also AGENTS.md in the repository).");
             var bareVersion = (info.LatestVersion ?? string.Empty).TrimStart('v', 'V');
-            sb.AppendLine("2. Download the RvtMcp.Setup-v" + bareVersion + "-win-x64.zip asset and verify it against its .sha256 file.");
+            sb.AppendLine("2. Download the AbduljalilMcp.Setup-v" + bareVersion + "-win-x64.zip asset and verify it against its .sha256 file.");
             sb.AppendLine("3. Tell me to close every running Revit before installing, then guide me through running the installer step by step.");
             sb.AppendLine("4. After installing, help me restart Revit and my MCP client, and confirm the server reports " + info.LatestVersion + ".");
             sb.Append("Ask me before running any command on my computer.");
@@ -369,7 +369,7 @@ namespace RvtMcp.Plugin.Update
         /// <summary>One-line notice for MCP clients (instructions / status results).</summary>
         public static string ForAgent(UpdateInfo info) =>
             info == null ? null :
-            "rvt-mcp " + info.LatestVersion + " is available (running " + info.CurrentVersion + "). Tell the user and offer to guide the update: " + info.ReleaseUrl;
+            "abduljalil-mcp " + info.LatestVersion + " is available (running " + info.CurrentVersion + "). Tell the user and offer to guide the update: " + info.ReleaseUrl;
 
         /// <summary>
         /// Prepends <paramref name="notice"/> to the server instructions and keeps the

@@ -1,11 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <RevitAddIns>
   <AddIn Type="Application">
-    <Name>RvtMcp</Name>
-    <Assembly>RvtMcp\RvtMcp.Plugin.dll</Assembly>
+    <Name>Abduljalil MCP</Name>
+    <Assembly>AbduljalilMcp\AbduljalilMcp.Plugin.dll</Assembly>
     <FullClassName>RvtMcp.Plugin.App</FullClassName>
-    <AddInId>{d50b0e16-5a4e-47e6-87ea-fa2890c758e3}</AddInId>
-    <VendorId>bimwright</VendorId>
+    <AddInId>{bc257fd4-1b7b-4368-9fd3-a6e716ae40e5}</AddInId>
+    <VendorId>abduljalil</VendorId>
     <VendorDescription>Revit MCP Gateway</VendorDescription>
   </AddIn>
 </RevitAddIns>

@@ -15,7 +15,7 @@ namespace RvtMcp.Plugin.Reports.History
         private const int MaxJsonDepth = 32;
         private readonly string _root;
         public ReportHistoryLookup(string dataRoot = null) => _root = dataRoot ?? Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Bimwright", "rvt-mcp");
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Abduljalil", "abduljalil-mcp");
 
         public JObject Read(string reportId, int callOffset = 0, int elementOffset = 0, int callLimit = 5, int elementLimit = 10)
         {

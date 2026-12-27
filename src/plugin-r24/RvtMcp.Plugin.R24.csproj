@@ -3,7 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
     <RootNamespace>RvtMcp.Plugin</RootNamespace>
-    <AssemblyName>RvtMcp.Plugin</AssemblyName>
+    <AssemblyName>AbduljalilMcp.Plugin</AssemblyName>
     <Version>2.6.1</Version>
     <GenerateTargetPlatformAttribute>false</GenerateTargetPlatformAttribute>
     <NuGetAuditMode>all</NuGetAuditMode>
@@ -53,10 +53,10 @@
 
   <Target Name="Deploy" AfterTargets="Build" Condition="'$(Configuration)' != '' and '$(RvtMcpSkipDeploy)' != 'true'">
     <PropertyGroup>
-      <DeployDir>$(APPDATA)\Autodesk\Revit\Addins\2024\RvtMcp\</DeployDir>
+      <DeployDir>$(APPDATA)\Autodesk\Revit\Addins\2024\AbduljalilMcp\</DeployDir>
     </PropertyGroup>
     <ItemGroup>
-      <DeployFiles Include="$(OutputPath)RvtMcp.*.dll;$(OutputPath)Newtonsoft.Json.dll;$(OutputPath)Microsoft.Data.Sqlite.dll;$(OutputPath)SQLitePCLRaw*.dll;$(OutputPath)Microsoft.CodeAnalysis*.dll;$(OutputPath)System.Collections.Immutable.dll;$(OutputPath)System.Reflection.Metadata.dll;$(OutputPath)System.Memory.dll;$(OutputPath)System.Buffers.dll;$(OutputPath)System.Numerics.Vectors.dll;$(OutputPath)System.Runtime.CompilerServices.Unsafe.dll" />
+      <DeployFiles Include="$(OutputPath)AbduljalilMcp.*.dll;$(OutputPath)Newtonsoft.Json.dll;$(OutputPath)Microsoft.Data.Sqlite.dll;$(OutputPath)SQLitePCLRaw*.dll;$(OutputPath)Microsoft.CodeAnalysis*.dll;$(OutputPath)System.Collections.Immutable.dll;$(OutputPath)System.Reflection.Metadata.dll;$(OutputPath)System.Memory.dll;$(OutputPath)System.Buffers.dll;$(OutputPath)System.Numerics.Vectors.dll;$(OutputPath)System.Runtime.CompilerServices.Unsafe.dll" />
       <DeployNativeSqlite Include="$(OutputPath)runtimes\win-x64\native\e_sqlite3.dll" Condition="Exists('$(OutputPath)runtimes\win-x64\native\e_sqlite3.dll')" />
     </ItemGroup>
     <MakeDir Directories="$(DeployDir)" />
@@ -65,7 +65,7 @@
     <!-- Match stage-plugin-zip.ps1: Revit needs the root copy, while .NET probes the RID path. -->
     <Copy SourceFiles="@(DeployNativeSqlite)" DestinationFiles="$(DeployDir)e_sqlite3.dll" SkipUnchangedFiles="true" />
     <Copy SourceFiles="@(DeployNativeSqlite)" DestinationFolder="$(DeployDir)runtimes\win-x64\native\" SkipUnchangedFiles="true" />
-    <Copy SourceFiles="RvtMcp.R24.addin" DestinationFolder="$(APPDATA)\Autodesk\Revit\Addins\2024\" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="AbduljalilMcp.R24.addin" DestinationFolder="$(APPDATA)\Autodesk\Revit\Addins\2024\" SkipUnchangedFiles="true" />
   </Target>
 
 </Project>

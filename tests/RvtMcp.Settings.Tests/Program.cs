@@ -79,8 +79,11 @@ internal static class Program
                 return HistoryDemoHost.RunSnapshot(args[1], args.Length >= 4 && args[2] == "--lang" ? args[3] : "en", Save);
             if (args.Length == 1 && args[0] == "--demo")
                 return Demo();
-            if (args.Length == 2 && args[0] == "--snapshot")
+            if (args.Length >= 2 && args[0] == "--snapshot")
+            {
+                if (args.Length == 4 && args[2] == "--lang") HistoryDemoHost.InitializeLocalization(args[3]);
                 return Snapshot(args[1]);
+            }
             if (args.Length >= 1 && args[0] == "--reset-only")
             {
                 CheckFailureReset(args.Length == 2 ? args[1] : null);
@@ -128,7 +131,7 @@ internal static class Program
             foreach (var accept in new[] { false, true })
             {
                 var text = RvtMcp.Plugin.Localization.L.T("failure.reset.confirm", ("issues", 123), ("open", 12),
-                    ("models", 5), ("blocked", 2), ("folder", @"C:\Users\Sample\AppData\Local\Bimwright\rvt-mcp\failures\backups"));
+                    ("models", 5), ("blocked", 2), ("folder", @"C:\Users\Sample\AppData\Local\Abduljalil\abduljalil-mcp\failures\backups"));
                 var dialog = new RvtMcp.Plugin.Views.FailureResetDialog(text);
                 Exception failure = null;
                 dialog.Loaded += (s, e) => dialog.Dispatcher.BeginInvoke(new Action(() =>
@@ -477,6 +480,9 @@ internal static class Program
         {
             var bounds = new Rect(0, 0, content.ActualWidth, content.ActualHeight);
             context.DrawRectangle(window.Background, null, bounds);
+            // The window applies the right-to-left mirroring, so rendering its content alone needs it here.
+            if (content.FlowDirection == FlowDirection.RightToLeft)
+                context.PushTransform(new ScaleTransform(-1, 1, bounds.Width / 2, 0));
             // Absolute viewbox keeps layout margins; the default brush crops to rendered content.
             context.DrawRectangle(new VisualBrush(content) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = bounds }, null, bounds);
         }

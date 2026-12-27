@@ -21,7 +21,7 @@ namespace RvtMcp.Plugin
             return outputPath;
         }
 
-        /// <summary>Folders the owner added with captureRoots / BIMWRIGHT_CAPTURE_ROOTS; empty when unset or unreadable.</summary>
+        /// <summary>Folders the owner added with captureRoots / ABDULJALIL_CAPTURE_ROOTS; empty when unset or unreadable.</summary>
         public static IReadOnlyList<string> ConfiguredRoots()
         {
             try { return RvtMcpConfig.LoadReadOnly().CaptureRootsOrEmpty; }
@@ -40,7 +40,7 @@ namespace RvtMcp.Plugin
         /// <paramref name="days"/> go, then the oldest until the rest fits <paramref name="budget"/>. Only files
         /// with a generated name directly in <paramref name="directory"/> are touched; a file the caller named
         /// is never deleted. Never throws: a capture must not fail because an old one is locked.
-        /// <c>BIMWRIGHT_KEEP_ALL_LOGS</c> keeps every capture.
+        /// <c>ABDULJALIL_KEEP_ALL_LOGS</c> keeps every capture.
         /// </summary>
         public static int PruneGenerated(string directory, string keep, DateTime utcNow, int days = RetentionDays, long budget = RetentionBytes)
         {
@@ -92,7 +92,7 @@ namespace RvtMcp.Plugin
                 var captures = PathAllowlist.CapturesDirectory;
                 return $"output_path contains unexpanded environment variables like %TEMP% or %LOCALAPPDATA%. " +
                        $"You must expand these to their absolute folder paths before calling this tool. " +
-                       $"Resolved allowlist roots: %TEMP% is '{temp}', and %LOCALAPPDATA%\\Bimwright\\rvt-mcp\\captures\\ is '{captures}'.";
+                       $"Resolved allowlist roots: %TEMP% is '{temp}', and %LOCALAPPDATA%\\Abduljalil\\abduljalil-mcp\\captures\\ is '{captures}'.";
             }
 
             if (path.StartsWith(@"\\", StringComparison.Ordinal) || path.StartsWith("//", StringComparison.Ordinal)) return "UNC paths are not allowed.";
@@ -114,7 +114,7 @@ namespace RvtMcp.Plugin
                 foreach (var root in extraRoots)
                     if (PathAllowlist.IsUnderRoot(full, root)) return null;
 
-                var allowed = $"output_path must be inside %TEMP% ({temp}) or %LOCALAPPDATA%\\Bimwright\\rvt-mcp\\captures\\ ({captures})";
+                var allowed = $"output_path must be inside %TEMP% ({temp}) or %LOCALAPPDATA%\\Abduljalil\\abduljalil-mcp\\captures\\ ({captures})";
                 foreach (var root in extraRoots) allowed += $" or {root}";
                 // Paths in an error text are masked on the way out, so the response also carries them as allowed_roots.
                 // What the agent can do itself comes first; the setting is the owner's to change.

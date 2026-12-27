@@ -20,7 +20,7 @@ namespace RvtMcp.Plugin
 
     public static class RibbonSetup
     {
-        private const string PanelName = "RvtMcp";
+        private const string PanelName = "Abduljalil MCP";
         private static readonly HashSet<string> CreatedButtons = new HashSet<string>();
         private static object _styledRibbon;
         private static int _styledLanguage = -1, _styleAttempts;

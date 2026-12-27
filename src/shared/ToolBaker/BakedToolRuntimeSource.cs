@@ -16,7 +16,7 @@ namespace RvtMcp.Plugin.ToolBaker
 
     public static class BakedToolRuntimeSource
     {
-        private const string MarkerPrefix = "// BIMWRIGHT_BAKED_RUNTIME_SPEC ";
+        private const string MarkerPrefix = "// ABDULJALIL_BAKED_RUNTIME_SPEC ";
 
         private static readonly HashSet<string> BlockedRuntimeTargets = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {

@@ -46,7 +46,7 @@ namespace RvtMcp.Tests.Plugin
             var native = Path.Combine(bin, "runtimes", "win-x64", "native");
             Directory.CreateDirectory(native);
             File.WriteAllBytes(Path.Combine(native, "e_sqlite3.dll"), new byte[] { 1, 2, 3 });
-            File.WriteAllBytes(Path.Combine(bin, "RvtMcp.Plugin.dll"), new byte[] { 4, 5, 6 });
+            File.WriteAllBytes(Path.Combine(bin, "AbduljalilMcp.Plugin.dll"), new byte[] { 4, 5, 6 });
             File.WriteAllBytes(Path.Combine(bin, "Microsoft.Data.Sqlite.dll"), new byte[] { 7, 8, 9 });
             File.WriteAllBytes(Path.Combine(bin, "Newtonsoft.Json.dll"), new byte[] { 10, 11, 12 });
 
@@ -66,7 +66,7 @@ namespace RvtMcp.Tests.Plugin
                 var (exitCode, log) = RunDotnet(args);
                 Assert.True(exitCode == 0, log);
 
-                var deployed = Path.Combine(output, "Autodesk", "Revit", "Addins", "2027", "RvtMcp");
+                var deployed = Path.Combine(output, "Autodesk", "Revit", "Addins", "2027", "AbduljalilMcp");
                 Assert.True(File.Exists(Path.Combine(deployed, "e_sqlite3.dll")), log);
                 Assert.True(File.Exists(Path.Combine(deployed, "runtimes", "win-x64", "native", "e_sqlite3.dll")), log);
             }

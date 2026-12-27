@@ -76,9 +76,9 @@ internal static class Program
                 LiveTailVisualTests.Run();
                 return 0;
             }
-            if (args.Length == 2 && args[0] == "--capture")
+            if (args.Length >= 2 && args[0] == "--capture")
             {
-                TimelineVisualTests.Run(args[1]);
+                TimelineVisualTests.Run(args[1], args.Length == 4 && args[2] == "--lang" ? args[3] : "en");
                 return 0;
             }
             ToastCardStateChecks.Run();
@@ -185,7 +185,7 @@ internal static class Program
                 var miniPill = (Border)typeof(McpToastWindow).GetField("_miniPill", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(window);
                 var miniStatusPill = (Border)typeof(McpToastWindow).GetField("_miniStatusPill", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(window);
                 var counterRow = (Viewbox)typeof(McpToastWindow).GetField("_counterRow", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(window);
-                if (PlainText(titleBlock) != "rvt-mcp · PID " + processId)
+                if (PlainText(titleBlock) != "abduljalil-mcp · PID " + processId)
                     throw new Exception("The activity card must name the product and owning process PID in its title: " + PlainText(titleBlock));
                 if (toolBlock.Text != "List Rooms")
                     throw new Exception("The primary line must name the latest tool.");
@@ -304,7 +304,7 @@ internal static class Program
     private static void CheckBrandingFollowsPreference()
     {
         string expectedTitle;
-        using (var process = System.Diagnostics.Process.GetCurrentProcess()) expectedTitle = "rvt-mcp · PID " + process.Id;
+        using (var process = System.Diagnostics.Process.GetCurrentProcess()) expectedTitle = "abduljalil-mcp · PID " + process.Id;
         var show = false;
         var aggregator = new ActivityAggregator();
         var manager = new McpToastManager(Dispatcher.CurrentDispatcher, aggregator, showBranding: () => show);
@@ -339,16 +339,16 @@ internal static class Program
         var snapshot = new ActivitySnapshot(1, false, 1, 0, 0, "List Rooms", "Done", true, false);
 
         var window = new McpToastWindow(snapshot, null, null, null, null, null,
-            instanceIdentity: "rvt-mcp 2027");
+            instanceIdentity: "abduljalil-mcp 2027");
         try
         {
-            if (TitleText(window) != "rvt-mcp 2027" + pidSuffix || ToolText(window) != "List Rooms")
+            if (TitleText(window) != "abduljalil-mcp 2027" + pidSuffix || ToolText(window) != "List Rooms")
                 throw new Exception("The title must carry the instance identity and owning process PID above the tool.");
             window.SetShowBranding(false);
-            if (TitleText(window) != "rvt-mcp 2027" + pidSuffix || BrandRow(window).Visibility != Visibility.Collapsed)
+            if (TitleText(window) != "abduljalil-mcp 2027" + pidSuffix || BrandRow(window).Visibility != Visibility.Collapsed)
                 throw new Exception("Turning branding off must keep the title and collapse the wordmark row.");
             window.SetShowBranding(true);
-            if (TitleText(window) != "rvt-mcp 2027" + pidSuffix || BrandRow(window).Visibility != Visibility.Collapsed)
+            if (TitleText(window) != "abduljalil-mcp 2027" + pidSuffix || BrandRow(window).Visibility != Visibility.Collapsed)
                 throw new Exception("Turning branding on keeps the resting Dynamic Island collapsed until hover.");
         }
         finally { window.CloseImmediate(); }
@@ -356,7 +356,7 @@ internal static class Program
         var plain = new McpToastWindow(snapshot, null, null, null, null, null);
         try
         {
-            if (TitleText(plain) != "rvt-mcp" + pidSuffix)
+            if (TitleText(plain) != "abduljalil-mcp" + pidSuffix)
                 throw new Exception("A card without instance metadata must still name its owning process PID.");
         }
         finally { plain.CloseImmediate(); }
@@ -563,7 +563,7 @@ internal static class Program
             onOpenReport: reportId => opened = reportId);
         try
         {
-            if (!aggregator.ShowStatus("Agent connected", "rvt-mcp is ready", 6))
+            if (!aggregator.ShowStatus("Agent connected", "abduljalil-mcp is ready", 6))
                 throw new Exception("The status card did not request a render.");
             manager.Render();
             Pump();
@@ -584,7 +584,7 @@ internal static class Program
             if (Current(manager) != null)
                 throw new Exception("Clicking the × control did not dismiss the status card.");
 
-            if (!aggregator.ShowStatus("Agent connected", "rvt-mcp is ready", 6))
+            if (!aggregator.ShowStatus("Agent connected", "abduljalil-mcp is ready", 6))
                 throw new Exception("The status card could not be recreated for the click test.");
             manager.Render();
             Pump();

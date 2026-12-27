@@ -17,7 +17,7 @@ namespace RvtMcp.Tests;
 public sealed class GatewayFileTests : IDisposable
 {
     private readonly string _dir = Directory.CreateTempSubdirectory("rvt-gateway-file-").FullName;
-    private string Exe => Path.Combine(_dir, "rvt-mcp.exe");
+    private string Exe => Path.Combine(_dir, "abduljalil-mcp.exe");
 
     public void Dispose()
     {

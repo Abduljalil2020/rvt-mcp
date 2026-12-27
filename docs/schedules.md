@@ -43,6 +43,12 @@ reads `SheetColumnWidth` in millimeters. `isTotal` maps to
 readback; `isPercentage` is read-only and derived from `FieldType`.
 `displayType` also supports `Min`, `Max` and `MinMax` where Revit permits them.
 
+`format` sets a unit field's number format, as Field Format does in Revit:
+`{"format":{"unit":"cubicMeters","decimals":2,"symbol":"none"}}`. Give only the
+parts to change; `accuracy` replaces `decimals` for a rounding step such as `5`,
+and `{"useDefault":true}` returns to project units. Changing `unit` resets the
+symbol and rounding. Text, yes/no and integer fields have no number format.
+
 Calculated (formula/percentage) fields cannot be created or edited through the
 Revit public API: `type="formula"` and the `formula` change key are rejected
 with an explanation. `revit_get_schedule_formulas` reports calculated fields

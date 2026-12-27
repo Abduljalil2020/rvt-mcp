@@ -16,9 +16,9 @@ namespace RvtMcp.Server
         internal const string Code = "GATEWAY_RESTART_REQUIRED";
 
         internal const string NextStep =
-            "rvt-mcp was updated while this server was running, so this older server process can no longer load all of its own files. " +
+            "abduljalil-mcp was updated while this server was running, so this older server process can no longer load all of its own files. " +
             "Retrying will not help. Restart the MCP client: quit it completely (also from the system tray), " +
-            "end any rvt-mcp.exe that is still running, then start the client again. Revit can stay open. Agents: tell the user.";
+            "end any abduljalil-mcp.exe that is still running, then start the client again. Revit can stay open. Agents: tell the user.";
 
         internal const string Message = Code + ": " + NextStep;
 

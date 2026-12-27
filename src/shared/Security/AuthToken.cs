@@ -54,7 +54,7 @@ namespace RvtMcp.Plugin
         }
 
         public static string DiscoveryDir() => Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Bimwright", "rvt-mcp");
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Abduljalil", "abduljalil-mcp");
 
         public static string DiscoveryFileName(string year) => "revit-" + year + "-" + CachedPid + ".json";
 

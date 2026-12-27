@@ -1,38 +1,34 @@
-<!-- mcp-name: io.github.bimwright/rvt-mcp -->
+<!-- mcp-name: io.github.abduljalil2020/rvt-mcp -->
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/bimwright/.github/master/assets/logos/rvt-mcp.png" alt="rvt-mcp" width="160" />
-</p>
-
-<h1 align="center">rvt-mcp</h1>
+<h1 align="center">Abduljalil MCP</h1>
 
 <p align="center">
   Cổng Model Context Protocol (MCP) cục bộ cho Autodesk Revit 2022-2027.
 </p>
 
 <p align="center">
-  <a href="https://github.com/bimwright/rvt-mcp/actions/workflows/build.yml"><img src="https://github.com/bimwright/rvt-mcp/actions/workflows/build.yml/badge.svg" alt="build" /></a>
+  <a href="https://github.com/abduljalil2020/rvt-mcp/actions/workflows/build.yml"><img src="https://github.com/abduljalil2020/rvt-mcp/actions/workflows/build.yml/badge.svg" alt="build" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="license" /></a>
   <a href="#phiên-bản-hỗ-trợ"><img src="https://img.shields.io/badge/Revit-2022--2027-186BFF" alt="Revit 2022-2027" /></a>
-  <a href="#công-cụ"><img src="https://img.shields.io/badge/MCP-266%20tools-6C47FF" alt="MCP 266 tools" /></a>
-  <a href="https://github.com/bimwright/rvt-mcp/releases/latest"><img src="https://img.shields.io/github/v/release/bimwright/rvt-mcp" alt="latest release" /></a>
-  <a href="https://bimwright.dev"><img src="https://img.shields.io/badge/website-bimwright.dev-0B5FFF" alt="website: bimwright.dev" /></a>
+  <a href="#công-cụ"><img src="https://img.shields.io/badge/MCP-270%20tools-6C47FF" alt="MCP 270 tools" /></a>
+  <a href="https://github.com/abduljalil2020/rvt-mcp/releases/latest"><img src="https://img.shields.io/github/v/release/abduljalil2020/rvt-mcp" alt="latest release" /></a>
+  <a href="https://github.com/abduljalil2020/rvt-mcp"><img src="https://img.shields.io/badge/website-github.com/abduljalil2020/rvt-mcp-0B5FFF" alt="website: github.com/abduljalil2020/rvt-mcp" /></a>
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> | Tiếng Việt | <a href="README.zh-CN.md">简体中文</a> | <a href="README.ja.md">日本語</a>
+  <a href="README.md">English</a> | <a href="README.ar.md">العربية</a> | Tiếng Việt | <a href="README.zh-CN.md">简体中文</a> | <a href="README.ja.md">日本語</a>
 </p>
 
 ## Tổng quan
 
-`rvt-mcp` kết nối các AI client hỗ trợ MCP (Claude, Antigravity, Codex, Grok Build, Pi, OpenCode, Devin, Kilo, Hermes, OpenClaw và các stdio MCP client khác) trực tiếp tới phiên Autodesk Revit 2022-2027 chạy trên máy bạn thông qua .NET API nguyên bản. Truy vấn đối tượng BIM, view và schedule, dựng và chỉnh sửa mô hình, phối hợp MEP và kết cấu, quản lý bản vẽ, xuất file và chạy C# script hoàn toàn cục bộ không qua cloud.
+`abduljalil-mcp` kết nối các AI client hỗ trợ MCP (Claude, Antigravity, Codex, Grok Build, Pi, OpenCode, Devin, Kilo, Hermes, OpenClaw và các stdio MCP client khác) trực tiếp tới phiên Autodesk Revit 2022-2027 chạy trên máy bạn thông qua .NET API nguyên bản. Truy vấn đối tượng BIM, view và schedule, dựng và chỉnh sửa mô hình, phối hợp MEP và kết cấu, quản lý bản vẽ, xuất file và chạy C# script hoàn toàn cục bộ không qua cloud.
 
 | Hạng mục | Chi tiết |
 |---|---|
 | Ứng dụng host | Autodesk Revit 2022-2027 (Windows desktop; đơn vị mm ở ranh giới công cụ) |
 | Kiến trúc | MCP stdio server .NET 10 + add-in in-process theo từng năm Revit |
 | Kênh cục bộ | Loopback TCP (2022-2024) và Named Pipe (2025-2027), xác thực bằng token |
-| Bề mặt công cụ | 266 công cụ trên 24 toolset (68 mặc định) |
+| Bề mặt công cụ | 270 công cụ trên 24 toolset (69 mặc định) |
 | Kiểm soát an toàn | `--read-only` (107 công cụ), ghim PID/mô hình, rollback khi có cảnh báo, batch nguyên tử |
 | Giao thức MCP | MCP 2026-07-28 stdio (Tools, Tasks, Skills, Prompts, Resources, gợi ý phân quyền, ngân sách phản hồi) |
 | Giấy phép | Apache-2.0 |
@@ -48,26 +44,7 @@
 | Hình học, phòng và link | Tính hộp bao, thể tích, va chạm và raycast; quản lý room/area/space, link Revit/CAD và hệ tọa độ dùng chung. |
 | Xuất file và checkpoint | Xuất PDF, DWG, DGN, DWF, IFC, NWC, FBX, gbXML, ảnh và CSV bảng thống kê; lưu cục bộ và checkpoint theo yêu cầu. |
 | C# scripting và ToolBaker | Chạy C# Roslyn đồng bộ (`revit_send_code_to_revit`) với JSON `data`, module tái sử dụng và công cụ baked cá nhân tùy chọn. |
-| Giao diện Revit và báo cáo | Theo dõi activity toast, tra History và Issues, mở Reports có link `revit:` nhảy tới đối tượng và đổi 15 ngôn ngữ giao diện. |
-
-## Minh họa thực tế
-
-https://github.com/user-attachments/assets/5ac2f567-cb60-42e7-8483-bc20f4621f53
-
-*Video minh họa: agent gắn tag cửa, gửi báo cáo, và nhấn link trong báo cáo sẽ chọn cửa đó trong Revit.*
-
-<img src="docs/images/agent-reports-demo.gif" alt="AI agent gắn tag cửa trong Revit qua rvt-mcp và gửi báo cáo có link nhảy tới đối tượng trong cửa sổ Reports" width="720" />
-
-*Revit 2026 trên mô hình mẫu Autodesk: agent gắn tag cửa qua `rvt-mcp`, gửi báo cáo vào cửa sổ Reports trong Revit và nhấn link sẽ chọn thẳng đối tượng trong mô hình.*
-
-Xem [benchmark mô tả công cụ](docs/benchmarks/2026-10-18-tool-descriptors.md) và [biên bản kiểm chứng](docs/testing/2026-10-18-v1.2.0-validation.md).
-
-Một số câu lệnh mẫu bạn có thể chạy ngay:
-
-- "Kiểm tra view hiện tại, liệt kê toàn bộ cửa ở Level 1 chưa có giá trị Mark và gửi báo cáo có link nhảy tới đối tượng."
-- "Khảo sát tác động thay đổi với tường ID `412890` và `412891`, đổi type sang `Generic - 200mm` rồi đọc lại kết quả."
-- "Đọc các trường và dữ liệu của bảng Door Schedule, báo các mã Mark trùng nhau và xuất bảng ra CSV."
-- "Căn chỉnh các viewport trên sheet `A101` ở chế độ dry-run trước, trình bày đề xuất rồi chỉ áp dụng khi tôi xác nhận."
+| Giao diện Revit và báo cáo | Theo dõi activity toast, tra History và Issues, mở Reports có link `revit:` nhảy tới đối tượng và đổi 16 ngôn ngữ giao diện. |
 
 ## Bắt đầu nhanh
 
@@ -76,7 +53,7 @@ Một số câu lệnh mẫu bạn có thể chạy ngay:
 Dán prompt sau vào AI agent có quyền chạy lệnh cục bộ (Claude, Antigravity, Codex, Grok Build, Pi, OpenCode, Devin, Kilo, Hermes, OpenClaw, ...):
 
 ```text
-Check the current version of Revit in this PC and install the BIMwright rvt-mcp latest release for me
+Check the current version of Revit in this PC and install the Abduljalil abduljalil-mcp latest release for me
 ```
 
 https://github.com/user-attachments/assets/6e7e817a-4a1d-4bc0-9fe8-05a7da0ca5c4
@@ -85,11 +62,11 @@ https://github.com/user-attachments/assets/6e7e817a-4a1d-4bc0-9fe8-05a7da0ca5c4
 
 ### Cách 2: Cài đặt thủ công (Windows Setup hoặc PowerShell ZIP)
 
-**Windows Setup (.exe, từ v2.6.1):** tải `RvtMcp.Setup-<tag>-win-x64.exe` từ [GitHub Releases](https://github.com/bimwright/rvt-mcp/releases/latest), đóng Revit, chạy file, rồi chọn phiên bản Revit và các ứng dụng AI cần kết nối. Không cần quyền quản trị. File chưa có chữ ký số, nên hãy đối chiếu với file `.sha256` nếu Windows hỏi lại trước khi chạy. Muốn gỡ, vào **Windows Settings -> Apps -> Installed apps -> rvt-mcp**.
+**Windows Setup (.exe, từ v2.6.1):** tải `AbduljalilMcp.Setup-<tag>-win-x64.exe` từ [GitHub Releases](https://github.com/abduljalil2020/rvt-mcp/releases/latest), đóng Revit, chạy file, rồi chọn phiên bản Revit và các ứng dụng AI cần kết nối. Không cần quyền quản trị. File chưa có chữ ký số, nên hãy đối chiếu với file `.sha256` nếu Windows hỏi lại trước khi chạy. Muốn gỡ, vào **Windows Settings -> Apps -> Installed apps -> abduljalil-mcp**.
 
 **PowerShell Setup ZIP:**
 
-1. **Tải bản phát hành mới nhất:** mở [GitHub Releases](https://github.com/bimwright/rvt-mcp/releases/latest), tải `RvtMcp.Setup-<tag>-win-x64.zip` và giải nén.
+1. **Tải bản phát hành mới nhất:** mở [GitHub Releases](https://github.com/abduljalil2020/rvt-mcp/releases/latest), tải `AbduljalilMcp.Setup-<tag>-win-x64.zip` và giải nén.
 2. **Chạy bộ cài:** đóng Revit, mở PowerShell tại thư mục vừa giải nén, xem trước với `-WhatIf` rồi cài đặt:
 
 ```powershell
@@ -102,8 +79,8 @@ Thay `<name>` bằng MCP client muốn cấu hình (ví dụ `claude,codex`; Cla
 3. **Hoặc cài từ mã nguồn:** đóng Revit, clone kho mã nguồn và build solution (tự triển khai add-in theo từng năm):
 
 ```powershell
-git clone https://github.com/bimwright/rvt-mcp.git
-cd rvt-mcp
+git clone https://github.com/abduljalil2020/rvt-mcp.git
+cd abduljalil-mcp
 dotnet build src/RvtMcp.sln -c Debug
 ```
 
@@ -146,7 +123,7 @@ Chỉ hỗ trợ Revit desktop đầy đủ (không hỗ trợ Revit Viewer). G�
 |---|---:|---:|---:|---|
 | `query` | Có | 17 | 17 | `revit_get_current_view_info`, `revit_ai_element_filter`, `revit_survey_change_impact` |
 | `create` | Có | 0 | 8 | `revit_create_level`, `revit_create_grid`, `revit_create_line_based_element` |
-| `view` | Có | 3 | 11 | `revit_create_view`, `revit_capture_view_image`, `revit_set_view_crop` |
+| `view` | Có | 3 | 12 | `revit_create_view`, `revit_duplicate_view`, `revit_capture_view_image`, `revit_set_view_crop` |
 | `meta` | Có | 19 | 32 | `revit_health`, `revit_switch_target`, `revit_batch_execute`, `revit_send_code_to_revit` |
 | `documents` | Tùy chọn | 0 | 3 | `revit_save_document`, `revit_save_checkpoint`, `revit_manage_checkpoints` |
 | `modify` | Tùy chọn | 0 | 9 | `revit_move_elements`, `revit_rotate_elements`, `revit_set_element_parameter_values` |
@@ -155,9 +132,9 @@ Chỉ hỗ trợ Revit desktop đầy đủ (không hỗ trợ Revit Viewer). G�
 | `families` | Tùy chọn | 4 | 10 | `revit_list_loaded_families`, `revit_load_family_from_path`, `revit_audit_families` |
 | `graphics` | Tùy chọn | 3 | 12 | `revit_create_view_filter`, `revit_override_element_graphics`, `revit_list_phases` |
 | `export` | Tùy chọn | 2 | 16 | `revit_export_pdf`, `revit_export_dwg`, `revit_export_ifc`, `revit_batch_export_sheets` |
-| `annotation` | Tùy chọn | 3 | 14 | `revit_tag_elements`, `revit_create_dimensions`, `revit_find_untagged_elements` |
+| `annotation` | Tùy chọn | 3 | 16 | `revit_tag_elements`, `revit_move_tags`, `revit_create_dimensions`, `revit_find_untagged_elements` |
 | `mep` | Tùy chọn | 7 | 16 | `revit_create_duct`, `revit_create_pipe`, `revit_connect_mep_elements`, `revit_analyze_mep_network` |
-| `sheets` | Tùy chọn | 5 | 14 | `revit_create_sheet`, `revit_list_sheets`, `revit_align_viewports`, `revit_renumber_sheets` |
+| `sheets` | Tùy chọn | 5 | 15 | `revit_create_sheet`, `revit_list_sheets`, `revit_align_viewports`, `revit_move_viewport`, `revit_renumber_sheets` |
 | `materials` | Tùy chọn | 2 | 10 | `revit_list_materials`, `revit_assign_material_to_element`, `revit_get_material_takeoff` |
 | `geometry` | Tùy chọn | 12 | 13 | `revit_clash_detection`, `revit_measure_distance_between_elements`, `revit_create_mesh_shapes` |
 | `rooms` | Tùy chọn | 4 | 10 | `revit_list_rooms`, `revit_get_room_boundaries`, `revit_compute_room_finishes` |
@@ -170,7 +147,7 @@ Chỉ hỗ trợ Revit desktop đầy đủ (không hỗ trợ Revit Viewer). G�
 | `toolbaker` | Tùy chọn | 1 | 5 | `revit_list_baked_tools`, `revit_run_baked_tool`, `revit_list_bake_suggestions` |
 | `modify` (thử nghiệm) | Tắt | 0 | 1 | `revit_preview_changes`, chỉ hiện khi bật `--enable-preview-changes` hoặc trong Settings, xem [docs/tools.md](docs/tools.md#modify-optional---9-tools-0-read-only) |
 
-Khởi chạy trần bật **68** công cụ (39 chỉ đọc). `install.ps1` cài sẵn `"toolsets": ["all"]` với **266** công cụ (107 chỉ đọc), gồm cả 3 công cụ đề xuất bake; danh sách đề xuất để trống cho đến khi bạn bật `--enable-adaptive-bake`. Danh mục đầy đủ: [docs/tools.md](docs/tools.md) | Prompt và quy trình: [docs/workflows.md](docs/workflows.md).
+Khởi chạy trần bật **69** công cụ (39 chỉ đọc). `install.ps1` cài sẵn `"toolsets": ["all"]` với **270** công cụ (107 chỉ đọc), gồm cả 3 công cụ đề xuất bake; danh sách đề xuất để trống cho đến khi bạn bật `--enable-adaptive-bake`. Danh mục đầy đủ: [docs/tools.md](docs/tools.md) | Prompt và quy trình: [docs/workflows.md](docs/workflows.md).
 
 ## An toàn và phân quyền
 
@@ -179,7 +156,7 @@ Khởi chạy trần bật **68** công cụ (39 chỉ đọc). `install.ps1` c�
 - Cảnh báo và lỗi Revit chưa được chấp thuận mặc định rollback và ghi vào sổ sự cố cục bộ ([docs/controlled-failures.md](docs/controlled-failures.md)).
 - Cờ `--read-only` gỡ bỏ toàn bộ công cụ ghi, xuất file và thực thi mã ngay lúc đăng ký (107 công cụ chỉ đọc trên toàn bộ toolset).
 - `revit_send_code_to_revit` chạy C# toàn quyền trong tiến trình Revit; tắt bằng `--disable-send-code` hoặc `--read-only` khi không cần.
-- Không duyệt wildcard rộng `mcp__rvt-mcp__*`; hãy dùng đúng danh sách 107 công cụ chỉ đọc đã có test đối chiếu tại [docs/safety.md](docs/safety.md).
+- Không duyệt wildcard rộng `mcp__abduljalil-mcp__*`; hãy dùng đúng danh sách 107 công cụ chỉ đọc đã có test đối chiếu tại [docs/safety.md](docs/safety.md).
 - Chính sách chi tiết, ghim đa phiên bản, ngân sách phản hồi và nhật ký opt-in: [docs/safety.md](docs/safety.md) | [docs/configuration.md](docs/configuration.md).
 
 ## Tài liệu chi tiết
@@ -190,10 +167,10 @@ Khởi chạy trần bật **68** công cụ (39 chỉ đọc). `install.ps1` c�
 | [AGENTS.md](AGENTS.md) | Hướng dẫn cài đặt và vận hành dành cho AI agent |
 | [docs/install.md](docs/install.md) | Setup ZIP, nâng cấp, gỡ cài, NuGet, Claude Desktop MCPB, build từ nguồn |
 | [docs/mcp-client-wiring.md](docs/mcp-client-wiring.md) | Cấu hình cho Claude, Antigravity, Codex, Grok Build, Pi, OpenCode, Devin, Kilo, Hermes, OpenClaw |
-| [docs/tools.md](docs/tools.md) | Danh mục đầy đủ 266 công cụ MCP có sẵn trên 24 toolset |
+| [docs/tools.md](docs/tools.md) | Danh mục đầy đủ 270 công cụ MCP có sẵn trên 24 toolset |
 | [docs/configuration.md](docs/configuration.md) | Cờ CLI, biến môi trường, file JSON, ngân sách phản hồi, lưu giữ nhật ký |
 | [docs/safety.md](docs/safety.md) | Ghim target/mô hình, danh sách 107 công cụ chỉ đọc, phân quyền, C# scripting, health |
-| [docs/host-ui.md](docs/host-ui.md) | Ribbon, activity toast, History, Issues, cửa sổ Reports, 15 ngôn ngữ giao diện |
+| [docs/host-ui.md](docs/host-ui.md) | Ribbon, activity toast, History, Issues, cửa sổ Reports, 16 ngôn ngữ giao diện |
 | [docs/workflows.md](docs/workflows.md) | MCP prompt tích hợp, quy trình sửa đổi an toàn, hướng dẫn chuyên sâu và smoke test |
 | [docs/controlled-failures.md](docs/controlled-failures.md) | Chính sách cảnh báo, Issues tham khảo, quyết định hộp thoại và khôi phục tác vụ |
 | [docs/send-code.md](docs/send-code.md) | Đầu vào có cấu trúc cho `revit_send_code_to_revit`, module hỗ trợ và xử lý lỗi |
@@ -201,18 +178,10 @@ Khởi chạy trần bật **68** công cụ (39 chỉ đọc). `install.ps1` c�
 
 ## Góp ý
 
-Sự cố hoặc góp ý: https://bimwright.dev/feedback
-
-## Hệ sinh thái bimwright
-
-| Kho mã nguồn | Phạm vi | Giấy phép |
-|---|---|---|
-| [rvt-mcp](https://github.com/bimwright/rvt-mcp) | Cổng MCP cho Autodesk Revit 2022-2027 (kho hiện tại) | Apache-2.0 |
-| [dwg-mcp](https://github.com/bimwright/dwg-mcp) | Cổng MCP cho Autodesk AutoCAD 2022-2027 | Apache-2.0 |
-| [nwd-mcp](https://github.com/bimwright/nwd-mcp) | Cổng MCP cho Autodesk Navisworks Manage 2022-2027 | Apache-2.0 |
-| [ipt-mcp](https://github.com/bimwright/ipt-mcp) | Cổng MCP cho Autodesk Inventor 2022-2027 | Apache-2.0 |
-| [bim-wiki](https://github.com/bimwright/bim-wiki) | Kho tri thức BIM song ngữ (ISO 19650 và pháp lý BIM Việt Nam) | CC-BY-SA 4.0 |
+Sự cố hoặc góp ý: https://github.com/abduljalil2020/rvt-mcp/issues
 
 ## Giấy phép
 
-[Apache License 2.0](LICENSE). Autodesk và Revit là thương hiệu của Autodesk, Inc.; bimwright là dự án mã nguồn mở độc lập.
+[Apache License 2.0](LICENSE). Autodesk và Revit là thương hiệu của Autodesk, Inc.; abduljalil là dự án mã nguồn mở độc lập.
+
+Sản phẩm này dựa trên [rvt-mcp](https://github.com/bimwright/rvt-mcp), Copyright 2026 Khoa Le, và có thay đổi. Xem [NOTICE](NOTICE).

@@ -6,6 +6,7 @@
   </PropertyGroup>
   <!-- Production Settings/History views on an STA dispatcher; host and ledger facades stay in memory. -->
   <ItemGroup>
+    <Compile Include="../../src/shared/Views/UiDirection.cs" Link="UiDirection.cs" />
     <Compile Include="../../src/shared/Infrastructure/Scripting/ScriptContracts.cs" Link="Scripting/ScriptContracts.cs" />
     <Compile Include="../../src/shared/Infrastructure/Scripting/ScriptIdentity.cs" Link="Scripting/ScriptIdentity.cs" />
     <Compile Include="../../src/shared/Infrastructure/Scripting/ScriptJson.cs" Link="Scripting/ScriptJson.cs" />

@@ -387,7 +387,7 @@ namespace RvtMcp.Plugin.Presentation.History
 
         /// <summary>
         /// Validates that <paramref name="candidatePath"/> is a canonical local path strictly inside
-        /// the rvt-mcp spill directory, rejecting UNC/forward-slash network paths and reparse points.
+        /// the abduljalil-mcp spill directory, rejecting UNC/forward-slash network paths and reparse points.
         /// Never probes network shares.
         /// </summary>
         public static string TryResolveSafeSpillPath(string candidatePath, string spillRootOverride = null)
@@ -405,7 +405,7 @@ namespace RvtMcp.Plugin.Presentation.History
                 var root = string.IsNullOrWhiteSpace(spillRootOverride)
                     ? Path.Combine(
                         McpLogger.LocalAppDataOverride ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                        "Bimwright", "rvt-mcp", "spill")
+                        "Abduljalil", "abduljalil-mcp", "spill")
                     : spillRootOverride;
                 var fullRoot = Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
                 var fullCandidate = Path.GetFullPath(trimmed);

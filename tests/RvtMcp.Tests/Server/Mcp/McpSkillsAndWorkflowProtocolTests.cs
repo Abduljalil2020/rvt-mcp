@@ -327,7 +327,7 @@ public sealed class McpSkillsAndWorkflowProtocolTests : IDisposable
             Assert.Contains("INVALID_ARGUMENT:", ((TextContentBlock)unknownWire.Content[0]).Text, StringComparison.Ordinal);
 
             Assert.True(DiagnosticLog.Flush());
-            var logPath = Path.Combine(_root, "Bimwright", "rvt-mcp", "rvt-mcp.log");
+            var logPath = Path.Combine(_root, "Abduljalil", "abduljalil-mcp", "abduljalil-mcp.log");
             Assert.True(File.Exists(logPath));
             var log = File.ReadAllText(logPath);
 
@@ -490,7 +490,7 @@ public sealed class McpSkillsAndWorkflowProtocolTests : IDisposable
 
             // Privacy: user skill name is not logged verbatim in passive diagnostics.
             Assert.True(DiagnosticLog.Flush());
-            var logPath = Path.Combine(_root, "Bimwright", "rvt-mcp", "rvt-mcp.log");
+            var logPath = Path.Combine(_root, "Abduljalil", "abduljalil-mcp", "abduljalil-mcp.log");
             var log = File.ReadAllText(logPath);
             Assert.DoesNotContain("company-bep", log);
             Assert.Contains("[Skills] skills/get uri=(user)", log);

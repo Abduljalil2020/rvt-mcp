@@ -1,38 +1,34 @@
-<!-- mcp-name: io.github.bimwright/rvt-mcp -->
+<!-- mcp-name: io.github.abduljalil2020/rvt-mcp -->
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/bimwright/.github/master/assets/logos/rvt-mcp.png" alt="rvt-mcp" width="160" />
-</p>
-
-<h1 align="center">rvt-mcp</h1>
+<h1 align="center">Abduljalil MCP</h1>
 
 <p align="center">
   Local Model Context Protocol (MCP) gateway for Autodesk Revit 2022-2027.
 </p>
 
 <p align="center">
-  <a href="https://github.com/bimwright/rvt-mcp/actions/workflows/build.yml"><img src="https://github.com/bimwright/rvt-mcp/actions/workflows/build.yml/badge.svg" alt="build" /></a>
+  <a href="https://github.com/abduljalil2020/rvt-mcp/actions/workflows/build.yml"><img src="https://github.com/abduljalil2020/rvt-mcp/actions/workflows/build.yml/badge.svg" alt="build" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="license" /></a>
   <a href="#supported-versions"><img src="https://img.shields.io/badge/Revit-2022--2027-186BFF" alt="Revit 2022-2027" /></a>
-  <a href="#tools"><img src="https://img.shields.io/badge/MCP-266%20tools-6C47FF" alt="MCP 266 tools" /></a>
-  <a href="https://github.com/bimwright/rvt-mcp/releases/latest"><img src="https://img.shields.io/github/v/release/bimwright/rvt-mcp" alt="latest release" /></a>
-  <a href="https://bimwright.dev"><img src="https://img.shields.io/badge/website-bimwright.dev-0B5FFF" alt="website: bimwright.dev" /></a>
+  <a href="#tools"><img src="https://img.shields.io/badge/MCP-270%20tools-6C47FF" alt="MCP 270 tools" /></a>
+  <a href="https://github.com/abduljalil2020/rvt-mcp/releases/latest"><img src="https://img.shields.io/github/v/release/abduljalil2020/rvt-mcp" alt="latest release" /></a>
+  <a href="https://github.com/abduljalil2020/rvt-mcp"><img src="https://img.shields.io/badge/website-github.com/abduljalil2020/rvt-mcp-0B5FFF" alt="website: github.com/abduljalil2020/rvt-mcp" /></a>
 </p>
 
 <p align="center">
-  English | <a href="README.vi.md">Tiếng Việt</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.ja.md">日本語</a>
+  English | <a href="README.ar.md">العربية</a> | <a href="README.vi.md">Tiếng Việt</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.ja.md">日本語</a>
 </p>
 
 ## Overview
 
-`rvt-mcp` connects MCP-capable AI clients (Claude, Antigravity, Codex, Grok Build, Pi, OpenCode, Devin, Kilo, Hermes, OpenClaw, and other stdio MCP clients) directly to a local Autodesk Revit 2022-2027 session through its native .NET API. Query BIM elements, views, and schedules, model and edit geometry, coordinate MEP and structural systems, manage sheets and exports, and run C# scripts locally with no cloud relay.
+`abduljalil-mcp` connects MCP-capable AI clients (Claude, Antigravity, Codex, Grok Build, Pi, OpenCode, Devin, Kilo, Hermes, OpenClaw, and other stdio MCP clients) directly to a local Autodesk Revit 2022-2027 session through its native .NET API. Query BIM elements, views, and schedules, model and edit geometry, coordinate MEP and structural systems, manage sheets and exports, and run C# scripts locally with no cloud relay.
 
 | Aspect | Details |
 |---|---|
 | Host application | Autodesk Revit 2022-2027 (Windows desktop; mm at tool boundary) |
 | Architecture | .NET 10 MCP stdio server + in-process per-year Revit add-in |
 | Local transport | Loopback TCP (2022-2024) and Named Pipe (2025-2027), token-authenticated |
-| Tool surface | 266 typed tools across 24 toolsets (68 bare default) |
+| Tool surface | 270 typed tools across 24 toolsets (69 bare default) |
 | Safety controls | `--read-only` (107 tools), PID/document pinning, rollback-on-warning, atomic batching |
 | MCP protocol | MCP 2026-07-28 stdio (Tools, Tasks, Skills, Prompts, Resources, permission hints, response budgets) |
 | License | Apache-2.0 |
@@ -48,26 +44,7 @@
 | Geometry, rooms, links | Compute bounding boxes, volumes, clashes, and raycasts; manage rooms/areas/spaces, Revit/CAD links, and shared coordinates. |
 | Exports and checkpoints | Export PDF, DWG, DGN, DWF, IFC, NWC, FBX, gbXML, images, and CSV schedules; opt-in local save and checkpoints. |
 | C# scripting and ToolBaker | Run synchronous Roslyn C# (`revit_send_code_to_revit`) with structured JSON `data`, reusable modules, and optional personal baked tools. |
-| Host UI and reports | Follow live activity toasts, search History and Issues, open Reports with clickable `revit:` links, and switch among 15 UI languages. |
-
-## Showcase
-
-https://github.com/user-attachments/assets/5ac2f567-cb60-42e7-8483-bc20f4621f53
-
-*Animated walkthrough: the agent tags doors, sends a report, and a link in the report selects the door in Revit.*
-
-<img src="docs/images/agent-reports-demo.gif" alt="Agent tagging doors in Revit through rvt-mcp and sending a clickable report to the Reports window" width="720" />
-
-*Revit 2026 with Autodesk sample models: an agent tags doors through `rvt-mcp`, sends a report to the Revit Reports window, and clicking a link selects the element directly in Revit.*
-
-See the [tool descriptor benchmark](docs/benchmarks/2026-10-18-tool-descriptors.md) and [validation record](docs/testing/2026-10-18-v1.2.0-validation.md).
-
-Example prompts you can run immediately:
-
-- "Inspect the active view, list all doors on Level 1 missing a Mark value, and send a clickable report."
-- "Survey change impact on wall IDs `412890` and `412891`, change their type to `Generic - 200mm`, and read back the results."
-- "Read the Door Schedule fields and rows, flag duplicate marks, and export the schedule to CSV."
-- "Align the viewports on sheet `A101` in dry-run mode first, show the proposed move, and apply only after I confirm."
+| Host UI and reports | Follow live activity toasts, search History and Issues, open Reports with clickable `revit:` links, and switch among 16 UI languages. |
 
 ## Quick Start
 
@@ -76,7 +53,7 @@ Example prompts you can run immediately:
 Paste this prompt into an AI agent with local terminal access (Claude, Antigravity, Codex, Grok Build, Pi, OpenCode, Devin, Kilo, Hermes, OpenClaw, ...):
 
 ```text
-Check the current version of Revit in this PC and install the BIMwright rvt-mcp latest release for me
+Check the current version of Revit in this PC and install the Abduljalil abduljalil-mcp latest release for me
 ```
 
 https://github.com/user-attachments/assets/6e7e817a-4a1d-4bc0-9fe8-05a7da0ca5c4
@@ -85,11 +62,11 @@ https://github.com/user-attachments/assets/6e7e817a-4a1d-4bc0-9fe8-05a7da0ca5c4
 
 ### Option 2: Manual install (Windows Setup or PowerShell ZIP)
 
-**Windows Setup (.exe, from v2.6.1):** download `RvtMcp.Setup-<tag>-win-x64.exe` from [GitHub Releases](https://github.com/bimwright/rvt-mcp/releases/latest), close Revit, run the file, then choose your Revit versions and the AI apps to connect. No administrator rights are needed. The file is not code-signed yet, so compare it with its `.sha256` file if Windows asks before running it. To remove it later, use **Windows Settings -> Apps -> Installed apps -> rvt-mcp**.
+**Windows Setup (.exe, from v2.6.1):** download `AbduljalilMcp.Setup-<tag>-win-x64.exe` from [GitHub Releases](https://github.com/abduljalil2020/rvt-mcp/releases/latest), close Revit, run the file, then choose your Revit versions and the AI apps to connect. No administrator rights are needed. The file is not code-signed yet, so compare it with its `.sha256` file if Windows asks before running it. To remove it later, use **Windows Settings -> Apps -> Installed apps -> abduljalil-mcp**.
 
 **PowerShell Setup ZIP:**
 
-1. **Download latest release:** open [GitHub Releases](https://github.com/bimwright/rvt-mcp/releases/latest), download `RvtMcp.Setup-<tag>-win-x64.zip`, and extract it.
+1. **Download latest release:** open [GitHub Releases](https://github.com/abduljalil2020/rvt-mcp/releases/latest), download `AbduljalilMcp.Setup-<tag>-win-x64.zip`, and extract it.
 2. **Run the installer:** close Revit, open PowerShell in the extracted folder, preview with `-WhatIf`, then install:
 
 ```powershell
@@ -102,8 +79,8 @@ Replace `<name>` with the MCP client(s) to configure (for example `claude,codex`
 3. **Or install from source:** close Revit, clone this repository, and build the solution (auto-deploys per-year add-ins):
 
 ```powershell
-git clone https://github.com/bimwright/rvt-mcp.git
-cd rvt-mcp
+git clone https://github.com/abduljalil2020/rvt-mcp.git
+cd abduljalil-mcp
 dotnet build src/RvtMcp.sln -c Debug
 ```
 
@@ -146,7 +123,7 @@ Full Revit desktop only (Revit Viewer is not supported). Release Setup ZIPs pack
 |---|---:|---:|---:|---|
 | `query` | Yes | 17 | 17 | `revit_get_current_view_info`, `revit_ai_element_filter`, `revit_survey_change_impact` |
 | `create` | Yes | 0 | 8 | `revit_create_level`, `revit_create_grid`, `revit_create_line_based_element` |
-| `view` | Yes | 3 | 11 | `revit_create_view`, `revit_capture_view_image`, `revit_set_view_crop` |
+| `view` | Yes | 3 | 12 | `revit_create_view`, `revit_duplicate_view`, `revit_capture_view_image`, `revit_set_view_crop` |
 | `meta` | Yes | 19 | 32 | `revit_health`, `revit_switch_target`, `revit_batch_execute`, `revit_send_code_to_revit` |
 | `documents` | Optional | 0 | 3 | `revit_save_document`, `revit_save_checkpoint`, `revit_manage_checkpoints` |
 | `modify` | Optional | 0 | 9 | `revit_move_elements`, `revit_rotate_elements`, `revit_set_element_parameter_values` |
@@ -155,9 +132,9 @@ Full Revit desktop only (Revit Viewer is not supported). Release Setup ZIPs pack
 | `families` | Optional | 4 | 10 | `revit_list_loaded_families`, `revit_load_family_from_path`, `revit_audit_families` |
 | `graphics` | Optional | 3 | 12 | `revit_create_view_filter`, `revit_override_element_graphics`, `revit_list_phases` |
 | `export` | Optional | 2 | 16 | `revit_export_pdf`, `revit_export_dwg`, `revit_export_ifc`, `revit_batch_export_sheets` |
-| `annotation` | Optional | 3 | 14 | `revit_tag_elements`, `revit_create_dimensions`, `revit_find_untagged_elements` |
+| `annotation` | Optional | 3 | 16 | `revit_tag_elements`, `revit_move_tags`, `revit_create_dimensions`, `revit_find_untagged_elements` |
 | `mep` | Optional | 7 | 16 | `revit_create_duct`, `revit_create_pipe`, `revit_connect_mep_elements`, `revit_analyze_mep_network` |
-| `sheets` | Optional | 5 | 14 | `revit_create_sheet`, `revit_list_sheets`, `revit_align_viewports`, `revit_renumber_sheets` |
+| `sheets` | Optional | 5 | 15 | `revit_create_sheet`, `revit_list_sheets`, `revit_align_viewports`, `revit_move_viewport`, `revit_renumber_sheets` |
 | `materials` | Optional | 2 | 10 | `revit_list_materials`, `revit_assign_material_to_element`, `revit_get_material_takeoff` |
 | `geometry` | Optional | 12 | 13 | `revit_clash_detection`, `revit_measure_distance_between_elements`, `revit_create_mesh_shapes` |
 | `rooms` | Optional | 4 | 10 | `revit_list_rooms`, `revit_get_room_boundaries`, `revit_compute_room_finishes` |
@@ -170,7 +147,7 @@ Full Revit desktop only (Revit Viewer is not supported). Release Setup ZIPs pack
 | `toolbaker` | Optional | 1 | 5 | `revit_list_baked_tools`, `revit_run_baked_tool`, `revit_list_bake_suggestions` |
 | `modify` (experimental) | Off | 0 | 1 | `revit_preview_changes`, listed only with `--enable-preview-changes` or Settings, see [docs/tools.md](docs/tools.md#modify-optional---9-tools-0-read-only) |
 
-Bare startup registers **68** tools (39 read-only). `install.ps1` seeds `"toolsets": ["all"]` for **266** tools (107 read-only), including the 3 bake suggestion tools; suggestions stay empty until you opt in with `--enable-adaptive-bake`. Complete catalog: [docs/tools.md](docs/tools.md) | Prompts and workflows: [docs/workflows.md](docs/workflows.md).
+Bare startup registers **69** tools (39 read-only). `install.ps1` seeds `"toolsets": ["all"]` for **270** tools (107 read-only), including the 3 bake suggestion tools; suggestions stay empty until you opt in with `--enable-adaptive-bake`. Complete catalog: [docs/tools.md](docs/tools.md) | Prompts and workflows: [docs/workflows.md](docs/workflows.md).
 
 ## Safety and Permissions
 
@@ -179,7 +156,7 @@ Bare startup registers **68** tools (39 read-only). `install.ps1` seeds `"toolse
 - Unapproved Revit warnings and errors roll back by default and log to the local failure ledger ([docs/controlled-failures.md](docs/controlled-failures.md)).
 - `--read-only` strips all write, file-export, and code-execution tools at registration time (107 read-only tools across all toolsets).
 - `revit_send_code_to_revit` runs full-trust C# inside Revit; disable with `--disable-send-code` or `--read-only` when not needed.
-- Never approve broad `mcp__rvt-mcp__*` wildcards; use the test-verified 107-tool read-only allowlist in [docs/safety.md](docs/safety.md).
+- Never approve broad `mcp__abduljalil-mcp__*` wildcards; use the test-verified 107-tool read-only allowlist in [docs/safety.md](docs/safety.md).
 - Detailed security, multi-instance targeting, response budgets, and opt-in logging: [docs/safety.md](docs/safety.md) | [docs/configuration.md](docs/configuration.md).
 
 ## Documentation
@@ -190,10 +167,10 @@ Bare startup registers **68** tools (39 read-only). `install.ps1` seeds `"toolse
 | [AGENTS.md](AGENTS.md) | Agent installation and operating instructions |
 | [docs/install.md](docs/install.md) | Setup ZIP, upgrades, uninstall, NuGet, Claude Desktop MCPB, build from source |
 | [docs/mcp-client-wiring.md](docs/mcp-client-wiring.md) | Configuration for Claude, Antigravity, Codex, Grok Build, Pi, OpenCode, Devin, Kilo, Hermes, OpenClaw |
-| [docs/tools.md](docs/tools.md) | Full reference for all 266 built-in MCP tools across 24 toolsets |
+| [docs/tools.md](docs/tools.md) | Full reference for all 270 built-in MCP tools across 24 toolsets |
 | [docs/configuration.md](docs/configuration.md) | CLI flags, environment variables, JSON config, response budgets, log retention |
 | [docs/safety.md](docs/safety.md) | Target/document pinning, 107-tool read-only allowlist, permissions, C# scripting, health |
-| [docs/host-ui.md](docs/host-ui.md) | Ribbon controls, activity toasts, History, Issues, Reports window, 15 UI languages |
+| [docs/host-ui.md](docs/host-ui.md) | Ribbon controls, activity toasts, History, Issues, Reports window, 16 UI languages |
 | [docs/workflows.md](docs/workflows.md) | Built-in MCP prompts, safe edit loop, domain guides, and smoke checklist |
 | [docs/controlled-failures.md](docs/controlled-failures.md) | Warning policy, advisory Issues, native dialog decisions, pending-operation recovery |
 | [docs/send-code.md](docs/send-code.md) | `revit_send_code_to_revit` structured inputs, helper modules, failure handling |
@@ -201,18 +178,10 @@ Bare startup registers **68** tools (39 read-only). `install.ps1` seeds `"toolse
 
 ## Feedback
 
-Problems or feedback: https://bimwright.dev/feedback
-
-## The bimwright Family
-
-| Repository | Scope | License |
-|---|---|---|
-| [rvt-mcp](https://github.com/bimwright/rvt-mcp) | Autodesk Revit 2022-2027 MCP gateway (this repository) | Apache-2.0 |
-| [dwg-mcp](https://github.com/bimwright/dwg-mcp) | Autodesk AutoCAD 2022-2027 MCP gateway | Apache-2.0 |
-| [nwd-mcp](https://github.com/bimwright/nwd-mcp) | Autodesk Navisworks Manage 2022-2027 MCP gateway | Apache-2.0 |
-| [ipt-mcp](https://github.com/bimwright/ipt-mcp) | Autodesk Inventor 2022-2027 MCP gateway | Apache-2.0 |
-| [bim-wiki](https://github.com/bimwright/bim-wiki) | Bilingual BIM knowledge base (ISO 19650 and Vietnam BIM regulations) | CC-BY-SA 4.0 |
+Problems or feedback: https://github.com/abduljalil2020/rvt-mcp/issues
 
 ## License
 
-[Apache License 2.0](LICENSE). Autodesk and Revit are trademarks of Autodesk, Inc.; bimwright is an independent open-source project.
+[Apache License 2.0](LICENSE). Autodesk and Revit are trademarks of Autodesk, Inc.; abduljalil is an independent open-source project.
+
+This product is based on [rvt-mcp](https://github.com/bimwright/rvt-mcp), Copyright 2026 Khoa Le, and is distributed with changes. See [NOTICE](NOTICE).

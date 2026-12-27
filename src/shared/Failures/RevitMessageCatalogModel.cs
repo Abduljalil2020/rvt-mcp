@@ -69,7 +69,7 @@ namespace RvtMcp.Failures
 
         public static string CachePath(int revitYear)
         {
-            var root = RootOverride ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Bimwright", "rvt-mcp");
+            var root = RootOverride ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Abduljalil", "abduljalil-mcp");
             return Path.Combine(root, "catalog", "revit-" + revitYear + ".json");
         }
 
@@ -77,7 +77,7 @@ namespace RvtMcp.Failures
         {
             if (string.IsNullOrWhiteSpace(build) && string.IsNullOrWhiteSpace(language))
                 return CachePath(revitYear);
-            var root = RootOverride ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Bimwright", "rvt-mcp");
+            var root = RootOverride ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Abduljalil", "abduljalil-mcp");
             var fileName = "revit-" + revitYear + "-" + SanitizeSegment(build) + "-" + SanitizeSegment(language) + ".json";
             return Path.Combine(root, "catalog", fileName);
         }

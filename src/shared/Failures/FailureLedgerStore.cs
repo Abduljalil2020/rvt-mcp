@@ -20,7 +20,7 @@ namespace RvtMcp.Failures
         /// <summary>Receives the type and message of a swallowed write failure. The plugin points it at its local debug log.</summary>
         public static Action<string> Diagnostic;
         public string DatabasePath { get; }
-        public static string DefaultPath { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Bimwright", "rvt-mcp", "failures", "ledger.db"); } }
+        public static string DefaultPath { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Abduljalil", "abduljalil-mcp", "failures", "ledger.db"); } }
         private string PendingPath { get { return Path.Combine(Path.GetDirectoryName(DatabasePath), "pending"); } }
         public FailureLedgerStore(string dbPath = null, bool readOnly = false)
         { DatabasePath = Path.GetFullPath(dbPath ?? DefaultPath); _readOnly = readOnly; }
@@ -398,7 +398,7 @@ GROUP BY m.scope," + IncidentRevitYear + " ORDER BY 2 COLLATE NOCASE,3 DESC,m.sc
             }
         }
 
-        /// <summary>Reset backups kept in <see cref="BackupFolder"/>; <c>BIMWRIGHT_KEEP_ALL_LOGS</c> keeps every one.</summary>
+        /// <summary>Reset backups kept in <see cref="BackupFolder"/>; <c>ABDULJALIL_KEEP_ALL_LOGS</c> keeps every one.</summary>
         public const int KeptResetBackups = 5;
 
         private static readonly System.Text.RegularExpressions.Regex ResetBackupName = new System.Text.RegularExpressions.Regex(

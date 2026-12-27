@@ -1,16 +1,16 @@
 #Requires -Version 5.1
-# rvt-mcp values and setup fixture for InstallerContract.Tests.ps1 (BW-INSTALL-001).
+# abduljalil-mcp values and setup fixture for InstallerContract.Tests.ps1 (BW-INSTALL-001).
 # Each gateway has its own copy of this file; the test file itself is shared.
 
 $Product = @{
-    Id               = 'rvt-mcp'
+    Id               = 'abduljalil-mcp'
     HostProcess      = 'Revit'
-    ServerExe        = 'rvt-mcp.exe'
+    ServerExe        = 'abduljalil-mcp.exe'
     PackedYears      = @(2025)
     NotPackedYear    = 2024
     ExtraManagedYear = 2026
     # Pre-rename data root under %LOCALAPPDATA%; $null when the product has none.
-    LegacyRoot       = 'RvtMcp'
+    LegacyRoot       = 'AbduljalilMcp'
     # Server executable name of releases before the rename; old copies may still run it.
     LegacyServerExe  = 'RvtMcp.Server.exe'
 }
@@ -24,11 +24,11 @@ $getAddinIdFn = $productAst.Find({ param($n) $n -is [System.Management.Automatio
 # Where the plug-in payload for one host year lands. Revit's Addins\<year>\ folder
 # is shared with other vendors (IC-LAY-02), so RvtMcp\ is the product-owned
 # directory that exists iff this year is installed and holds removable files.
-function Get-ProductPluginPath([int]$Year) { Join-Path $env:APPDATA "Autodesk\Revit\Addins\$Year\RvtMcp" }
+function Get-ProductPluginPath([int]$Year) { Join-Path $env:APPDATA "Autodesk\Revit\Addins\$Year\AbduljalilMcp" }
 
 function New-ProductAddinXml([int]$Year) {
     $id = Get-RvtMcpAddinId $Year
-    return "<?xml version=`"1.0`" encoding=`"utf-8`"?><RevitAddIns><AddIn Type=`"Application`"><Name>RvtMcp Fixture $Year</Name><Assembly>RvtMcp\RvtMcp.Plugin.dll</Assembly><FullClassName>RvtMcp.Plugin.App</FullClassName><AddInId>{$id}</AddInId><VendorId>bimwright</VendorId></AddIn></RevitAddIns>"
+    return "<?xml version=`"1.0`" encoding=`"utf-8`"?><RevitAddIns><AddIn Type=`"Application`"><Name>RvtMcp Fixture $Year</Name><Assembly>AbduljalilMcp\AbduljalilMcp.Plugin.dll</Assembly><FullClassName>RvtMcp.Plugin.App</FullClassName><AddInId>{$id}</AddInId><VendorId>abduljalil</VendorId></AddIn></RevitAddIns>"
 }
 
 # A complete synthetic setup root: scripts from this repo, a fake per-year
@@ -52,15 +52,15 @@ function New-ProductSetup([string]$Root, [string]$ServerStub) {
         $stage = Join-Path ([IO.Path]::GetTempPath()) ('rvt-ic-zip-' + [guid]::NewGuid().ToString('N'))
         New-Item -ItemType Directory -Path $stage -Force | Out-Null
         try {
-            [IO.File]::WriteAllText((Join-Path $stage "RvtMcp.R$yy.addin"), (New-ProductAddinXml $year))
-            [IO.File]::WriteAllText((Join-Path $stage 'RvtMcp.Plugin.dll'), "fixture plug-in $year")
+            [IO.File]::WriteAllText((Join-Path $stage "AbduljalilMcp.R$yy.addin"), (New-ProductAddinXml $year))
+            [IO.File]::WriteAllText((Join-Path $stage 'AbduljalilMcp.Plugin.dll'), "fixture plug-in $year")
             [IO.Compression.ZipFile]::CreateFromDirectory($stage, $zipPath)
         } finally {
             Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue
         }
     }
     New-Item -ItemType Directory -Path (Join-Path $Root 'server') -Force | Out-Null
-    Copy-Item -LiteralPath $ServerStub -Destination (Join-Path $Root 'server/rvt-mcp.exe') -Force
+    Copy-Item -LiteralPath $ServerStub -Destination (Join-Path $Root 'server/abduljalil-mcp.exe') -Force
     Write-ProductManifest $Root
 }
 
@@ -75,7 +75,7 @@ function Write-ProductManifest([string]$Root) {
         [ordered]@{ year = $year; path = $rel; sha256 = (Get-FileHash -LiteralPath $full -Algorithm SHA256).Hash.ToLowerInvariant(); bytes = (Get-Item -LiteralPath $full).Length }
     })
     $manifest = [ordered]@{
-        name                = 'RvtMcp.Setup'
+        name                = 'AbduljalilMcp.Setup'
         version             = '99.0.0'
         commit              = 'fixture'
         dirty               = $false
@@ -83,7 +83,7 @@ function Write-ProductManifest([string]$Root) {
         packedYears         = @($Product.PackedYears)
         supportedYears      = @($Product.PackedYears)
         supportedRevitYears = @($Product.PackedYears)
-        server              = [ordered]@{ command = 'server/rvt-mcp.exe'; selfContained = $true; requiresDotnet = $false }
+        server              = [ordered]@{ command = 'server/abduljalil-mcp.exe'; selfContained = $true; requiresDotnet = $false }
         plugins             = $plugins
         files               = $files
     }
@@ -96,8 +96,8 @@ function Add-ProductManagedYear([int]$Year) {
     $addinsRoot = Split-Path -Parent $pluginDir
     New-Item -ItemType Directory -Path $pluginDir -Force | Out-Null
     $yy = '{0:00}' -f ($Year - 2000)
-    [IO.File]::WriteAllText((Join-Path $addinsRoot "RvtMcp.R$yy.addin"), (New-ProductAddinXml $Year))
-    [IO.File]::WriteAllText((Join-Path $pluginDir 'RvtMcp.Plugin.dll'), "older release $Year")
+    [IO.File]::WriteAllText((Join-Path $addinsRoot "AbduljalilMcp.R$yy.addin"), (New-ProductAddinXml $Year))
+    [IO.File]::WriteAllText((Join-Path $pluginDir 'AbduljalilMcp.Plugin.dll'), "older release $Year")
 }
 
 # A file inside the setup payload, to tamper with.

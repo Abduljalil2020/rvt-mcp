@@ -93,6 +93,7 @@ namespace RvtMcp.Plugin.Views.Settings
             WindowStartupLocation = WindowStartupLocation.CenterOwner;
             ShowInTaskbar = false;
             FontFamily = new FontFamily("Segoe UI");
+            UiDirection.Follow(this);
             FontSize = 13;
             Foreground = SettingsStyles.Text;
             Background = SettingsStyles.Background;
@@ -248,12 +249,11 @@ namespace RvtMcp.Plugin.Views.Settings
         private UIElement BuildHeader()
         {
             var subtitle = new Run { FontWeight = FontWeights.Normal, Foreground = SettingsStyles.Secondary };
-            _localizedText.Add(() => subtitle.Text = " " + SettingsText.Text("settings.header.subtitle", "Settings"));
+            _localizedText.Add(() => subtitle.Text = SettingsText.Text("settings.header.subtitle", "Settings"));
             var header = new TextBlock { FontSize = 16, FontWeight = FontWeights.SemiBold, Margin = new Thickness(20, 14, 20, 0), ToolTip = BrandAssets.ProductTag };
             header.Inlines.Add(new Run(BrandAssets.WordmarkLeft) { Foreground = SettingsStyles.BrandBim });
             header.Inlines.Add(new Run(BrandAssets.WordmarkRight) { Foreground = SettingsStyles.BrandWright });
             header.Inlines.Add(new Run("  |  ") { FontWeight = FontWeights.Normal, Foreground = SettingsStyles.NeutralDot });
-            header.Inlines.Add(new Run("RVT-MCP"));
             header.Inlines.Add(subtitle);
             return header;
         }
@@ -299,18 +299,20 @@ namespace RvtMcp.Plugin.Views.Settings
                 Row(RowLabel("settings.general.state", "State"), null, state, "listener"),
                 Row(_transportText, null, _copyPort)));
 
-            // Language is intentionally invariant English per the Settings contract.
+            // Language stays findable in English in every language; Arabic shows both.
             var languageTitle = SectionTitleText();
-            languageTitle.Text = InvariantLanguageText.Heading;
+            _localizedText.Add(() => languageTitle.Text = InvariantLanguageText.Heading);
             page.Children.Add(languageTitle);
             _language = new ComboBox { Width = 220 };
-            _language.Items.Add(new ComboBoxItem { Content = InvariantLanguageText.AutoOption, Tag = LocaleResolver.Auto });
+            var autoOption = new ComboBoxItem { Tag = LocaleResolver.Auto };
+            _localizedText.Add(() => autoOption.Content = InvariantLanguageText.AutoOption);
+            _language.Items.Add(autoOption);
             foreach (var locale in LocaleResolver.SupportedLocales)
                 _language.Items.Add(new ComboBoxItem { Content = LocaleResolver.NativeName(locale), Tag = locale });
             AutomationProperties.SetName(_language, InvariantLanguageText.AutomationName);
             AutomationProperties.SetHelpText(_language, InvariantLanguageText.AutomationHelp);
             var languageLabel = RowLabelText();
-            languageLabel.Text = InvariantLanguageText.RowLabel;
+            _localizedText.Add(() => languageLabel.Text = InvariantLanguageText.RowLabel);
             _languageCaption = RowCaptionText();
             page.Children.Add(Card(Row(languageLabel, _languageCaption, _language, "uiLanguage")));
 
@@ -431,7 +433,8 @@ namespace RvtMcp.Plugin.Views.Settings
             _toastReset = new Button { MinWidth = 120, Padding = new Thickness(10, 3, 10, 3) };
             LocalizedButton(_toastReset, "settings.toast.reset", "Reset position");
             var idleLabel = RowLabel("settings.toast.idle", "Idle duration");
-            _toastIdle = new ComboBox { Width = 120, ItemsSource = ToastIdleOptions, ItemStringFormat = "{0} s" };
+            _toastIdle = new ComboBox { Width = 120, ItemsSource = ToastIdleOptions };
+            _localizedText.Add(() => _toastIdle.ItemStringFormat = InvariantLanguageText.SecondsFormat);
             NameFromLabel(_toastIdle, idleLabel);
             page.Children.Add(Card(
                 Row(enabledLabel, RowCaption("settings.toast.enabled.help", "Takes effect immediately."), _toastEnabled, "enableToast"),
@@ -665,7 +668,7 @@ namespace RvtMcp.Plugin.Views.Settings
             page.Children.Add(Card(
                 Row(RowLabel("settings.about.author", "Author"), null, ValueText(_aboutInfo.Author)),
                 Row(RowLabel("settings.about.license", "License"), null, license),
-                Row(RowLabel("settings.about.copyright", "Copyright"), null, ValueText(_aboutInfo.Copyright))));
+                Row(RowLabel("settings.about.copyright", "Copyright"), null, ValueText(L.Latin(_aboutInfo.Copyright)))));
 
             var links = new WrapPanel { Margin = new Thickness(0, -6, 0, 0), HorizontalAlignment = HorizontalAlignment.Center };
             links.Children.Add(LinkButton("settings.about.github", "GitHub", () => OpenUrl(_aboutInfo.RepositoryUrl), external: true));
@@ -818,7 +821,8 @@ namespace RvtMcp.Plugin.Views.Settings
 
         private sealed class JournalHoursConverter : IValueConverter
         {
-            internal static string Label(int hours) => hours >= 48 && hours % 24 == 0 ? (hours / 24) + "d" : hours + "h";
+            internal static string Label(int hours) => hours >= 48 && hours % 24 == 0
+                ? (hours / 24) + InvariantLanguageText.DaySuffix : hours + InvariantLanguageText.HourSuffix;
             public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture) => value is int hours ? Label(hours) : "";
             public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture) => Binding.DoNothing;
         }
@@ -850,7 +854,7 @@ namespace RvtMcp.Plugin.Views.Settings
             _warningPolicyCaption.Text = SettingsText.Text("security.warningPolicy.help",
                 "Rollback is the default. Accept and log applies only to supported warnings with complete capture and durable recording.")
                 + (_viewModel.IsWarningPolicyWriteDisabled ? " " + SettingsText.Text("security.warningPolicy.environmentOverride",
-                    "BIMWRIGHT_WARNING_POLICY overrides the saved setting in this Revit process.") : "");
+                    "ABDULJALIL_WARNING_POLICY overrides the saved setting in this Revit process.") : "");
             AutomationProperties.SetHelpText(_warningPolicy, _warningPolicyCaption.Text);
             // Legacy values remain display-only; they never add a selectable preset or change the model.
             _journalHours.IsEditable = !_journalHours.Items.Contains(_viewModel.PersistSendCodeBodiesHours);
@@ -928,11 +932,11 @@ namespace RvtMcp.Plugin.Views.Settings
                 Dispatcher.BeginInvoke(new Action(UpdateLocalizedChrome));
                 return;
             }
-            Title = SettingsText.Text("settings.window.title", "rvt-mcp · Settings");
+            Title = SettingsText.Text("settings.window.title", "Abduljalil MCP · Settings");
             _tabItems[SettingsTab.General].Header = SettingsText.Text("settings.tab.general", "General");
             _tabItems[SettingsTab.Toast].Header = SettingsText.Text("settings.tab.toast", "Toast");
-            // Tools is an invariant tab caption by contract.
-            _tabItems[SettingsTab.Tools].Header = "Tools";
+            // Tools is an invariant tab caption by contract, except in Arabic.
+            _tabItems[SettingsTab.Tools].Header = InvariantLanguageText.ToolsTab;
             _tabItems[SettingsTab.About].Header = SettingsText.Text("settings.tab.about", "About");
             foreach (var update in _localizedText) update();
         }
@@ -1001,7 +1005,7 @@ namespace RvtMcp.Plugin.Views.Settings
             if (_closing || !_viewModel.IsDirty) return;
             var answer = MessageBox.Show(this,
                 SettingsText.Text("settings.footer.discardPrompt", "You have unapplied changes. Close without applying them?"),
-                SettingsText.Text("settings.window.title", "rvt-mcp · Settings"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
+                SettingsText.Text("settings.window.title", "Abduljalil MCP · Settings"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
             if (answer != MessageBoxResult.Yes) e.Cancel = true;
             else _closing = true;
         }

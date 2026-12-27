@@ -1,7 +1,7 @@
 #Requires -Version 7.0
 # A packaged gateway whose program file is replaced while it runs (issue #160).
 #
-# rvt-mcp.exe is a single-file program that reads some libraries from its own
+# abduljalil-mcp.exe is a single-file program that reads some libraries from its own
 # file on first use. This starts the real packaged exe in a throwaway profile,
 # swaps its folder the way install.ps1 does, and checks that the old process
 # asks for a client restart instead of blaming Revit. The only "Revit" is a
@@ -23,7 +23,7 @@ function Test([string]$Name, [scriptblock]$Body) {
 function Start-Gateway([string]$Name) {
     $dir = Join-Path $root "$Name\server\current"
     $userProfile = Join-Path $root "$Name\user"
-    $data = Join-Path $userProfile 'AppData\Local\Bimwright\rvt-mcp'
+    $data = Join-Path $userProfile 'AppData\Local\Abduljalil\abduljalil-mcp'
     New-Item -ItemType Directory -Path $dir, $data -Force | Out-Null
     Copy-Item -Path (Join-Path (Split-Path -Parent $ServerExe) '*') -Destination $dir -Recurse
     $pipe = "RvtMcp-test-$([guid]::NewGuid().ToString('N'))"
@@ -39,12 +39,12 @@ function Start-Gateway([string]$Name) {
     $psi = [Diagnostics.ProcessStartInfo]::new((Join-Path $dir (Split-Path -Leaf $ServerExe)))
     $psi.ArgumentList.Add('--toolsets'); $psi.ArgumentList.Add('query,meta')
     $psi.WorkingDirectory = $root
-    foreach ($key in @($psi.Environment.Keys | Where-Object { $_ -like 'BIMWRIGHT_*' })) { $null = $psi.Environment.Remove($key) }
+    foreach ($key in @($psi.Environment.Keys | Where-Object { $_ -like 'ABDULJALIL_*' })) { $null = $psi.Environment.Remove($key) }
     # Windows resolves the per-user folders from USERPROFILE, not from LOCALAPPDATA.
     $psi.Environment['USERPROFILE'] = $userProfile
     $psi.Environment['APPDATA'] = Join-Path $userProfile 'AppData\Roaming'
     $psi.Environment['LOCALAPPDATA'] = Join-Path $userProfile 'AppData\Local'
-    $psi.Environment['BIMWRIGHT_DISABLE_UPDATE_CHECK'] = '1'
+    $psi.Environment['ABDULJALIL_DISABLE_UPDATE_CHECK'] = '1'
     $psi.RedirectStandardInput = $psi.RedirectStandardOutput = $psi.RedirectStandardError = $true
     $gateway = [pscustomobject]@{ Process = [Diagnostics.Process]::Start($psi); Dir = $dir; Data = $data; Pipe = $listener; Accepted = $accepted; NextId = 1 }
     $null = $gateway.Process.StandardError.ReadToEndAsync()

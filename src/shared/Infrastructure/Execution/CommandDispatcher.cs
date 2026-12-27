@@ -70,6 +70,7 @@ namespace RvtMcp.Plugin
             Register(new Handlers.ManageCheckpointsHandler());
             // Phase 7: Views & Sheets
             Register(new Handlers.CreateViewHandler());
+            Register(new Handlers.DuplicateViewHandler());
             Register(new Handlers.PlaceViewOnSheetHandler());
             Register(new Handlers.SetViewStyleHandler());
             Register(new Handlers.SetViewOrientationHandler());
@@ -168,6 +169,7 @@ namespace RvtMcp.Plugin
             Register(new Handlers.RenumberSheetsHandler());
             Register(new Handlers.GetViewportGeometryHandler());
             Register(new Handlers.AlignViewportsHandler());
+            Register(new Handlers.MoveViewportHandler());
 
             // Wave 6: Materials
             Register(new Handlers.ListMaterialsHandler());
@@ -203,6 +205,8 @@ namespace RvtMcp.Plugin
             Register(new Handlers.CreateFilledRegionHandler());
             Register(new Handlers.CreateDetailLineHandler());
             Register(new Handlers.CreateCalloutViewHandler());
+            Register(new Handlers.MoveTagsHandler());
+            Register(new Handlers.SetGridBubbleElbowHandler());
             Register(new Handlers.ListKeynotesHandler());
             Register(new Handlers.ApplyKeynoteToElementHandler());
             Register(new Handlers.FindUntaggedElementsHandler());

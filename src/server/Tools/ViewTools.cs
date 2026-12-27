@@ -24,7 +24,7 @@ namespace RvtMcp.Server
             => await ToolGateway.CallAsync("analyze_sheet_layout", new { sheetNumber, sheetId, start_viewport = startViewport, max_viewports = maxViewports });
 
         [McpServerTool(Name = "revit_capture_view_image", ReadOnly = false, Destructive = true, Idempotent = false, OpenWorld = false), System.ComponentModel.Description(
-            "Export the active or specified view as png/jpeg (default 1600 pixels), optionally to an absolute output_path inside %TEMP%, %LOCALAPPDATA%\\Bimwright\\rvt-mcp\\captures\\ or a folder the user allowed (captureRoots). " +
+            "Export the active or specified view as png/jpeg (default 1600 pixels), optionally to an absolute output_path inside %TEMP%, %LOCALAPPDATA%\\Abduljalil\\abduljalil-mcp\\captures\\ or a folder the user allowed (captureRoots). " +
             "Returns the saved path and, when include_image=true (default) and it fits the response cap, the image inline. " +
             "Use pixel_size=768 or 1024 (or image_format='jpeg') for smaller context, or include_image=false for disk-only saves. " +
             "May overwrite files that Revit Undo cannot restore; back up the destination first.")]
@@ -70,6 +70,15 @@ namespace RvtMcp.Server
                     padding_mm
                 };
             });
+        }
+
+        [McpServerTool(Name = "revit_duplicate_view", ReadOnly = false, Destructive = false, Idempotent = false, OpenWorld = false), System.ComponentModel.Description("Duplicate one view. mode: duplicate (model only), with_detailing (also tags, dimensions and detail lines) or as_dependent. View by view_id or view_name; default active view. new_name is optional and must be unused. For sheets use revit_duplicate_sheet, for templates revit_duplicate_view_template. Example: view_name='Level 1', mode='with_detailing', new_name='Level 1 - Stairs'.")]
+        public static async Task<string> DuplicateView(long? view_id = null, string view_name = null, string mode = "duplicate", string new_name = null)
+        {
+            var blocked = ServerState.BlockIfReadOnly("duplicate_view");
+            if (blocked != null) return blocked;
+
+            return await ToolGateway.CallAsync("duplicate_view", new { view_id, view_name, mode, new_name });
         }
 
         [McpServerTool(Name = "revit_set_view_scale", ReadOnly = false, Destructive = true, Idempotent = false, OpenWorld = false), System.ComponentModel.Description("Replace a saved view scale; restore it with Revit Undo. Set the graphical scale denominator of a view (e.g., 50 for 1:50). Params: view_id (optional, default active), scale (required, positive integer). Call revit_survey_change_impact first and read back the result.")]

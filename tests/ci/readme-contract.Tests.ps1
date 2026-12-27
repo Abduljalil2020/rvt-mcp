@@ -13,7 +13,7 @@ function New-ValidFixture([string]$Root) {
 
     $contract = @{
         contractVersion = 'BW-DOC-001'
-        repo = 'rvt-mcp'
+        repo = 'abduljalil-mcp'
         profile = 'mcp-gateway'
         appName = 'Revit'
         maxLines = 250
@@ -24,10 +24,10 @@ function New-ValidFixture([string]$Root) {
         maxQuickStartLines = 45
         requiredKeywords = @('Revit', '2022-2027', 'BIM', 'MCP', '.NET', 'local', 'elements', 'views', 'schedules')
         forbiddenTerms = @('Cursor')
-        requiredHeadings = @('Overview', 'Capabilities', 'Showcase', 'Quick Start', 'Architecture', 'Supported Versions', 'Tools', 'Safety and Permissions', 'Documentation', 'The bimwright Family', 'License')
+        requiredHeadings = @('Overview', 'Capabilities', 'Showcase', 'Quick Start', 'Architecture', 'Supported Versions', 'Tools', 'Safety and Permissions', 'Documentation', 'The abduljalil Family', 'License')
         optionalHeadings = @('Showcase')
         requiredLanguages = @('README.md', 'README.vi.md', 'README.zh-CN.md', 'README.ja.md')
-        familyRepos = @('rvt-mcp', 'dwg-mcp', 'nwd-mcp', 'ipt-mcp', 'bim-wiki')
+        familyRepos = @('abduljalil-mcp', 'dwg-mcp', 'nwd-mcp', 'ipt-mcp', 'bim-wiki')
         expectedTotalTools = 2
         expectedDefaultTools = 2
         expectedReadOnlyAllTools = 1
@@ -59,8 +59,8 @@ function New-ValidFixture([string]$Root) {
     "`$publicDocs = @('docs/install.md','docs/mcp-client-wiring.md','docs/tools.md','docs/configuration.md','docs/safety.md','docs/host-ui.md','docs/workflows.md')" | Set-Content -LiteralPath (Join-Path $Root 'scripts/check-public-tree.ps1') -Encoding UTF8
 
     $readme = @'
-<!-- mcp-name: io.github.bimwright/rvt-mcp -->
-<h1 align="center">rvt-mcp</h1>
+<!-- mcp-name: io.github.abduljalil2020/rvt-mcp -->
+<h1 align="center">abduljalil-mcp</h1>
 <p align="center">Local MCP gateway for Autodesk Revit 2022-2027.</p>
 <p align="center">English | <a href="README.vi.md">Tieng Viet</a> | <a href="README.zh-CN.md">zh</a> | <a href="README.ja.md">ja</a></p>
 
@@ -81,7 +81,7 @@ Local .NET MCP gateway for Autodesk Revit 2022-2027 BIM elements, views, and sch
 ### Option 1: Agent-assisted install
 
 ```text
-Check the current version of Revit in this PC and install the BIMwright rvt-mcp latest release for me
+Check the current version of Revit in this PC and install the Abduljalil abduljalil-mcp latest release for me
 ```
 
 ### Option 2: Manual install (PowerShell Setup ZIP)
@@ -114,9 +114,9 @@ See [docs/safety.md](docs/safety.md).
 
 See [docs/install.md](docs/install.md).
 
-## The bimwright Family
+## The abduljalil Family
 
-- [rvt-mcp](https://github.com/bimwright/rvt-mcp)
+- [abduljalil-mcp](https://github.com/abduljalil2020/rvt-mcp)
 - [dwg-mcp](https://github.com/bimwright/dwg-mcp)
 - [nwd-mcp](https://github.com/bimwright/nwd-mcp)
 - [ipt-mcp](https://github.com/bimwright/ipt-mcp)

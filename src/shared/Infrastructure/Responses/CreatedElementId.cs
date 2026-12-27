@@ -27,6 +27,7 @@ namespace RvtMcp.Plugin
             ["create_filled_region"] = "filled_region_id",
             ["create_dimensions"] = "dimension_id",
             ["create_callout_view"] = "callout_view_id",
+            ["duplicate_view"] = "view_id",
             ["create_room_separator"] = "separator_ids",
             ["create_sheet"] = "sheet_id",
             ["create_placeholder_sheet"] = "sheet_id",

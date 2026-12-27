@@ -63,7 +63,7 @@ namespace RvtMcp.Tests.Shared.Security
         [InlineData("//attacker/share/file.json", "UNC")]
         [InlineData(@"\\?\UNC\attacker\share\file.json", "UNC")]
         [InlineData(@"\\?\C:\temp\file.json", "UNC")]
-        [InlineData(@"\\.\pipe\RvtMcp", "UNC")]
+        [InlineData(@"\\.\pipe\AbduljalilMcp", "UNC")]
         [InlineData(@"C:\temp\file.json:ads", "alternate data stream")]
         [InlineData(@"C:\temp\file.json.", "valid file")]
         [InlineData(@" C:\temp\file.json", "whitespace")]
@@ -107,7 +107,7 @@ namespace RvtMcp.Tests.Shared.Security
         }
 
         [Fact]
-        public void WriteFile_blocks_bimwright_config_addins_startup_and_system_directories()
+        public void WriteFile_blocks_abduljalil_config_addins_startup_and_system_directories()
         {
             var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             var appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
@@ -116,9 +116,9 @@ namespace RvtMcp.Tests.Shared.Security
 
             var targets = new[]
             {
-                Path.Combine(localAppData, "Bimwright", "rvt-mcp", "rvtmcp.config.json"),
-                Path.Combine(localAppData, "Bimwright", "rvt-mcp", "baked", "evil.json"),
-                Path.Combine(localAppData, "RvtMcp", "rvtmcp.config.json"),
+                Path.Combine(localAppData, "Abduljalil", "abduljalil-mcp", "rvtmcp.config.json"),
+                Path.Combine(localAppData, "Abduljalil", "abduljalil-mcp", "baked", "evil.json"),
+                Path.Combine(localAppData, "AbduljalilMcp", "rvtmcp.config.json"),
                 Path.Combine(appData, "Autodesk", "Revit", "Addins", "2026", "evil.json"),
                 Path.Combine(startup, "evil.json"),
                 Path.Combine(windows, "System32", "evil.json"),
@@ -156,8 +156,8 @@ namespace RvtMcp.Tests.Shared.Security
         [Fact]
         public void WriteFile_allows_sibling_folder_with_same_prefix_as_protected_root()
         {
-            var blockedRoot = Path.Combine(_root, "Bimwright");
-            var sibling = Path.Combine(_root, "BimwrightExports");
+            var blockedRoot = Path.Combine(_root, "Abduljalil");
+            var sibling = Path.Combine(_root, "AbduljalilExports");
             Directory.CreateDirectory(blockedRoot);
             Directory.CreateDirectory(sibling);
 
@@ -175,8 +175,8 @@ namespace RvtMcp.Tests.Shared.Security
         [Fact]
         public void WriteFolder_blocks_protected_root_itself_and_subfolders()
         {
-            var blockedRoot = Path.Combine(_root, "Bimwright");
-            var sub = Path.Combine(blockedRoot, "rvt-mcp");
+            var blockedRoot = Path.Combine(_root, "Abduljalil");
+            var sub = Path.Combine(blockedRoot, "abduljalil-mcp");
             Directory.CreateDirectory(sub);
 
             Assert.NotNull(ExportPathPolicy.ValidateWriteFolderPath(blockedRoot, "output_folder", requireExists: true, blockedRoots: new[] { blockedRoot }));
@@ -278,7 +278,7 @@ namespace RvtMcp.Tests.Shared.Security
         [Fact]
         public void Eight_dot_three_short_name_cannot_bypass_protected_directory()
         {
-            var longProtected = Path.Combine(_root, "BimwrightProtectedLongDir");
+            var longProtected = Path.Combine(_root, "AbduljalilProtectedLongDir");
             Directory.CreateDirectory(longProtected);
 
             // Query Windows 8.3 short path for longProtected; skip only if volume has 8.3 disabled.
@@ -394,8 +394,8 @@ namespace RvtMcp.Tests.Shared.Security
         }
 
         [Theory]
-        [InlineData(@"\\?\C:\Users\Admin\AppData\Local\Bimwright", @"C:\Users\Admin\AppData\Local\Bimwright")]
-        [InlineData(@"\\?\UNC\localhost\C$\Users\Admin\AppData\Local\Bimwright", @"C:\Users\Admin\AppData\Local\Bimwright")]
+        [InlineData(@"\\?\C:\Users\Admin\AppData\Local\Abduljalil", @"C:\Users\Admin\AppData\Local\Abduljalil")]
+        [InlineData(@"\\?\UNC\localhost\C$\Users\Admin\AppData\Local\Abduljalil", @"C:\Users\Admin\AppData\Local\Abduljalil")]
         [InlineData(@"\\?\UNC\127.0.0.1\d$\Projects\out.json", @"D:\Projects\out.json")]
         [InlineData(@"\\?\UNC\fileserver\share\out.json", @"\\fileserver\share\out.json")]
         public void NormalizeFinalPathPrefix_handles_extended_and_loopback_admin_share_paths(string raw, string expected)
@@ -404,12 +404,12 @@ namespace RvtMcp.Tests.Shared.Security
         }
 
         [Fact]
-        public void AllowedExactPaths_permits_only_default_shared_parameters_file_inside_bimwright()
+        public void AllowedExactPaths_permits_only_default_shared_parameters_file_inside_abduljalil()
         {
             var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            var defaultSharedParam = Path.Combine(localAppData, "Bimwright", "rvt-mcp", "shared-parameters.txt");
-            var otherTxt = Path.Combine(localAppData, "Bimwright", "rvt-mcp", "other.txt");
-            var configJson = Path.Combine(localAppData, "Bimwright", "rvt-mcp", "rvtmcp.config.json");
+            var defaultSharedParam = Path.Combine(localAppData, "Abduljalil", "abduljalil-mcp", "shared-parameters.txt");
+            var otherTxt = Path.Combine(localAppData, "Abduljalil", "abduljalil-mcp", "other.txt");
+            var configJson = Path.Combine(localAppData, "Abduljalil", "abduljalil-mcp", "rvtmcp.config.json");
 
             Assert.Null(ExportPathPolicy.ValidateWriteFilePath(
                 defaultSharedParam,

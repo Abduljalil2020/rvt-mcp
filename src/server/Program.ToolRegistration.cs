@@ -73,7 +73,7 @@ namespace RvtMcp.Server
 
         /// <summary>
         /// Experimental tools stay unlisted unless their switch is on, whatever the toolsets say
-        /// (revit_preview_changes: --enable-preview-changes, BIMWRIGHT_ENABLE_PREVIEW_CHANGES, "enablePreviewChanges").
+        /// (revit_preview_changes: --enable-preview-changes, ABDULJALIL_ENABLE_PREVIEW_CHANGES, "enablePreviewChanges").
         /// </summary>
         internal static bool IncludeExperimentalTool(string toolName, RvtMcpConfig config)
             => toolName != PreviewChangesToolName || config?.EnablePreviewChangesOrDefault == true;

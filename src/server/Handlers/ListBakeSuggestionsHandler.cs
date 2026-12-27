@@ -87,7 +87,7 @@ namespace RvtMcp.Server.Handlers
 
         internal const string AdaptiveBakeOffMessage =
             "Adaptive bake is off (the default), so no tool usage is recorded and there are no suggestions. " +
-            "To turn it on, start the server with --enable-adaptive-bake, set BIMWRIGHT_ENABLE_ADAPTIVE_BAKE=1, " +
+            "To turn it on, start the server with --enable-adaptive-bake, set ABDULJALIL_ENABLE_ADAPTIVE_BAKE=1, " +
             "or set \"enableAdaptiveBake\": true in rvtmcp.config.json, then restart the MCP server.";
 
         // Q9 9.4: the list result while adaptive bake is off. It has the normal fields, is always empty, says how

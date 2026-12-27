@@ -62,6 +62,16 @@ namespace RvtMcp.Plugin.Handlers
         CenterOnSheet
     }
 
+    /// <summary>The point of a viewport that move_viewport places on the sheet.</summary>
+    public enum ViewportAnchor
+    {
+        Center,
+        TopLeft,
+        TopRight,
+        BottomLeft,
+        BottomRight
+    }
+
     /// <summary>
     /// Sheet-space arithmetic for viewports, free of Revit API references so the test assembly can
     /// compile this file. A view's model-space crop box and its paper outline live in one paper frame
@@ -70,6 +80,32 @@ namespace RvtMcp.Plugin.Handlers
     /// </summary>
     public static class ViewportLayoutMath
     {
+        public static bool TryParseAnchor(string text, out ViewportAnchor anchor)
+        {
+            anchor = ViewportAnchor.Center;
+            switch ((text ?? "").Trim().ToLowerInvariant())
+            {
+                case "center": return true;
+                case "top_left": anchor = ViewportAnchor.TopLeft; return true;
+                case "top_right": anchor = ViewportAnchor.TopRight; return true;
+                case "bottom_left": anchor = ViewportAnchor.BottomLeft; return true;
+                case "bottom_right": anchor = ViewportAnchor.BottomRight; return true;
+                default: return false;
+            }
+        }
+
+        public static (double X, double Y) AnchorPoint(SheetRect rect, ViewportAnchor anchor)
+        {
+            switch (anchor)
+            {
+                case ViewportAnchor.TopLeft: return (rect.MinX, rect.MaxY);
+                case ViewportAnchor.TopRight: return (rect.MaxX, rect.MaxY);
+                case ViewportAnchor.BottomLeft: return (rect.MinX, rect.MinY);
+                case ViewportAnchor.BottomRight: return (rect.MaxX, rect.MinY);
+                default: return (rect.CenterX, rect.CenterY);
+            }
+        }
+
         /// <summary>Offset that moves the view's paper frame onto the sheet.</summary>
         public static (double X, double Y) PaperToSheetOffset(
             double boxCenterX, double boxCenterY,

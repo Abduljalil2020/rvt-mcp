@@ -104,7 +104,7 @@ internal static class ReportThemeChecks
             Expect(w.IsDarkTheme && ColorOf(w.Background) == Hex(0x101725), "live switch applies Dark Smoked Glass surface");
             var runs = w.TitleText.Inlines.OfType<Run>().ToList();
             Expect(ColorOf(runs[0].Foreground) == Hex(0xCBD5E1) && ColorOf(runs[1].Foreground) == Hex(0x34D399),
-                "Dark Smoked Glass uses high-contrast BIMwright wordmark");
+                "Dark Smoked Glass uses high-contrast Abduljalil wordmark");
             Expect(s.ViewModel.SelectedReport?.ReportId == DemoData.LongReport && Near(s.Wide.DetailScroll.VerticalOffset, 180),
                 "live theme switch preserves selection and reading scroll position");
 

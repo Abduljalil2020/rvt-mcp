@@ -91,7 +91,7 @@ namespace RvtMcp.Server
 
         [McpServerTool(Name = "revit_save_skill", ReadOnly = false, Destructive = true, Idempotent = false, OpenWorld = false),
          Description(
-             "Save a user-defined Markdown workflow skill to local MCP storage (%LOCALAPPDATA%\\Bimwright\\rvt-mcp\\skills\\<name>\\SKILL.md) without Revit. " +
+             "Save a user-defined Markdown workflow skill to local MCP storage (%LOCALAPPDATA%\\Abduljalil\\abduljalil-mcp\\skills\\<name>\\SKILL.md) without Revit. " +
              "Served immediately via MCP Skills and revit_get_workflow. Built-in skills cannot be overwritten. " +
              "Set overwrite=true to replace an existing user skill. Changes local storage; Revit Undo cannot restore it. " +
              "Example: {\"name\":\"company-bep\",\"description\":\"Company BIM naming and QA checklist.\",\"content\":\"# Company BEP\\n1. Check view naming.\"}.")]
@@ -160,7 +160,7 @@ namespace RvtMcp.Server
 
         [McpServerTool(Name = "revit_delete_skill", ReadOnly = false, Destructive = true, Idempotent = false, OpenWorld = false),
          Description(
-             "Delete a user-defined workflow skill from local MCP storage (%LOCALAPPDATA%\\Bimwright\\rvt-mcp\\skills\\<name>) without Revit. " +
+             "Delete a user-defined workflow skill from local MCP storage (%LOCALAPPDATA%\\Abduljalil\\abduljalil-mcp\\skills\\<name>) without Revit. " +
              "Built-in skills cannot be deleted. Immediately removes the skill from MCP Skills and revit_get_workflow. " +
              "Changes local storage; Revit Undo cannot restore it. Example: {\"name\":\"company-bep\"}.")]
         public static string DeleteSkill(

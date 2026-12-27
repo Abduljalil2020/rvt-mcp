@@ -126,6 +126,9 @@ internal static class Snapshots
         {
             var bounds = new Rect(0, 0, content.ActualWidth, content.ActualHeight);
             context.DrawRectangle(window.Background, null, bounds);
+            // The window applies the right-to-left mirroring, so rendering its content alone needs it here.
+            if (content.FlowDirection == FlowDirection.RightToLeft)
+                context.PushTransform(new ScaleTransform(-1, 1, bounds.Width / 2, 0));
             context.DrawRectangle(new VisualBrush(content) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = bounds }, null, bounds);
         }
         var bitmap = new RenderTargetBitmap((int)(content.ActualWidth * scale), (int)(content.ActualHeight * scale), 96 * scale, 96 * scale, PixelFormats.Pbgra32);

@@ -116,7 +116,7 @@ namespace RvtMcp.Plugin.Views.Toast
         private long _orbFeedbackLastRequest;
         private readonly Border _identityRow;
         private readonly TextBlock _titleText;
-        // Title = identity ("rvt-mcp 2027 · Claude") + PID. The PID is always laid out, so revealing it never moves
+        // Title = identity ("Abduljalil MCP 2027 · Claude") + PID. The PID is always laid out, so revealing it never moves
         // the card; its brush fades in on a deliberate hover.
         private readonly Run _titleIdentityRun = new Run();
         private readonly Run _titlePidRun;
@@ -401,6 +401,8 @@ namespace RvtMcp.Plugin.Views.Toast
             };
 
             var content = new Grid { Margin = new Thickness(11, 8.5, 11, 8.5) };
+            // Only the card content turns right to left: window placement, drag and slide use screen coordinates.
+            UiDirection.Follow(this, content);
             // Row 0: 1-row resting Dynamic Island capsule (orb + title + mini live count pill + close).
             content.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             // Row 1: hover-expanded 3-column recessed counter dock (Height = 0 at rest while staying laid out).
@@ -409,7 +411,7 @@ namespace RvtMcp.Plugin.Views.Toast
             content.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             // Row 3: auto-revealed latest capture thumbnail preview.
             content.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-            // Row 4: hover-revealed BIMwright wordmark.
+            // Row 4: hover-revealed Abduljalil wordmark.
             content.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
 
             var header = new DockPanel { LastChildFill = true };
@@ -2542,7 +2544,7 @@ namespace RvtMcp.Plugin.Views.Toast
 
         /// <summary>
         /// Compact host-identity intro: when a new activity card opens (fresh or after auto-dismiss), briefly shows
-        /// the host identity ("rvt-mcp 2027", without agent or PID) on the single compact line, then rolls it upward
+        /// the host identity ("Abduljalil MCP 2027", without agent or PID) on the single compact line, then rolls it upward
         /// out of the clipped slot as the latest tool title glides in from below.
         /// </summary>
         private void StartHostIntro()

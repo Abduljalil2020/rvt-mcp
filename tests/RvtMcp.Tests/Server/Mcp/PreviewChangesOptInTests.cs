@@ -36,7 +36,7 @@ namespace RvtMcp.Tests
         [Fact]
         public void Default_is_off()
         {
-            Assert.Equal("BIMWRIGHT_ENABLE_PREVIEW_CHANGES", RvtMcpConfig.EnvEnablePreviewChanges);
+            Assert.Equal("ABDULJALIL_ENABLE_PREVIEW_CHANGES", RvtMcpConfig.EnvEnablePreviewChanges);
             Assert.False(new RvtMcpConfig().EnablePreviewChangesOrDefault);
         }
 

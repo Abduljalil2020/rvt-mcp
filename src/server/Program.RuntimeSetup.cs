@@ -105,7 +105,7 @@ namespace RvtMcp.Server
                 services.AddHostedService(_ => new Memory.HistoryRecoveryService(ToolGateway.History));
         }
 
-        /// <summary>Parse a --target/BIMWRIGHT_TARGET/config selector (§6.1); R-codes get the educational error.</summary>
+        /// <summary>Parse a --target/ABDULJALIL_TARGET/config selector (§6.1); R-codes get the educational error.</summary>
         internal static bool TryResolveTargetSelector(string raw, out TargetSelector selector, out string error)
         {
             if (SelectorParser.TryParse(HostProduct.Revit, raw, out selector, out var selError, out var selMessage))

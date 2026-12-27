@@ -14,7 +14,7 @@ namespace RvtMcp.Plugin.Views.Settings
             get
             {
                 var description = SettingsText.AsciiDashes(Description);
-                if (!IsSummaryFallback) return description;
+                if (!IsSummaryFallback) return L.Latin(description);
                 var marker = SettingsText.Text("settings.tools.fallback", "(fallback)");
                 var suffix = " " + marker;
                 if (ToolSummaryCatalog.ScalarLength(description) + ToolSummaryCatalog.ScalarLength(suffix) <= 160)
@@ -26,7 +26,7 @@ namespace RvtMcp.Plugin.Views.Settings
         public bool IsSummaryFallback { get; internal set; }
         public string Source { get; internal set; }
         private string _timeoutDisplay, _timeoutHelpText;
-        public string TimeoutDisplay { get => SettingsText.AsciiDashes(_timeoutDisplay); internal set => _timeoutDisplay = value; }
+        public string TimeoutDisplay { get => L.Latin(SettingsText.AsciiDashes(_timeoutDisplay)); internal set => _timeoutDisplay = value; }
         public string TimeoutHelpText { get => SettingsText.AsciiDashes(_timeoutHelpText); internal set => _timeoutHelpText = value; }
 
         /// <summary>Name plus the full description, including text the cell ellipsizes.</summary>

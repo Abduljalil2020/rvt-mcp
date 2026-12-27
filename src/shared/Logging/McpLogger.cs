@@ -41,7 +41,7 @@ namespace RvtMcp.Plugin
         {
             var dir = Path.Combine(
                 LocalAppDataOverride ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "Bimwright", "rvt-mcp");
+                "Abduljalil", "abduljalil-mcp");
             Directory.CreateDirectory(dir);
             _logPath = Path.Combine(dir, "mcp-calls.jsonl");
 

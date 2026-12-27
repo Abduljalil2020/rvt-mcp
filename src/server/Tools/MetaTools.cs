@@ -202,7 +202,7 @@ namespace RvtMcp.Server
                     targets,
                     note = targets.Length == 0
                         ? sandbox.Detected ? ClientSandboxGuidance.Message
-                        : "No revit-*.json descriptors found. Start Revit and ensure the rvt-mcp plugin is loaded (Add-Ins ribbon)."
+                        : "No revit-*.json descriptors found. Start Revit and ensure the abduljalil-mcp plugin is loaded (Add-Ins ribbon)."
                         : ServerState.IsReadOnly ? ServerState.ReadOnlyTargetGuidance
                         : "Pin an instance with revit_switch_target — 'version' accepts a 4-digit year, 'pid:<n>' or 'id:<target_id>'. When several instances share a year, always pin with pid:<n>.",
                     update_available = UpdateStatus.ForStatusResult()

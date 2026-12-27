@@ -15,7 +15,7 @@ namespace RvtMcp.Plugin.Handlers
 
         public CommandResult Execute(UIApplication app, string paramsJson)
         {
-            var title = "RvtMcp";
+            var title = "Abduljalil MCP";
             var displayMessage = Localization.L.T("showMessage.defaultBody");
             var wireMessage = DefaultWireMessage;
             var echoMessage = false;

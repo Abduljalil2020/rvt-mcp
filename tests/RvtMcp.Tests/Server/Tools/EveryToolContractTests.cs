@@ -66,6 +66,7 @@ namespace RvtMcp.Tests
             ["revit_create_filled_region:points"] = new object[] { new object[] { 0.0, 0.0 }, new object[] { 1000.0, 0.0 }, new object[] { 1000.0, 1000.0 } },
             ["revit_create_room_separator:points"] = new object[] { new object[] { 0.0, 0.0 }, new object[] { 1000.0, 0.0 } },
             ["revit_create_dimensions:references"] = new object[] { new JObject { ["elementId"] = 1 }, new JObject { ["elementId"] = 2 } },
+            ["revit_move_tags:moves"] = "[{\"tag_id\":1,\"dx_mm\":100}]",
             ["revit_survey_change_impact:elementIds"] = new long[] { 1 },
         };
 

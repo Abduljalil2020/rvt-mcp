@@ -1,0 +1,21 @@
+Abduljalil MCP
+https://github.com/abduljalil2020/rvt-mcp
+
+This product is a modified version of rvt-mcp
+(https://github.com/bimwright/rvt-mcp, version 2.6.1).
+
+  Copyright 2026 Khoa Le
+  Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Changes made for Abduljalil MCP (December 2026), marked here as section 4(b) of
+the licence requires:
+
+  - Product name, wordmark, icons, add-in identifiers, install folders, data
+    folder, environment variables and update source changed. The two products
+    can be installed side by side.
+  - Arabic interface language with right-to-left layout, used by default.
+  - Tools added or extended for saving an already saved file under a new name,
+    duplicating views, callouts, moving tags, moving viewports, grid bubble
+    elbows and schedule number formats.
+
+The complete list of changed files is the Git history of the repository above.

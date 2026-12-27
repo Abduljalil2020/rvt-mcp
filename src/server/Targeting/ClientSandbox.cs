@@ -118,9 +118,9 @@ namespace RvtMcp.Server
         internal const string Code = "CLIENT_SANDBOXED";
 
         internal const string NextStep =
-            "rvt-mcp is running inside your MCP client's sandbox (a Windows AppContainer), so it cannot see or reach Revit on this computer. " +
+            "abduljalil-mcp is running inside your MCP client's sandbox (a Windows AppContainer), so it cannot see or reach Revit on this computer. " +
             "The command was not sent. The sandbox is how your client protects your computer by limiting what agent tools can access; " +
-            "Revit and rvt-mcp are working normally. To use rvt-mcp, a person must choose to let this one MCP server run outside the sandbox " +
+            "Revit and abduljalil-mcp are working normally. To use abduljalil-mcp, a person must choose to let this one MCP server run outside the sandbox " +
             "in the client's settings: prefer a per-server sandbox exception; otherwise use a client permission mode that runs local MCP servers unsandboxed. " +
             "Do not loosen file or folder permissions to work around it. Agents: report this to the user and do not try to bypass the sandbox.";
 

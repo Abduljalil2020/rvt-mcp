@@ -24,6 +24,7 @@ namespace RvtMcp.Plugin.Views
             Width = 660; MinWidth = 480; MinHeight = 320;
             SizeToContent = SizeToContent.Height;
             MaxHeight = SystemParameters.WorkArea.Height * 0.9; MaxWidth = SystemParameters.WorkArea.Width;
+            UiDirection.Follow(this);
             FontFamily = new FontFamily("Segoe UI"); FontSize = 12.5; Foreground = Text; Background = Page;
             UseLayoutRounding = true; SnapsToDevicePixels = true;
             Resources.MergedDictionaries.Add(BimwrightStyles.Dictionary);
@@ -134,7 +135,8 @@ namespace RvtMcp.Plugin.Views
         private static TextBox Selectable(string text, bool monospace) => new TextBox {
             Text = text, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, BorderThickness = new Thickness(0),
             Background = Brushes.Transparent, Foreground = Text, Padding = new Thickness(0),
-            FontFamily = new FontFamily(monospace ? "Consolas" : "Segoe UI"), FontSize = monospace ? 11.5 : 12.5
+            FontFamily = new FontFamily(monospace ? "Consolas" : "Segoe UI"), FontSize = monospace ? 11.5 : 12.5,
+            FlowDirection = monospace ? FlowDirection.LeftToRight : UiDirection.Current
         };
 
         private static SolidColorBrush Brush(string hex)

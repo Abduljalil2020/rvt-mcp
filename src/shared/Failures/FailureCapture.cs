@@ -169,7 +169,7 @@ namespace RvtMcp.Failures
                     {
                         var reason = elementIndex.LimitExceeded && elementIndex.ElementCount.HasValue
                             ? "The host document has " + elementIndex.ElementCount.Value + " elements, exceeding the configured failureElementIndexLimit ("
-                              + elementIndex.Limit + "). Raise failureElementIndexLimit (or BIMWRIGHT_FAILURE_ELEMENT_INDEX_LIMIT / --failure-element-index-limit) and rerun to build a fresh baseline without restarting Revit. "
+                              + elementIndex.Limit + "). Raise failureElementIndexLimit (or ABDULJALIL_FAILURE_ELEMENT_INDEX_LIMIT / --failure-element-index-limit) and rerun to build a fresh baseline without restarting Revit. "
                             : "The existing-element index for this document is incomplete and needs a fresh baseline before warning evidence can be classified. ";
                         return reason + "Inspect the model with read tools and report the capture limit to the user. " + admission + review;
                     }

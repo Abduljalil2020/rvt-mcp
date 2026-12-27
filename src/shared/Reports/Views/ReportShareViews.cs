@@ -158,6 +158,7 @@ namespace RvtMcp.Plugin.Reports.Views
             ResizeMode = ResizeMode.NoResize;
             WindowStartupLocation = WindowStartupLocation.CenterOwner;
             ShowInTaskbar = false;
+            UiDirection.Follow(this);
             FontFamily = ReportsStyles.Ui;
             FontSize = 12.5;
             Background = palette.Surface;

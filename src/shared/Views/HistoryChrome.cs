@@ -114,7 +114,7 @@ namespace RvtMcp.Plugin.Views
                 block.Inlines.Add(new Run(source.Substring(open + 2, close - open - 2)) { FontWeight = FontWeights.Bold });
                 index = close + 2;
             }
-            return new ToolTip { Content = block };
+            return new ToolTip { Content = block, FlowDirection = UiDirection.Current };
         }
 
         internal static void Guide(FrameworkElement element, string text)

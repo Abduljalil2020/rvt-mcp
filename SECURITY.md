@@ -6,9 +6,9 @@ Security updates are provided for the latest stable release series only. Develop
 
 ## Threat Model
 
-`rvt-mcp` runs locally only. The MCP server communicates with each in-process Revit plugin over an authenticated localhost transport — **TCP on `127.0.0.1` for Revit 2022–2024** and a **Named Pipe for Revit 2025–2027**. The attack surface is:
+`abduljalil-mcp` runs locally only. The MCP server communicates with each in-process Revit plugin over an authenticated localhost transport — **TCP on `127.0.0.1` for Revit 2022–2024** and a **Named Pipe for Revit 2025–2027**. The attack surface is:
 
-- Local processes that can read the discovery files (`%LOCALAPPDATA%\Bimwright\rvt-mcp\revit-<year>-<pid>.json` and legacy `revit-<year>.json`). The session token does not isolate other software running as the same Windows user.
+- Local processes that can read the discovery files (`%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\revit-<year>-<pid>.json` and legacy `revit-<year>.json`). The session token does not isolate other software running as the same Windows user.
 - Local processes that can connect to the TCP port or Named Pipe. On a shared Windows machine (Switch User, Remote Desktop Services), the loopback ports and the `\\.\pipe\` namespace are machine-wide, so this includes processes of other signed-in users.
 - Code executed via `revit_send_code_to_revit` (wire command `send_code_to_revit`) or materialized by the ToolBaker engine.
 - Content that comes from a model or a file: parameter values exported to CSV, and CSV/JSON files imported by `revit_workflow_data_roundtrip`.
@@ -37,7 +37,7 @@ Security updates are provided for the latest stable release series only. Develop
 - Export, import, shared-parameter, family and workflow tools check every caller path with `ExportPathPolicy` before Revit touches it.
 - Paths must be drive-rooted. UNC (`\\server\share`), device and extended (`\\?\`, `\\.\`), wildcard and alternate-data-stream paths are rejected, which also prevents outbound SMB/NTLM authentication from a path argument. Mapped drive letters stay allowed.
 - Symbolic links and directory junctions anywhere on the path are rejected, including dangling ones. The path is resolved to its final form (subst drives, 8.3 short names) before it is checked.
-- Writes into protected folders are rejected: `%LOCALAPPDATA%\Bimwright` (configuration, discovery files, logs), Revit add-in and Autodesk ApplicationPlugins folders, Startup folders, Windows and Program Files, MCP client configuration folders (`.claude`, `.cursor`, `.codex`, `.gemini`, Claude app data) and `.ssh`.
+- Writes into protected folders are rejected: `%LOCALAPPDATA%\Abduljalil` (configuration, discovery files, logs), Revit add-in and Autodesk ApplicationPlugins folders, Startup folders, Windows and Program Files, MCP client configuration folders (`.claude`, `.cursor`, `.codex`, `.gemini`, Claude app data) and `.ssh`.
 - Each tool accepts only its expected file extensions.
 
 ### Configuration file
@@ -62,23 +62,23 @@ Security updates are provided for the latest stable release series only. Develop
 - The MCP server also opens the pipe with `PipeOptions.CurrentUserOnly` and identification-only impersonation, so it connects only to a pipe owned by its own user and elevation level, and the pipe server cannot impersonate it. An elevated process owns objects as `BUILTIN\Administrators`: run Revit and the MCP client at the same elevation (both normal, or both "Run as administrator"). A mismatch returns `TARGET_UNAVAILABLE` and nothing is sent.
 - TCP (Revit 2022–2024): the server does not check which process owns the loopback port before sending the session token. The port is assigned by the OS and published only in the user's ACL-protected discovery file. On shared multi-user machines, prefer Revit 2025–2027 (Named Pipe).
 - MCP client transport: **stdio only** (no HTTP server listener; `--http` has been removed and exits with an error).
-- Any non-localhost plugin bind requires explicit `BIMWRIGHT_ALLOW_LAN_BIND=1` opt-in.
+- Any non-localhost plugin bind requires explicit `ABDULJALIL_ALLOW_LAN_BIND=1` opt-in.
 
 ### Dynamic code paths (`revit_send_code_to_revit`, ToolBaker)
-- `revit_send_code_to_revit` is on the default `meta` surface (hidden and blocked by `--read-only` or `--disable-send-code` / `BIMWRIGHT_ENABLE_SEND_CODE=0`) and executes through the same local authenticated MCP channel as the rest of the Revit tools.
+- `revit_send_code_to_revit` is on the default `meta` surface (hidden and blocked by `--read-only` or `--disable-send-code` / `ABDULJALIL_ENABLE_SEND_CODE=0`) and executes through the same local authenticated MCP channel as the rest of the Revit tools.
 - ToolBaker (`revit_run_baked_tool` and the bake suggestion tools) and adaptive bake (`apply_bake` and the opt-in usage recording behind suggestions) are gated independently via `--disable-toolbaker` and `--disable-adaptive-bake` (both are also disabled under `--read-only`). Adaptive bake is off by default; the suggestion tools stay registered with the `toolbaker` toolset either way, but bake nothing while it is off. `--disable-toolbaker` does **not** disable `revit_send_code_to_revit`; combine `--disable-send-code --disable-toolbaker` (or use `--read-only`) when a host profile must not expose any dynamic-code execution.
 - `revit_batch_execute` checks every sub-command before anything is sent to Revit: it must belong to a tool that the session's `--toolsets`, `--read-only` and `--disable-*` settings expose, otherwise the whole batch is rejected (`TOOL_DISABLED`), even with `continueOnError`. It also blocks `send_code_to_revit`, `run_baked_tool`, `apply_bake`, `open_model`, save/checkpoint commands, code-module commands, `report_task_result` and baked tools; the plug-in repeats the session policy check for each sub-command. ToolBaker runtime presets/macros cannot target `send_code_to_revit` or other restricted commands.
 - Baked tools are compiled only when ToolBaker is enabled and the session is not read-only or `CONFIG_CORRUPT`; at Revit startup the plug-in skips loading and compiling them otherwise. Baked tool names must match `[a-z][a-z0-9_]{2,63}` (no device names or path characters), and their files must stay inside the baked-tools folder.
 - The ToolBaker compiler policy allows only LINQ-to-Objects (`System.Linq.Enumerable` and its result types) and rejects `System.Linq.Expressions`, `Queryable`/`IQueryProvider` and Parallel LINQ, which could otherwise reach blocked APIs.
 - ToolBaker bakes require user approval per tool and operate under the host Revit process trust boundary. Treat `revit_send_code_to_revit` and baked tools as trusted-operator-only.
 - CLI flags on `RvtMcp.Server.exe` (`--read-only`, `--disable-send-code`, `--disable-toolbaker`, `--disable-adaptive-bake`) are forwarded to the plugin per session and can tighten (never relax) the plugin's own configuration; to lock down the plugin host itself against direct local same-user connections, set the corresponding policy in `rvtmcp.config.json` or Revit's process environment.
-- **Call logging & TTL `send_code` journal:** Call logging is off by default (`--enable-call-log`). When `persistSendCodeBodies` is explicitly enabled (requires call-log ON), redacted code bodies are written under `%LOCALAPPDATA%\Bimwright\rvt-mcp\send-code-journal.jsonl` for a configurable window of **1 hour to 14 days** (default 4 hours via `--persist-send-code-bodies-for`), and purged **7 days** after expiration or disablement unless `BIMWRIGHT_KEEP_ALL_LOGS=1` is set (which skips automatic log/journal/report deletion without changing the recording window). Protect local account access to prevent unauthorized reading of local log files.
+- **Call logging & TTL `send_code` journal:** Call logging is off by default (`--enable-call-log`). When `persistSendCodeBodies` is explicitly enabled (requires call-log ON), redacted code bodies are written under `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\send-code-journal.jsonl` for a configurable window of **1 hour to 14 days** (default 4 hours via `--persist-send-code-bodies-for`), and purged **7 days** after expiration or disablement unless `ABDULJALIL_KEEP_ALL_LOGS=1` is set (which skips automatic log/journal/report deletion without changing the recording window). Protect local account access to prevent unauthorized reading of local log files.
 
 ## Reporting a vulnerability
 
 **Please do not open a public GitHub issue for security-sensitive reports.**
 
-Report vulnerabilities privately using [GitHub Private Vulnerability Reporting](https://github.com/bimwright/rvt-mcp/security/advisories/new) (Security tab → Report a vulnerability).
+Report vulnerabilities privately using [GitHub Private Vulnerability Reporting](https://github.com/abduljalil2020/rvt-mcp/security/advisories/new) (Security tab → Report a vulnerability).
 
 Include:
 - Version and build identity (server + plugin) and Revit year.

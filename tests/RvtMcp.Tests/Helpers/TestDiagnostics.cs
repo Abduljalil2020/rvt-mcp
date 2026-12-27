@@ -7,7 +7,7 @@ namespace RvtMcp.Tests
 {
     /// <summary>
     /// Gateway and transport tests emit diagnostics. Before any test runs, the default
-    /// logger is pointed at a temporary root so no test writes the user's real rvt-mcp.log.
+    /// logger is pointed at a temporary root so no test writes the user's real abduljalil-mcp.log.
     /// Tests that set their own override restore this one afterwards.
     /// </summary>
     internal static class TestDiagnostics
@@ -22,7 +22,7 @@ namespace RvtMcp.Tests
             if (System.Runtime.Loader.AssemblyLoadContext.GetLoadContext(typeof(TestDiagnostics).Assembly)
                 != System.Runtime.Loader.AssemblyLoadContext.Default) return;
             DiagnosticLog.LocalAppDataOverride = Root;
-            // Retention tests never depend on BIMWRIGHT_KEEP_ALL_LOGS in the real environment.
+            // Retention tests never depend on ABDULJALIL_KEEP_ALL_LOGS in the real environment.
             LogRetentionPolicy.KeepAllOverride = false;
             AppDomain.CurrentDomain.ProcessExit += (_, __) =>
             {

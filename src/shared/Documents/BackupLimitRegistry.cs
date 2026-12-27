@@ -34,7 +34,7 @@ namespace RvtMcp.Plugin.Documents
 
         public static string DefaultPath => Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "Bimwright", "rvt-mcp", "documents", "backup-limits.json");
+            "Abduljalil", "abduljalil-mcp", "documents", "backup-limits.json");
 
         public BackupLimitRegistry(string path = null)
         {

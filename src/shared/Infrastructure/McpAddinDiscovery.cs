@@ -11,7 +11,8 @@ namespace RvtMcp.Plugin
     /// <summary>Read installed manifests only; never load another vendor's assembly.</summary>
     public static class McpAddinDiscovery
     {
-        private const string OwnId = "d50b0e16-5a4e-47e6-87ea-fa2890c758e3";
+        private const string OwnId = "5d298966-ae62-41fe-a029-765df6d64e86";
+        private const string OwnAssemblyFile = "AbduljalilMcp.Plugin.dll";
         private sealed class RegistrationGroup
         {
             public string Name;
@@ -62,7 +63,7 @@ namespace RvtMcp.Plugin
                     var assembly = ((string)addin.Element("Assembly") ?? "").Trim();
                     var idText = (string)addin.Element("AddInId") ?? (string)addin.Element("ClientId");
                     Guid.TryParse(idText, out var id);
-                    if (id == Guid.Parse(OwnId) || className.StartsWith("RvtMcp.Plugin.", StringComparison.Ordinal)) continue;
+                    if (id == Guid.Parse(OwnId) || IsOwnAssembly(assembly)) continue;
                     // Autodesk's own MCP is deliberately exempt, including read/write preview variants.
                     if (string.Equals(((string)addin.Element("VendorId"))?.Trim(), "ADSK", StringComparison.OrdinalIgnoreCase)
                         && className.StartsWith("Autodesk.RevitMcpServer.", StringComparison.Ordinal)) continue;
@@ -91,6 +92,11 @@ namespace RvtMcp.Plugin
             }
             return groups.Select(g => g.Name).ToArray();
         }
+
+        // The class namespace is shared with the project this one is based on, so it cannot tell the two
+        // add-ins apart when both are installed. The assembly file name can.
+        private static bool IsOwnAssembly(string assembly) =>
+            assembly.EndsWith(OwnAssemblyFile, StringComparison.OrdinalIgnoreCase);
 
         private static bool HasMcpName(params string[] values)
         {

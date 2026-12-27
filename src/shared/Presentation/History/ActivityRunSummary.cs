@@ -95,10 +95,10 @@ namespace RvtMcp.Plugin.Presentation.History
             var tokensValue = entry.OutputSpilled
                 ? $"~{FormatTokens(inTokens)} in / ~{FormatTokens(outTokens)} inline (~{FormatTokens(fullOutputTokens)} spilled)"
                 : $"~{FormatTokens(inTokens)} in / ~{FormatTokens(outTokens)} out";
-            var tokensCompact = $"~{FormatTokens(inTokens + outTokens)} tok";
+            var tokensCompact = L.Latin($"~{FormatTokens(inTokens + outTokens)} tok");
             fields.Add(new ActivityRunField(
                 L.T("history.run.tokens"),
-                tokensValue,
+                L.Latin(tokensValue),
                 entry.OutputSpilled ? UiTone.Review : UiTone.Neutral,
                 tooltip: L.T("history.run.tokensTooltip")));
 
@@ -207,19 +207,19 @@ namespace RvtMcp.Plugin.Presentation.History
         {
             if (durationMs < 0) durationMs = 0;
             if (durationMs < 1000)
-                return durationMs.ToString(CultureInfo.InvariantCulture) + " ms";
+                return L.Latin(durationMs.ToString(CultureInfo.InvariantCulture) + " ms");
             var seconds = durationMs / 1000d;
-            return seconds.ToString("0.00", CultureInfo.InvariantCulture) + " s ("
-                + durationMs.ToString("N0", CultureInfo.InvariantCulture) + " ms)";
+            return L.Latin(seconds.ToString("0.00", CultureInfo.InvariantCulture) + " s ("
+                + durationMs.ToString("N0", CultureInfo.InvariantCulture) + " ms)");
         }
 
         public static string FormatBytes(int bytes)
         {
-            if (bytes <= 0) return "0 B";
-            if (bytes < 1024) return bytes.ToString(CultureInfo.InvariantCulture) + " B";
+            if (bytes <= 0) return L.Latin("0 B");
+            if (bytes < 1024) return L.Latin(bytes.ToString(CultureInfo.InvariantCulture) + " B");
             if (bytes < 1024 * 1024)
-                return (bytes / 1024d).ToString("0.0", CultureInfo.InvariantCulture) + " KB";
-            return (bytes / (1024d * 1024d)).ToString("0.00", CultureInfo.InvariantCulture) + " MB";
+                return L.Latin((bytes / 1024d).ToString("0.0", CultureInfo.InvariantCulture) + " KB");
+            return L.Latin((bytes / (1024d * 1024d)).ToString("0.00", CultureInfo.InvariantCulture) + " MB");
         }
     }
 }

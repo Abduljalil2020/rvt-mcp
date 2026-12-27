@@ -102,7 +102,7 @@ namespace RvtMcp.Tests
             Assert.False((bool)root["adaptive_bake_enabled"]!);
             var message = (string)root["message"]!;
             Assert.Contains("--enable-adaptive-bake", message);
-            Assert.Contains("BIMWRIGHT_ENABLE_ADAPTIVE_BAKE=1", message);
+            Assert.Contains("ABDULJALIL_ENABLE_ADAPTIVE_BAKE=1", message);
             Assert.Contains("\"enableAdaptiveBake\": true", message);
             // Nothing is recorded or created while it is off: no bake.db, no usage.jsonl, no wire call.
             Assert.Empty(Directory.EnumerateFileSystemEntries(_root));

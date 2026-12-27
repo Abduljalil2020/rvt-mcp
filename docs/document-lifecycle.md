@@ -15,7 +15,7 @@ Use `revit_get_document_state` before saving and follow the returned `policy`. A
 
 The `documents` toolset is off in bare server defaults. Enable `--toolsets all`, or include both `meta` and `documents` in an explicit toolset list; selecting `documents` alone does not include the state tool. An installed configuration may already select `all`. `--read-only` keeps the state tool when `meta` is enabled, but removes all three `documents` tools, including the list action. The three `documents` commands must be called directly: `revit_batch_execute` refuses them, including `manage_checkpoints` with `action="list"`.
 
-`revit_save_document` and `revit_save_checkpoint` take `allow_format_upgrade` (default `false`) and `timeout_seconds` (1-900, default 600). `revit_save_document` also takes `save_as_path` for the first save of a document without a project file; see below. `revit_manage_checkpoints` takes the same `timeout_seconds`, because a restore copies the whole model file. A caller timeout can occur while Revit is still processing the operation. Inspect its operation receipt and `revit_get_operation_status` before deciding what to do; do not blindly retry a save.
+`revit_save_document` and `revit_save_checkpoint` take `allow_format_upgrade` (default `false`) and `timeout_seconds` (1-900, default 600). `revit_save_document` also takes `save_as_path` for the first save of a document without a project file and for Save As of a local project; see below. `revit_manage_checkpoints` takes the same `timeout_seconds`, because a restore copies the whole model file. A caller timeout can occur while Revit is still processing the operation. Inspect its operation receipt and `revit_get_operation_status` before deciding what to do; do not blindly retry a save.
 
 ## Inspecting a document
 
@@ -35,7 +35,7 @@ Unavailable observations remain unknown rather than being guessed. Check the doc
 
 | Mode | Save | Checkpoint / manage |
 | --- | --- | --- |
-| `local_file` | Save a non-workshared `.rvt` at its existing path. | Supported. |
+| `local_file` | Save a non-workshared `.rvt` at its existing path, or Save As to a new path the user gave with `save_as_path`. | Supported. |
 | `template` | A `.rte` opened for editing. Saving in place is refused so the template is never overwritten; save it as a new `.rvt` with `save_as_path`. Saving the template itself is left to the user in Revit. | Not supported. |
 | `family` | Save a family at its existing path. | Supported. |
 | `workshared_local` | Save only the local file. Sync to central is not supported; tell the user about unsynchronized changes. | Not supported. |
@@ -47,11 +47,11 @@ If a workshared document's central path cannot be read, the state returns `mode=
 
 For `revit_save_document`, checks stop in this order: an active document and an allowed mode; file exists; disk save count has not changed; if unmodified, return `saved=false, reason="no_changes"`; then check format upgrade and file ReadOnly. An unmodified file therefore returns `no_changes` before the upgrade and ReadOnly checks. A modified file in an older format requires the user's explicit approval and `allow_format_upgrade=true`; a modified file whose format cannot be determined is refused. The tool never clears ReadOnly on the user's working file.
 
-### Saving a document without a project file
+### Saving to a new file
 
-An `unsaved` document, or a `template` (`.rte`) opened with `revit_open_model`, has no project file of its own. Save it with `revit_save_document(save_as_path=...)`, an absolute local `.rvt` path that **the user gave**; the agent never chooses the path. This is how a new project is started from a template. `save_as_path` is refused for every other mode (`SAVE_AS_NOT_ALLOWED`); copies of a saved model are checkpoints.
+An `unsaved` document, or a `template` (`.rte`) opened with `revit_open_model`, has no project file of its own. Save it with `revit_save_document(save_as_path=...)`, an absolute local `.rvt` path that **the user gave**; the agent never chooses the path. This is how a new project is started from a template. On a `local_file` the same argument is Save As: the open project becomes the new file, and the original file keeps its last saved state, so changes not saved before are only in the new file. `save_as_path` is refused for families, workshared and cloud models (`SAVE_AS_NOT_ALLOWED`). To keep a copy and stay in the same file, use a checkpoint.
 
-The path must start with a drive letter, end in `.rvt`, and be on a local drive (UNC paths and mapped network drives are refused). Its folder must exist, it must not be the file of another open document, and an existing file is **never overwritten**. The new file is created with `MaximumBackups=20` and recorded with `ensured_by="raised"`. The response has `saved_as=true`, `source_mode` (`unsaved` or `template`) and the new `path`; the document's mode is then `local_file`, and later saves follow the rules above. The template file itself is not changed.
+The path must start with a drive letter, end in `.rvt`, and be on a local drive (UNC paths and mapped network drives are refused). Its folder must exist, it must not be the file of another open document, and an existing file is **never overwritten**. The new file is created with `MaximumBackups=20` and recorded with `ensured_by="raised"`. The response has `saved_as=true`, `source_mode` (`unsaved`, `template` or `local_file`), `source_path` (the original file, or null) and the new `path`; the document's mode is then `local_file`, and later saves follow the rules above. The template file itself is not changed.
 
 Revit's existing native-action guard still applies. If a save requires a user decision, inspect `_failure` and the Issues record; a user can grant the native action once in History → Issues, after which the agent retries the **same** command. Saving a workshared local, including the first save of a newly created local, needs no such grant unless the save would upgrade the file format; saving a central opened directly still does. This is separate from approval to upgrade a file format. See [controlled failures](controlled-failures.md).
 
@@ -65,7 +65,7 @@ For a local file or family, the target is **at least 20** Revit backups, not a m
 - Without a record, at least 20 matching backups demonstrate a limit of at least 20: use normal Save, retain the existing setting, and record `ensured_by="observed"` with `raised_now=false`.
 - Without a record and with fewer than 20 matching backups, SaveAs to the **same path** with `MaximumBackups=20`; after the save, record `ensured_by="raised"` and return `raised_now=true`.
 
-The per-user registry is `%LOCALAPPDATA%\Bimwright\rvt-mcp\documents\backup-limits.json`, keyed by normalized full path. An unreadable or invalid registry is treated as empty; a successful save can proceed even if a later registry write fails or times out, with a warning. A later save may raise the limit again. The registry cannot detect a subsequent manual change of the Revit setting. Since Revit's current limit cannot be read, an unregistered file configured above 20 but with fewer than 20 backups will be set to 20; an unrelated file matching the backup naming pattern can also be counted. A workshared local save does not use this local-file backup policy and does not sync central.
+The per-user registry is `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\documents\backup-limits.json`, keyed by normalized full path. An unreadable or invalid registry is treated as empty; a successful save can proceed even if a later registry write fails or times out, with a warning. A later save may raise the limit again. The registry cannot detect a subsequent manual change of the Revit setting. Since Revit's current limit cannot be read, an unregistered file configured above 20 but with fewer than 20 backups will be set to 20; an unrelated file matching the backup naming pattern can also be counted. A workshared local save does not use this local-file backup policy and does not sync central.
 
 ## Creating a checkpoint
 
@@ -98,7 +98,7 @@ The following errors are in addition to ordinary argument validation and the sha
 | `CLOUD_MODEL_UNSUPPORTED` | The requested write is not supported for a cloud model. |
 | `DOCUMENT_NEVER_SAVED` | The document has no path. Save with `save_as_path` the user gave, or Save As in Revit. |
 | `TEMPLATE_SAVE_AS_REQUIRED` | The active document is a `.rte` template; it is not saved in place. Use `save_as_path` for a new `.rvt`. |
-| `SAVE_AS_NOT_ALLOWED` | `save_as_path` was given for a document that already has its own file, or whose mode is unsupported. |
+| `SAVE_AS_NOT_ALLOWED` | `save_as_path` was given for a family, a workshared or cloud model, or a document whose mode is unsupported. |
 | `SAVE_AS_PATH_INVALID` | `save_as_path` is not an absolute local `.rvt` path; the message gives the reason. |
 | `SAVE_AS_PATH_IN_USE` | `save_as_path` is the file of another open document. |
 | `SAVE_AS_FOLDER_MISSING` | The folder of `save_as_path` does not exist on the Revit machine. |

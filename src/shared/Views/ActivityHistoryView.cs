@@ -736,6 +736,7 @@ namespace RvtMcp.Plugin.Views
                 _serverDescRow.Visibility = Visibility.Collapsed;
                 _serverDescBox.Text = "";
                 _whatDesc.Text = L.T("history.detail.selectPrompt");
+                _whatDesc.FlowDirection = UiDirection.Current;
                 _whatDesc.Visibility = Visibility.Visible;
                 UpdateCopyButtons();
                 return;
@@ -743,6 +744,7 @@ namespace RvtMcp.Plugin.Views
 
             var pluginDesc = entry.ToolDescription ?? "";
             _whatDesc.Text = pluginDesc;
+            _whatDesc.FlowDirection = UiDirection.ForText(pluginDesc);
             _whatDesc.Visibility = string.IsNullOrEmpty(pluginDesc) && _vm.ShowServerDescription
                 ? Visibility.Collapsed
                 : Visibility.Visible;
@@ -756,10 +758,12 @@ namespace RvtMcp.Plugin.Views
                 {
                     serverCopy = serverDesc;
                     _serverDescBox.Text = serverDesc;
+                    _serverDescBox.FlowDirection = UiDirection.ForText(serverDesc);
                 }
                 else
                 {
                     _serverDescBox.Text = L.T("history.what.serverUnavailable");
+                    _serverDescBox.FlowDirection = UiDirection.Current;
                 }
             }
             else
@@ -1131,7 +1135,7 @@ namespace RvtMcp.Plugin.Views
                 btnContent.Children.Add(new TextBlock
                 {
                     Text = $"{parentRowNum}.{child.BatchChildIndex} ",
-                    FontFamily = new FontFamily("Consolas"),
+                    FontFamily = new FontFamily("Consolas"), FlowDirection = FlowDirection.LeftToRight,
                     FontSize = 10.5,
                     FontWeight = FontWeights.SemiBold,
                     Foreground = FrozenBrush(0x4F, 0x46, 0xE5),
@@ -1140,7 +1144,7 @@ namespace RvtMcp.Plugin.Views
                 btnContent.Children.Add(new TextBlock
                 {
                     Text = child.ToolName + " ",
-                    FontFamily = new FontFamily("Consolas"),
+                    FontFamily = new FontFamily("Consolas"), FlowDirection = FlowDirection.LeftToRight,
                     FontSize = 10.5,
                     Foreground = FrozenBrush(0x1E, 0x29, 0x3B),
                     VerticalAlignment = VerticalAlignment.Center
@@ -1200,7 +1204,7 @@ namespace RvtMcp.Plugin.Views
 
             var flow = new FlowDocument
             {
-                FontFamily = mono,
+                FontFamily = mono, FlowDirection = FlowDirection.LeftToRight,
                 FontSize = fontSize,
                 PagePadding = new Thickness(0),
                 LineHeight = lineHeight
@@ -1257,7 +1261,7 @@ namespace RvtMcp.Plugin.Views
                 Margin = new Thickness(0),
                 VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-                FontFamily = mono,
+                FontFamily = mono, FlowDirection = FlowDirection.LeftToRight,
                 FontSize = fontSize
             };
 
@@ -1279,7 +1283,7 @@ namespace RvtMcp.Plugin.Views
                     Child = new TextBlock
                     {
                         Text = gutterSb.ToString(),
-                        FontFamily = mono,
+                        FontFamily = mono, FlowDirection = FlowDirection.LeftToRight,
                         FontSize = fontSize,
                         LineHeight = lineHeight,
                         LineStackingStrategy = LineStackingStrategy.BlockLineHeight,
@@ -1523,7 +1527,7 @@ namespace RvtMcp.Plugin.Views
                 Text = spill.DisplayPath,
                 IsReadOnly = true,
                 IsTabStop = false,
-                FontFamily = new FontFamily("Consolas"),
+                FontFamily = new FontFamily("Consolas"), FlowDirection = FlowDirection.LeftToRight,
                 FontSize = 11,
                 Foreground = FrozenBrush(0x78, 0x35, 0x0F),
                 Background = Brushes.Transparent,
@@ -1630,7 +1634,7 @@ namespace RvtMcp.Plugin.Views
                     Margin = new Thickness(0, 0, 5, 3),
                     Child = new TextBlock
                     {
-                        FontFamily = new FontFamily("Consolas"),
+                        FontFamily = new FontFamily("Consolas"), FlowDirection = FlowDirection.LeftToRight,
                         FontSize = 10.5,
                         Inlines =
                         {
@@ -1646,7 +1650,7 @@ namespace RvtMcp.Plugin.Views
                 metaWrap.Children.Add(new TextBlock
                 {
                     Text = $"{tabular.ArrayKey} ({tabular.Rows.Count})",
-                    FontFamily = new FontFamily("Consolas"),
+                    FontFamily = new FontFamily("Consolas"), FlowDirection = FlowDirection.LeftToRight,
                     FontSize = 10.5,
                     Foreground = keyBrush,
                     VerticalAlignment = VerticalAlignment.Center
@@ -1719,6 +1723,7 @@ namespace RvtMcp.Plugin.Views
                 };
                 var cellStyle = new Style(typeof(TextBlock));
                 cellStyle.Setters.Add(new Setter(TextBlock.FontFamilyProperty, new FontFamily("Consolas")));
+                cellStyle.Setters.Add(new Setter(FrameworkElement.FlowDirectionProperty, FlowDirection.LeftToRight));
                 cellStyle.Setters.Add(new Setter(TextBlock.FontSizeProperty, 11.0));
                 cellStyle.Setters.Add(new Setter(TextBlock.ForegroundProperty, FrozenBrush(0x1E, 0x29, 0x3B)));
                 cellStyle.Setters.Add(new Setter(TextBlock.PaddingProperty, new Thickness(4, 2, 4, 2)));
@@ -1823,7 +1828,7 @@ namespace RvtMcp.Plugin.Views
                                             ("name", prop.Name), ("value", newVal),
                                             ("old", oldVal), ("delta", sign + delta.ToString()))),
                                         Foreground = FrozenBrush(0x03, 0x69, 0xA1),
-                                        FontFamily = new FontFamily("Consolas"),
+                                        FontFamily = new FontFamily("Consolas"), FlowDirection = FlowDirection.LeftToRight,
                                         FontSize = 10.5
                                     }
                                 });
@@ -2560,7 +2565,7 @@ namespace RvtMcp.Plugin.Views
                 if (!(value is McpCallEntry e)) return string.Empty;
                 if (e.IsBatchChild) return e.ToolName;
                 var batch = _owner.GetBatchSummary(e);
-                return batch != null ? $"{e.ToolName} ({batch.TotalCommands})" : e.ToolName;
+                return batch != null ? L.Latin($"{e.ToolName} ({batch.TotalCommands})") : e.ToolName;
             }
             public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
                 => throw new NotImplementedException();

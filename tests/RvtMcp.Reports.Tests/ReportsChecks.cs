@@ -40,7 +40,7 @@ internal static class ReportsChecks
                 && view.QuickPreviewButton.IsEnabled,
                 "QuickPreview is a toggle button with a tooltip and accessible name");
             Expect(view.Changes.IsExpanded, "actual changes start open");
-            Expect(w.Title == "BIMwright - Agent report" && w.HostDetailsText.Contains(s.Runtime.HostStatus.Display),
+            Expect(w.Title == "Abduljalil MCP - Agent report" && w.HostDetailsText.Contains(s.Runtime.HostStatus.Display),
                 "short caption keeps host details in accessibility help");
             Expect(w.WideButton.IsChecked == true && w.CompactButton.IsChecked == false, "wide mode button is pressed");
         }
@@ -221,7 +221,7 @@ internal static class ReportsChecks
                     Expect(L.Locale == code, "language " + code + " is active");
                     var view = s.Wide;
                     Expect(view != null && s.Window.CurrentMode == DisplayMode.Wide, code + ": mode stays wide");
-                    Expect(s.Window.Title == "BIMwright - " + L.T("reports.window.title")
+                    Expect(s.Window.Title == "Abduljalil - " + L.T("reports.window.title")
                         && s.Window.HostDetailsText.Contains(s.Runtime.HostStatus.Display), code + ": short title localizes and tooltip retains owner identity");
                     Expect((view.ActiveFilterButton.Content as string) == L.T("reports.filter.activeModel")
                         && (view.AllFilterButton.Content as string) == L.T("reports.filter.all") && L.T("reports.filter.all") != "All models",

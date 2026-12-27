@@ -36,6 +36,18 @@ namespace RvtMcp.Plugin.Localization
             return t.T(key, args);
         }
 
+        /// <summary>Keeps Latin text such as "312 ms" or "Name (4)" in reading order inside a
+        /// right-to-left interface. Text that contains Arabic or Hebrew, and every
+        /// left-to-right language, is returned unchanged. For display only.</summary>
+        public static string Latin(string text)
+        {
+            if (string.IsNullOrEmpty(text) || !LocaleResolver.IsRightToLeft(Locale)) return text;
+            foreach (var c in text)
+                if (c >= '\u0590' && c <= '\u08FF') return text;
+            // Left-to-right marks: WPF text ignores the embedding characters.
+            return "\u200E" + text + "\u200E";
+        }
+
         /// <summary>
         /// Called once by LocalizationHost on the main thread, before toasts/ribbon exist.
         /// <paramref name="mergedUiLanguage"/> is config.UiLanguage (env already overlaid).

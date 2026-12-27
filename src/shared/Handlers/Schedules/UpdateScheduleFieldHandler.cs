@@ -14,7 +14,7 @@ namespace RvtMcp.Plugin.Handlers
         public string Description =>
             "Modify an existing schedule field's properties: columnHeading, hidden, columnWidth (mm; returns retained width), " +
             "horizontalAlignment, headingOrientation, combinedParameters (only if combined; at least two segments), " +
-            "isTotal (maps to DisplayType=Totals/Standard), and displayType. isPercentage is read-only from FieldType. " +
+            "isTotal (maps to DisplayType=Totals/Standard), displayType, and format (number format: unit, decimals or accuracy, symbol, suppressTrailingZeros, digitGrouping, or useDefault). isPercentage is read-only from FieldType. " +
             "The Revit API cannot change a calculated field's formula. Cannot change the underlying parameter — delete in Revit and re-add.";
 
         public string ParametersSchema =>
@@ -334,6 +334,13 @@ namespace RvtMcp.Plugin.Handlers
                                     }
                                     break;
                                 }
+                                case "format":
+                                {
+                                    var reason = ScheduleFieldFormat.Apply(targetField, val);
+                                    if (reason == null) applied.Add(key);
+                                    else skipped.Add(new { key, reason });
+                                    break;
+                                }
                                 default:
                                     skipped.Add(new { key, reason = "Unknown change key." });
                                     break;
@@ -380,6 +387,7 @@ namespace RvtMcp.Plugin.Handlers
                 fieldIndex = finalFieldIndex,
                 fieldName = finalFieldName,
                 columnWidth = ScheduleColumnWidth.GetMillimeters(targetField),
+                format = ScheduleFieldFormat.Read(targetField),
                 applied = applied.ToArray(),
                 skipped = skipped.ToArray()
             });

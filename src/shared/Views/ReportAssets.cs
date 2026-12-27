@@ -5,7 +5,7 @@ using System.Windows.Media.Imaging;
 
 namespace RvtMcp.Plugin.Views
 {
-    /// <summary>Original BIMwright vector artwork shared by Reports chrome and ribbon commands.</summary>
+    /// <summary>Original Abduljalil vector artwork shared by Reports chrome and ribbon commands.</summary>
     internal static class ReportAssets
     {
         public static readonly SolidColorBrush Navy = Brush("#0C3F76");

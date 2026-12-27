@@ -26,12 +26,12 @@ internal static class ReportFinishChecks
         using (var s = new Scenario(DisplayMode.Wide).Show())
         {
             var w = s.Window;
-            Expect(w.Title == "BIMwright - Agent report" && Caption(w) == w.Title, "idle caption and taskbar title are short");
+            Expect(w.Title == "Abduljalil MCP - Agent report" && Caption(w) == w.Title, "idle caption and taskbar title are short");
             Expect(w.CaptionArea.ToolTip == null && w.TitleText.ToolTip == null, "title details do not use a tooltip");
             Expect(System.Windows.Shell.WindowChrome.GetIsHitTestVisibleInChrome(w.CaptionArea), "caption receives real hover input through WindowChrome");
             var runs = w.TitleText.Inlines.OfType<Run>().ToList();
-            Expect(runs[0].Text == "BIM" && ReferenceEquals(runs[0].Foreground, ReportAssets.Navy)
-                && runs[1].Text == "wright" && ReferenceEquals(runs[1].Foreground, ReportAssets.Green), "wordmark keeps brand colours");
+            Expect(runs[0].Text == "Abduljalil" && ReferenceEquals(runs[0].Foreground, ReportAssets.Navy)
+                && runs[1].Text == " MCP" && ReferenceEquals(runs[1].Foreground, ReportAssets.Green), "wordmark keeps brand colours");
             s.Select("r02");
             Expect(w.HostDetailsText.Contains("Process: 12345 - Pipe: synthetic-revit-12345"), "details identify the owning Revit, independent of report selection");
             s.Select(DemoData.LongReport);
@@ -48,13 +48,13 @@ internal static class ReportFinishChecks
             Expect(host.HasAnimatedProperties, "Wide hover fades the host details in instead of switching at once");
             Expect(WaitFor(() => host.Opacity > 0.99 && Math.Abs(SlideX(host)) < 0.01) && suffix.Opacity == 1,
                 "Wide details settle fully visible while the feature name stays");
-            Expect(w.Title == "BIMwright - Agent report" && Near(w.View.TranslatePoint(new Point(), w).Y, viewTop)
+            Expect(w.Title == "Abduljalil MCP - Agent report" && Near(w.View.TranslatePoint(new Point(), w).Y, viewTop)
                 && Near(s.Wide.DetailScroll.VerticalOffset, offset) && ReferenceEquals(System.Windows.Input.Keyboard.FocusedElement, focus),
                 "inline hover changes neither header height, reading position nor focus");
             s.Runtime.SetHost(new ReportHostStatus(12345, true, "TCP:12390")); Pump();
             Expect(Caption(w).Contains("PID 12345 - TCP: 12390") && !Caption(w).Contains("synthetic-revit"), "hovered title updates to the actual transport");
             Hover(w, false);
-            Expect(Caption(w) == "BIMwright - Agent report", "mouse leave restores the short title");
+            Expect(Caption(w) == "Abduljalil MCP - Agent report", "mouse leave restores the short title");
             Expect(host.HasAnimatedProperties && WaitFor(() => host.Opacity < 0.01), "Wide mouse leave fades the host details out");
             s.Runtime.SetHost(new ReportHostStatus(12345, true, "TCP:9999")); Pump();
             Expect(Caption(w) == w.Title && host.Opacity < 0.01, "host updates while idle do not expand the title");
@@ -64,7 +64,7 @@ internal static class ReportFinishChecks
             var brandWidth = w.TitleText.ActualWidth;
             var brandX = w.TitleText.TranslatePoint(new Point(), w).X;
             Hover(w, true);
-            Expect(Caption(w).StartsWith("BIMwright - PID 12345 - Pipe:") && Near(w.CaptionArea.ActualHeight, 32), "Compact prioritizes host information on the same row");
+            Expect(Caption(w).StartsWith("Abduljalil - PID 12345 - Pipe:") && Near(w.CaptionArea.ActualHeight, 32), "Compact prioritizes host information on the same row");
             Expect(WaitFor(() => host.Opacity > 0.99 && suffix.Opacity < 0.01), "Compact hover crossfades the feature name into the host details");
             Pump();
             Expect(w.TitleText.FontSize == brandSize && Near(w.TitleText.ActualWidth, brandWidth)
@@ -83,7 +83,7 @@ internal static class ReportFinishChecks
             Expect(WaitFor(() => host.Opacity < 0.01 && suffix.Opacity > 0.99), "Compact mouse leave crossfades back to the feature name");
             Hover(w, true);
             w.Hide(); Pump();
-            Expect(Caption(w) == "BIMwright - Agent report" && host.Opacity == 0 && suffix.Opacity == 1, "hiding the window resets the hover title");
+            Expect(Caption(w) == "Abduljalil MCP - Agent report" && host.Opacity == 0 && suffix.Opacity == 1, "hiding the window resets the hover title");
         }
     }
     private static double SlideX(UIElement element) => (element.RenderTransform as TranslateTransform)?.X ?? 0;

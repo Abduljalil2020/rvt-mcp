@@ -39,6 +39,7 @@ namespace RvtMcp.Plugin.Views
             Height = Math.Min(Math.Max(720, MinHeight), MaxHeight);
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
             FontFamily = new FontFamily("Segoe UI");
+            UiDirection.Follow(this);
             Resources.MergedDictionaries.Add(BimwrightStyles.Dictionary);
             Resources.MergedDictionaries.Add(HistoryChrome.TabDictionary());
             ScrollBarFadeBehavior.SetIsEnabled(this, true);

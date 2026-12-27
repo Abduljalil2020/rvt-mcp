@@ -512,7 +512,7 @@ internal static class ToastVisualTests
     private static void CheckHiddenBrand()
     {
         string expectedTitle;
-        using (var process = System.Diagnostics.Process.GetCurrentProcess()) expectedTitle = "rvt-mcp · PID " + process.Id;
+        using (var process = System.Diagnostics.Process.GetCurrentProcess()) expectedTitle = "abduljalil-mcp · PID " + process.Id;
         var cursor = new Point(10, 10);
         var window = new McpToastWindow(
             new ActivitySnapshot(1, false, 9, 0, 0, "List Rooms", "Done", true, false),
@@ -821,10 +821,10 @@ internal static class ToastVisualTests
         }
         finally { window.CloseImmediate(); }
 
-        // Bug 1 regression: sweep all 15 shipped locales (including de: Erfolge / Fehler / Aufnahmen)
+        // Bug 1 regression: sweep all 16 shipped locales (including de: Erfolge / Fehler / Aufnahmen)
         // with 0-digit and 3-digit counts; lens must match exact Offset & ActualWidth of every column when expanded.
         var enCatalog = RvtMcp.Plugin.Localization.EmbeddedCatalog.Load(typeof(ToastVisualTests).Assembly, "en");
-        var locales = new[] { "cs", "de", "en", "es", "fr", "hu", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "zh-CN", "zh-TW" };
+        var locales = new[] { "ar", "cs", "de", "en", "es", "fr", "hu", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "zh-CN", "zh-TW" };
         try
         {
             foreach (var locale in locales)
@@ -909,7 +909,7 @@ internal static class ToastVisualTests
                 throw new Exception("Reduced motion must snap the dock lens to column bounds and skip orb ripple animation.");
         }
         finally { still.CloseImmediate(); }
-        Console.WriteLine("PASS: zero-shader optical glass vertical balance, exact-bounds dock lens (15 locales/3-digit/mid-slide), no-op feedback guard, calm no-shake errors and clock cleanup");
+        Console.WriteLine("PASS: zero-shader optical glass vertical balance, exact-bounds dock lens (16 locales/3-digit/mid-slide), no-op feedback guard, calm no-shake errors and clock cleanup");
     }
 
     /// <summary>
@@ -1353,22 +1353,22 @@ internal static class ToastVisualTests
 
     private static void CheckHostIdentityIntro()
     {
-        if (McpToastWindow.ExtractHostIdentity("rvt-mcp 2027 · Claude") != "rvt-mcp 2027"
-            || McpToastWindow.ExtractHostIdentity("rvt-mcp 2024 · Codex · PID 4242") != "rvt-mcp 2024"
-            || McpToastWindow.ExtractHostIdentity("rvt-mcp 2022") != "rvt-mcp 2022"
-            || McpToastWindow.ExtractHostIdentity("") != "rvt-mcp")
+        if (McpToastWindow.ExtractHostIdentity("abduljalil-mcp 2027 · Claude") != "abduljalil-mcp 2027"
+            || McpToastWindow.ExtractHostIdentity("abduljalil-mcp 2024 · Codex · PID 4242") != "abduljalil-mcp 2024"
+            || McpToastWindow.ExtractHostIdentity("abduljalil-mcp 2022") != "abduljalil-mcp 2022"
+            || McpToastWindow.ExtractHostIdentity("") != "abduljalil-mcp")
             throw new Exception("ExtractHostIdentity must keep only '<product> <year>' without agent or PID.");
 
         var previousHold = McpToastWindow.HostIntroHoldForTests;
         McpToastWindow.HostIntroHoldForTests = TimeSpan.FromMilliseconds(140);
         try
         {
-            // 1. Fresh card opens showing host identity only ("rvt-mcp 2027"), mid-intro update updates target without overlap,
+            // 1. Fresh card opens showing host identity only ("abduljalil-mcp 2027"), mid-intro update updates target without overlap,
             // then rolls upward into the latest tool name and settles with zero retained clocks.
             var cursor = new Point(-999, -999);
             var window = new McpToastWindow(
                 new ActivitySnapshot(1, false, 1, 0, 0, "Get View Info", "Done", true, false),
-                null, null, null, null, null, () => cursor, () => true, instanceIdentity: "rvt-mcp 2027 · Claude");
+                null, null, null, null, null, () => cursor, () => true, instanceIdentity: "abduljalil-mcp 2027 · Claude");
             try
             {
                 window.SetPosition(50, 50);
@@ -1384,9 +1384,9 @@ internal static class ToastVisualTests
                 var toolShift = Field<TranslateTransform>(window, "_toolSwapTransform");
                 var toolSlot = Field<Grid>(window, "_toolSlot");
 
-                if (introText.Visibility != Visibility.Visible || introText.Text != "rvt-mcp 2027"
+                if (introText.Visibility != Visibility.Visible || introText.Text != "abduljalil-mcp 2027"
                     || introText.Opacity < 0.99 || toolText.Opacity > 0.01 || !toolSlot.ClipToBounds)
-                    throw new Exception($"Fresh open must hold host identity 'rvt-mcp 2027' (vis={introText.Visibility}, text='{introText.Text}', introOp={introText.Opacity:0.##}, toolOp={toolText.Opacity:0.##}).");
+                    throw new Exception($"Fresh open must hold host identity 'abduljalil-mcp 2027' (vis={introText.Visibility}, text='{introText.Text}', introOp={introText.Opacity:0.##}, toolOp={toolText.Opacity:0.##}).");
                 if (Math.Abs(window.ActualHeight - heightBefore) > 0.5)
                     throw new Exception($"Host intro must not change compact capsule height ({heightBefore:0.#} -> {window.ActualHeight:0.#}).");
 
@@ -1413,11 +1413,11 @@ internal static class ToastVisualTests
             }
             finally { window.CloseImmediate(); }
 
-            // 2. Hovering mid-intro immediately settles to tool title so expanded _identityRow never duplicates "rvt-mcp 2024".
+            // 2. Hovering mid-intro immediately settles to tool title so expanded _identityRow never duplicates "abduljalil-mcp 2024".
             var hoverCursor = new Point(10, 10);
             var hoverWindow = new McpToastWindow(
                 new ActivitySnapshot(2, false, 1, 0, 0, "List Levels", "Done", true, false),
-                null, null, null, null, null, () => hoverCursor, () => true, instanceIdentity: "rvt-mcp 2024 · Codex");
+                null, null, null, null, null, () => hoverCursor, () => true, instanceIdentity: "abduljalil-mcp 2024 · Codex");
             try
             {
                 McpToastWindow.HostIntroHoldForTests = TimeSpan.FromMilliseconds(900);
@@ -1428,7 +1428,7 @@ internal static class ToastVisualTests
                 Pump(30);
                 var introText = Field<TextBlock>(hoverWindow, "_introIdentityText");
                 var toolText = Field<TextBlock>(hoverWindow, "_toolText");
-                if (introText.Visibility != Visibility.Visible || introText.Text != "rvt-mcp 2024")
+                if (introText.Visibility != Visibility.Visible || introText.Text != "abduljalil-mcp 2024")
                     throw new Exception("Expected mid-intro state before hover.");
 
                 hoverCursor = new Point(30, 14);
@@ -1442,7 +1442,7 @@ internal static class ToastVisualTests
             // 3. Reduced motion and Status cards skip host intro completely.
             var noMotion = new McpToastWindow(
                 new ActivitySnapshot(3, false, 1, 0, 0, "List Rooms", "Done", true, false),
-                null, null, null, null, null, () => cursor, () => false, instanceIdentity: "rvt-mcp 2027 · Claude");
+                null, null, null, null, null, () => cursor, () => false, instanceIdentity: "abduljalil-mcp 2027 · Claude");
             try
             {
                 noMotion.Show();
@@ -1455,7 +1455,7 @@ internal static class ToastVisualTests
 
             var status = new McpToastWindow(
                 new ActivitySnapshot(4, true, 0, 0, 0, "Glass opacity", "80%", true, false),
-                null, null, null, null, null, () => cursor, () => true, instanceIdentity: "rvt-mcp 2027 · Claude");
+                null, null, null, null, null, () => cursor, () => true, instanceIdentity: "abduljalil-mcp 2027 · Claude");
             try
             {
                 status.Show();
@@ -1470,7 +1470,7 @@ internal static class ToastVisualTests
             McpToastWindow.HostIntroHoldForTests = TimeSpan.Zero;
             var midClose = new McpToastWindow(
                 new ActivitySnapshot(5, false, 1, 0, 0, "List Rooms", "Done", true, false),
-                null, null, null, null, null, () => cursor, () => true, instanceIdentity: "rvt-mcp 2027 · Claude");
+                null, null, null, null, null, () => cursor, () => true, instanceIdentity: "abduljalil-mcp 2027 · Claude");
             midClose.Show();
             midClose.PlayEnterAnimation();
             Pump(30);
@@ -1497,7 +1497,7 @@ internal static class ToastVisualTests
         var activity = new ActivityAggregator(() => 60);
         var manager = new McpToastManager(Dispatcher.CurrentDispatcher, activity, motionEnabled: () => true,
             darkTheme: () => true, glassOpacity: () => 84, showBranding: () => true,
-            instanceIdentity: () => "rvt-mcp 2027 · Claude");
+            instanceIdentity: () => "abduljalil-mcp 2027 · Claude");
         try
         {
             // 1. Leading call renders immediately (0 ms delay) in the right initial theme/opacity with zero ShaderEffects.
@@ -1528,7 +1528,7 @@ internal static class ToastVisualTests
             // 3. Hover expand + collapse (including branding!) triggers <= 2 HWND SizeChanged events total.
             var cursor = new Point(10, 10);
             var hWin = new McpToastWindow(activity.TakeRender().Card, null, null, null, null, null,
-                () => cursor, () => true, "rvt-mcp 2027 · Claude", isDark: true, glassOpacity: 84, showBranding: true);
+                () => cursor, () => true, "abduljalil-mcp 2027 · Claude", isDark: true, glassOpacity: 84, showBranding: true);
             try
             {
                 hWin.CapturePointerBaseline();

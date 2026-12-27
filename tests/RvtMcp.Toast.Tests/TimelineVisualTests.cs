@@ -13,10 +13,10 @@ using RvtMcp.Plugin.Views.Toast;
 
 internal static class TimelineVisualTests
 {
-    internal static void Run(string captureDirectory = null)
+    internal static void Run(string captureDirectory = null, string language = "en")
     {
         var en = EmbeddedCatalog.Load(typeof(Program).Assembly, "en");
-        L.InitializeForTests(StringTable.Build("en", en, null, null));
+        L.InitializeForTests(StringTable.Build(language, en, EmbeddedCatalog.Load(typeof(Program).Assembly, language), null));
         var completed = new DateTimeOffset(2026, 10, 2, 14, 30, 0, TimeSpan.FromHours(7));
         var activity = new ActivityAggregator(now: () => TimeSpan.Zero, wallClock: () => completed);
         void Add(string title, string body, bool success = true)
@@ -28,7 +28,7 @@ internal static class TimelineVisualTests
         var cursor = new Point(10, 10);
         var paused = false;
         var window = new McpToastWindow(activity.TakeRender().Card, null, null, null, null, null,
-            () => cursor, () => false, "rvt-mcp 2027 · sample",
+            () => cursor, () => false, "abduljalil-mcp 2027 · sample",
             isPaused: () => paused, setPaused: v => paused = v, onOpenSettings: () => { });
         try
         {
@@ -47,7 +47,7 @@ internal static class TimelineVisualTests
             AssertRail(list, 1, false, true);
             var nodes = Children<Border>(list).Where(b => Equals(b.Tag, "OutcomeNode")).ToArray();
             if (nodes.Length != 2 || nodes[0].CornerRadius == nodes[1].CornerRadius
-                || !nodes.Any(n => System.Windows.Automation.AutomationProperties.GetName(n) == "Failed"))
+                || !nodes.Any(n => System.Windows.Automation.AutomationProperties.GetName(n) == L.T("toast.activity.failed")))
                 throw new Exception("Timeline outcomes need distinct shapes and accessible status names.");
             Add("Get Element Parameters", "Items: 3");
             window.Update(activity.TakeRender().Card); Pump(40);

@@ -1,6 +1,6 @@
 # MCP Configuration for Claude Clients (Claude Code CLI, VS Code Extension, Claude Desktop)
 
-> **Audience:** anyone wiring `rvt-mcp.exe` (or any other stdio MCP server) into a Claude client.
+> **Audience:** anyone wiring `abduljalil-mcp.exe` (or any other stdio MCP server) into a Claude client.
 > **Last verified:** 2026-09-25 against official docs at `code.claude.com/docs/en/mcp` and `support.claude.com`.
 > **Canonical procedure:** [mcp-client-wiring.md](mcp-client-wiring.md) - this file is the deeper per-vendor reference.
 
@@ -10,7 +10,7 @@ This document consolidates the research needed to register and operate the RvtMc
 
 ## 1. Three clients, three config files
 
-All three clients speak the same Model Context Protocol over stdio, but store their server registry in different files. **A single `rvt-mcp.exe` binary works for all three** - only the registration entry differs.
+All three clients speak the same Model Context Protocol over stdio, but store their server registry in different files. **A single `abduljalil-mcp.exe` binary works for all three** - only the registration entry differs.
 
 | Client | Config file (Windows) | Native UI to edit |
 |---|---|---|
@@ -51,23 +51,23 @@ claude mcp add [options] <name> -- <command> [args...]
 
 ```bash
 # Local scope (default): only this project - usually NOT what you want
-claude mcp add rvt-mcp -- "%LOCALAPPDATA%\\Bimwright\\rvt-mcp\\server\\current\\rvt-mcp.exe"
+claude mcp add abduljalil-mcp -- "%LOCALAPPDATA%\\Abduljalil\\abduljalil-mcp\\server\\current\\abduljalil-mcp.exe"
 
 # User scope: every project on this machine (recommended)
-claude mcp add rvt-mcp --scope user -- "%LOCALAPPDATA%\\Bimwright\\rvt-mcp\\server\\current\\rvt-mcp.exe"
+claude mcp add abduljalil-mcp --scope user -- "%LOCALAPPDATA%\\Abduljalil\\abduljalil-mcp\\server\\current\\abduljalil-mcp.exe"
 
 # Project scope: write into .mcp.json (commit to repo, team uses it)
-claude mcp add rvt-mcp --scope project -- "%LOCALAPPDATA%\\Bimwright\\rvt-mcp\\server\\current\\rvt-mcp.exe"
+claude mcp add abduljalil-mcp --scope project -- "%LOCALAPPDATA%\\Abduljalil\\abduljalil-mcp\\server\\current\\abduljalil-mcp.exe"
 
 # Pin a specific Revit year (server otherwise auto-detects)
-claude mcp add rvt-mcp-2024 --scope user -- "%LOCALAPPDATA%\\Bimwright\\rvt-mcp\\server\\current\\rvt-mcp.exe" --target 2024
+claude mcp add abduljalil-mcp-2024 --scope user -- "%LOCALAPPDATA%\\Abduljalil\\abduljalil-mcp\\server\\current\\abduljalil-mcp.exe" --target 2024
 ```
 
 **Useful operations:**
 ```bash
 claude mcp list                  # show all configured servers + connection status
-claude mcp get rvt-mcp           # show details + OAuth status for one server
-claude mcp remove rvt-mcp        # remove
+claude mcp get abduljalil-mcp           # show details + OAuth status for one server
+claude mcp remove abduljalil-mcp        # remove
 claude mcp reset-project-choices # reset .mcp.json approval prompts
 ```
 
@@ -77,7 +77,7 @@ Source: `code.claude.com/docs/en/mcp` §"Importing from Claude Desktop".
 
 ```bash
 # Add a server by raw JSON snippet (handy when you have a config from someone else)
-claude mcp add-json rvt-mcp '{"type":"stdio","command":"C:/.../rvt-mcp.exe","args":[]}'
+claude mcp add-json abduljalil-mcp '{"type":"stdio","command":"C:/.../abduljalil-mcp.exe","args":[]}'
 
 # Import all servers from Claude Desktop's claude_desktop_config.json
 claude mcp add-from-claude-desktop --scope user
@@ -93,7 +93,7 @@ Source: GitHub issue [anthropics/claude-code#48758](https://github.com/anthropic
 - **Max length:** 64 chars (but see §5 for the practical limit driven by tool-name math)
 - **Reserved name:** `workspace` - server is skipped at load with a warning if you use it
 
-For RvtMcp, recommended names: `rvt-mcp` (7 chars) or `revit-mcp` (9 chars). Both leave generous budget for tool names (see §5).
+For RvtMcp, recommended names: `abduljalil-mcp` (7 chars) or `revit-mcp` (9 chars). Both leave generous budget for tool names (see §5).
 
 ---
 
@@ -111,8 +111,8 @@ The extension is **a thin UI over the CLI**, not a separate MCP runtime:
 **Workflow for RvtMcp users on VS Code:**
 
 1. Open a terminal in VS Code (`Ctrl+\``).
-2. Run `claude mcp add rvt-mcp --scope user -- "%LOCALAPPDATA%\\Bimwright\\rvt-mcp\\server\\current\\rvt-mcp.exe"`.
-3. Open Claude Code chat panel, type `/mcp` - `rvt-mcp` appears with status.
+2. Run `claude mcp add abduljalil-mcp --scope user -- "%LOCALAPPDATA%\\Abduljalil\\abduljalil-mcp\\server\\current\\abduljalil-mcp.exe"`.
+3. Open Claude Code chat panel, type `/mcp` - `abduljalil-mcp` appears with status.
 4. Click to enable/disable or reconnect.
 
 > ⚠ **Historical caveat:** versions before ~2.1.69 (early 2026) could not list MCP servers in the extension UI at all. If `/mcp` doesn't show anything, upgrade the extension.
@@ -142,12 +142,12 @@ Source: `support.claude.com/en/articles/10949351` and `modelcontextprotocol.io/d
 ```json
 {
   "mcpServers": {
-    "rvt-mcp": {
+    "abduljalil-mcp": {
       "type": "stdio",
-      "command": "C:\\Users\\<user>\\AppData\\Local\\Bimwright\\rvt-mcp\\server\\current\\rvt-mcp.exe",
+      "command": "C:\\Users\\<user>\\AppData\\Local\\Abduljalil\\abduljalil-mcp\\server\\current\\abduljalil-mcp.exe",
       "args": [],
       "env": {
-        "BIMWRIGHT_READ_ONLY": "0"
+        "ABDULJALIL_READ_ONLY": "0"
       }
     }
   }
@@ -157,7 +157,7 @@ Source: `support.claude.com/en/articles/10949351` and `modelcontextprotocol.io/d
 Notes:
 - `"type"` defaults to `"stdio"` when `"command"` is set, so it can be omitted - including it is more explicit.
 - On Windows, **use double backslashes** in the path (JSON-escape) or forward slashes.
-- `env` is optional. RvtMcp reads `BIMWRIGHT_*` vars (see project README).
+- `env` is optional. RvtMcp reads `ABDULJALIL_*` vars (see project README).
 - To run multiple Revit years simultaneously, add multiple entries each with `args: ["--target", "2024"]` etc. (4-digit calendar years - `R24`-style codes are rejected).
 
 ---
@@ -174,7 +174,7 @@ Claude does **not** see the bare tool name your server exposes. It sees a prefix
 mcp__<server-name>__<tool-name>
 ```
 
-Example: server registered as `rvt-mcp`, server's `revit_create_grid` tool → Claude sees `mcp__rvt-mcp__revit_create_grid`.
+Example: server registered as `abduljalil-mcp`, server's `revit_create_grid` tool → Claude sees `mcp__abduljalil-mcp__revit_create_grid`.
 
 Source: `code.claude.com/docs/en/mcp` (search `mcp__` in page) and [anthropics/claude-code#18763](https://github.com/anthropics/claude-code/issues/18763).
 
@@ -188,13 +188,13 @@ The full string `mcp__<server-name>__<tool-name>` must be **≤ 64 characters**.
 
 | Server name | Overhead | Max usable tool-name length |
 |---|---|---|
-| `bimwright-rvt-r22` (17) | 23 | **41** chars |
-| `bimwright-rvt` (13) | 19 | **45** chars |
-| `rvt-mcp` (7) | 13 | **51** chars |
+| `abduljalil-rvt-r22` (17) | 23 | **41** chars |
+| `abduljalil-rvt` (13) | 19 | **45** chars |
+| `abduljalil-mcp` (7) | 13 | **51** chars |
 | `revit-mcp` (9) | 15 | **49** chars |
 | `rvt` (3) | 9 | **55** chars |
 
-For RvtMcp v0.5+ (all tools prefixed with `revit_`): longest tool is `revit_measure_distance_between_elements` (39 chars). Full prefixed name `mcp__rvt-mcp__revit_measure_distance_between_elements` = 53 chars - comfortably under the 64-char ceiling.
+For RvtMcp v0.5+ (all tools prefixed with `revit_`): longest tool is `revit_measure_distance_between_elements` (39 chars). Full prefixed name `mcp__abduljalil-mcp__revit_measure_distance_between_elements` = 53 chars - comfortably under the 64-char ceiling.
 
 ### 5.3 Tool Search - the *critical* default behavior
 
@@ -216,7 +216,7 @@ Pre-v0.5, RvtMcp had this exact failure: 226 tools exposed but Tool Search retur
 
 v0.5 ships both fixes:
 
-1. **Server `instructions` populated** at `src/server/Program.ServerOptions.cs` `ConfigureMcpServerOptions()` - ~2 KB of keyword-dense text leading with "rvt-mcp - Model Context Protocol gateway for Autodesk Revit 2022-2027" followed by every relevant domain term (wall, door, MEP, duct, pipe, structural, IFC, DWG, etc.) and a per-toolset tool-name index.
+1. **Server `instructions` populated** at `src/server/Program.ServerOptions.cs` `ConfigureMcpServerOptions()` - ~2 KB of keyword-dense text leading with "abduljalil-mcp - Model Context Protocol gateway for Autodesk Revit 2022-2027" followed by every relevant domain term (wall, door, MEP, duct, pipe, structural, IFC, DWG, etc.) and a per-toolset tool-name index.
 2. **All 226 tools prefixed with `revit_`** - `create_grid` → `revit_create_grid`, `analyze_structural_connections` → `revit_analyze_structural_connections`. Semantic search of "revit X" now lands directly on the right tool.
 
 The official doc explicitly recommends:
@@ -229,7 +229,7 @@ To verify discovery is working after install:
 You: list every Revit-related MCP tool you have access to
 ```
 
-On a machine installed via `install.ps1` (which seeds `toolsets=all`), Claude should expose the full 263 tools prefixed `mcp__rvt-mcp__revit_*`; a bare server without that seeded config exposes 66. If the configured surface is smaller than expected, check Tool Search and the server's `--toolsets` / `--read-only` settings.
+On a machine installed via `install.ps1` (which seeds `toolsets=all`), Claude should expose the full 263 tools prefixed `mcp__abduljalil-mcp__revit_*`; a bare server without that seeded config exposes 66. If the configured surface is smaller than expected, check Tool Search and the server's `--toolsets` / `--read-only` settings.
 
 ### 5.4 Server `instructions` and tool `description` are truncated at 2 KB each
 
@@ -274,13 +274,13 @@ Stdio servers like RvtMcp are **not auto-reconnected** if they crash mid-session
 
 **Install once (Claude Code CLI):**
 ```bash
-claude mcp add rvt-mcp --scope user -- "%LOCALAPPDATA%\\Bimwright\\rvt-mcp\\server\\current\\rvt-mcp.exe"
+claude mcp add abduljalil-mcp --scope user -- "%LOCALAPPDATA%\\Abduljalil\\abduljalil-mcp\\server\\current\\abduljalil-mcp.exe"
 claude mcp list                    # verify ✓ Connected
 ```
 
 **Install once (Claude Desktop):**
 1. Open `claude_desktop_config.json` (§4.1) via Settings → Developer → Edit Config.
-2. Add the `rvt-mcp` block under `mcpServers` (see §4.3 for example).
+2. Add the `abduljalil-mcp` block under `mcpServers` (see §4.3 for example).
 3. Fully quit + relaunch Claude Desktop.
 
 **Install once (VS Code extension):**
@@ -292,12 +292,12 @@ claude mcp list                    # verify ✓ Connected
 ```
 You: list all Revit-related tools you have
 ```
-If Claude lists `mcp__rvt-mcp__*` tools, discovery is working. If it says "I don't have Revit-specific tools," the server `instructions` field is likely missing - see §5.3.
+If Claude lists `mcp__abduljalil-mcp__*` tools, discovery is working. If it says "I don't have Revit-specific tools," the server `instructions` field is likely missing - see §5.3.
 
 **Debug a stuck connection:**
 - Claude Code CLI/VS Code: `/mcp` panel shows status; click reconnect.
 - Claude Desktop: quit + relaunch (no in-app reconnect).
-- All clients: tail `%LOCALAPPDATA%\Bimwright\rvt-mcp\debug.log` for plugin/server messages.
+- All clients: tail `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\debug.log` for plugin/server messages.
 
 ---
 

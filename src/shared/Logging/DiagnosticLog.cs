@@ -44,7 +44,7 @@ namespace RvtMcp.Plugin
         {
             var safe = SecretMasker.Mask(message ?? "").Replace("\r", "\\r").Replace("\n", "\\n");
             if (safe.Length > 2048) safe = safe.Substring(0, 2048) + " [truncated]";
-            var root = Path.Combine(LocalAppDataOverride ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Bimwright", "rvt-mcp");
+            var root = Path.Combine(LocalAppDataOverride ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Abduljalil", "abduljalil-mcp");
             if (!Queue.TryAdd(new Entry { Component = component, Message = safe, Year = year ?? "unknown", Root = root })) Interlocked.Increment(ref _dropped);
         }
 
@@ -57,7 +57,7 @@ namespace RvtMcp.Plugin
 
         public static void MaintainLegacyLogs()
         {
-            var root = Path.Combine(LocalAppDataOverride ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Bimwright", "rvt-mcp");
+            var root = Path.Combine(LocalAppDataOverride ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Abduljalil", "abduljalil-mcp");
             // One bounded campaign per profile/process, including after retries are exhausted.
             if (!CleanupRoots.TryAdd(root, 0)) return;
             // Server and every add-in shell call this once at startup.
@@ -123,7 +123,7 @@ namespace RvtMcp.Plugin
                 if (message.Length > 2300) message = message.Substring(0, 2300) + " [truncated]";
                 var root = entry.Root;
                 Directory.CreateDirectory(root);
-                var path = Path.Combine(root, "rvt-mcp.log");
+                var path = Path.Combine(root, "abduljalil-mcp.log");
                 var text = DateTime.UtcNow.ToString("o", System.Globalization.CultureInfo.InvariantCulture) + " pid=" + Pid + " revit=" + entry.Year + " [" + entry.Component + "] " + message + "\n";
                 var bytes = Utf8.GetBytes(text);
                 BoundedLogFile.WithLock(path, () =>
@@ -153,7 +153,7 @@ namespace RvtMcp.Plugin
         {
             var state = new CleanupState { Root = current, Items = new List<CleanupItem>() };
             var local = Path.GetDirectoryName(Path.GetDirectoryName(current));
-            foreach (var root in new[] { current, Path.Combine(local, "RvtMcp"), Path.Combine(local, "Bimwright") })
+            foreach (var root in new[] { current, Path.Combine(local, "AbduljalilMcp"), Path.Combine(local, "Abduljalil") })
                 foreach (var name in new[] { "revit-mcp.log", "debug.log", Path.Combine("baked", "compile-refs.log") })
                     state.Items.Add(new CleanupItem { Path = Path.Combine(root, name), Name = (root == current ? "current" : Path.GetFileName(root)) + "/" + name.Replace('\\', '/') });
             foreach (var group in new[] { "mcp-calls", "send-code-journal", "usage", "bake-audit", "journal", "report-activity" })

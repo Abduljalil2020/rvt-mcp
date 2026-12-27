@@ -11,8 +11,8 @@ Adaptive bake turns repeated local Revit workflows into personal tools only afte
 Set the master flag before starting the MCP server:
 
 ```powershell
-$env:BIMWRIGHT_ENABLE_ADAPTIVE_BAKE = "1"
-rvt-mcp
+$env:ABDULJALIL_ENABLE_ADAPTIVE_BAKE = "1"
+abduljalil-mcp
 ```
 
 Or set JSON config:
@@ -23,13 +23,13 @@ Or set JSON config:
 }
 ```
 
-Config path: `%LOCALAPPDATA%\Bimwright\rvt-mcp\rvtmcp.config.json`.
+Config path: `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\rvtmcp.config.json`.
 
-`BIMWRIGHT_ENABLE_ADAPTIVE_BAKE=1` takes effect at the next MCP server start. If you change the flag while a Claude Code session is active, restart the MCP connection with disconnect -> reconnect via `/mcp` so usage recording starts.
+`ABDULJALIL_ENABLE_ADAPTIVE_BAKE=1` takes effect at the next MCP server start. If you change the flag while a Claude Code session is active, restart the MCP connection with disconnect -> reconnect via `/mcp` so usage recording starts.
 
-`send_code_to_revit` is part of the default ToolBaker surface and does not require adaptive bake. The suggestion tools `list_bake_suggestions`, `accept_bake_suggestion` and `dismiss_bake_suggestion` register with the `toolbaker` toolset (`--toolsets all`, which `install.ps1` seeds) whether adaptive bake is on or off, as in the other bimwright gateways. Adaptive bake only adds the local usage recording and the analysis that turns it into suggestions.
+`send_code_to_revit` is part of the default ToolBaker surface and does not require adaptive bake. The suggestion tools `list_bake_suggestions`, `accept_bake_suggestion` and `dismiss_bake_suggestion` register with the `toolbaker` toolset (`--toolsets all`, which `install.ps1` seeds) whether adaptive bake is on or off, as in the other abduljalil gateways. Adaptive bake only adds the local usage recording and the analysis that turns it into suggestions.
 
-While adaptive bake is off (the default, `--disable-adaptive-bake`, `BIMWRIGHT_ENABLE_ADAPTIVE_BAKE=0` or `"enableAdaptiveBake": false`):
+While adaptive bake is off (the default, `--disable-adaptive-bake`, `ABDULJALIL_ENABLE_ADAPTIVE_BAKE=0` or `"enableAdaptiveBake": false`):
 
 - Nothing is written to `usage.jsonl` and no suggestion is proposed.
 - `list_bake_suggestions` returns an empty list with `adaptive_bake_enabled: false` and a `message` that says how to turn adaptive bake on. It does not read `bake.db`, so suggestions kept from an earlier opt-in stay hidden.
@@ -44,7 +44,7 @@ By default, adaptive bake does not keep raw `send_code_to_revit` code bodies for
 Set this only if you want send-code clusters to be eligible for suggestion generation:
 
 ```powershell
-$env:BIMWRIGHT_CACHE_SEND_CODE_BODIES = "1"
+$env:ABDULJALIL_CACHE_SEND_CODE_BODIES = "1"
 ```
 
 Or set JSON config:
@@ -70,39 +70,39 @@ Enable this by setting JSON config fields:
 ```
 Or via CLI:
 ```powershell
-rvt-mcp --persist-send-code-bodies
-rvt-mcp --persist-send-code-bodies-for 4h
+abduljalil-mcp --persist-send-code-bodies
+abduljalil-mcp --persist-send-code-bodies-for 4h
 ```
 
 **Key Policies:**
 - **Default Privacy:** No journal writes occur unless `persistSendCodeBodies` is `true` AND `persistSendCodeBodiesUntil` is a valid UTC date in the future.
 - **TTL bounds (v1.2.2 source):** Min 1 hour, default 4 hours, max 14 days. Settings presets are 1h, 4h, 8h, 12h, 24h, 2d, 7d and 14d. The CLI/Env clamps values automatically.
-- **Journal file:** written to `%LOCALAPPDATA%\Bimwright\rvt-mcp\send-code-journal.jsonl`.
+- **Journal file:** written to `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\send-code-journal.jsonl`.
 - **Rotation:** rotates at ~5MB.
-- **Retention:** deleted automatically 7 days after the persist window expires or is disabled. `BIMWRIGHT_KEEP_ALL_LOGS=1` keeps it instead, the one deliberate exception to this time limit; the TTL recording window is unchanged.
+- **Retention:** deleted automatically 7 days after the persist window expires or is disabled. `ABDULJALIL_KEEP_ALL_LOGS=1` keeps it instead, the one deliberate exception to this time limit; the TTL recording window is unchanged.
 - **Redaction:** `BakeRedactor.RedactForBake` (redacts local paths, UNC paths, and sensitive tokens) is applied to the persisted code.
 
 ## Local Storage
 
-All adaptive-bake storage is local to the current Windows user under `%LOCALAPPDATA%\Bimwright\rvt-mcp\`.
+All adaptive-bake storage is local to the current Windows user under `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\`.
 
 Key files:
 
-- `%LOCALAPPDATA%\Bimwright\rvt-mcp\usage.jsonl` - append-only local usage events.
-- `%LOCALAPPDATA%\Bimwright\rvt-mcp\bake.db` - SQLite suggestions and accepted-tool registry.
-- `%LOCALAPPDATA%\Bimwright\rvt-mcp\bake-audit.jsonl` - local suggestion and lifecycle audit events.
+- `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\usage.jsonl` - append-only local usage events.
+- `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\bake.db` - SQLite suggestions and accepted-tool registry.
+- `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\bake-audit.jsonl` - local suggestion and lifecycle audit events.
 
 The server is the only writer for `bake.db`. The Revit plugin opens `bake.db` read-only, loads accepted tools into memory, and owns the runtime/ribbon surface.
 
 ## What Gets Logged
 
-When adaptive bake is enabled, Bimwright can log local usage signals such as:
+When adaptive bake is enabled, Abduljalil can log local usage signals such as:
 
 - tool name and source type (`send_code`, preset, macro).
 - normalized argument shape and hashes.
 - success/failure result.
 - `send_code_to_revit` body hash and code length.
-- redacted cluster material when `BIMWRIGHT_CACHE_SEND_CODE_BODIES=1`.
+- redacted cluster material when `ABDULJALIL_CACHE_SEND_CODE_BODIES=1`.
 
 It should not log raw file paths, URLs, tokens, project names, or raw send-code bodies into long-lived usage and journal records. Sensitive literals are redacted or replaced with hashes before persistence.
 
@@ -112,7 +112,7 @@ Repeated patterns become suggestions. The suggestion lifecycle is user-controlle
 
 - **Accept** - compile/apply the suggestion and add it to the accepted-tool registry after the plugin succeeds.
 - **Snooze 30d** - hide the suggestion temporarily.
-- **Never** - keep the suggestion dismissed. For send-code patterns, Bimwright can create a local GitHub issue draft URL for a roadmap gap signal; it does not submit anything automatically.
+- **Never** - keep the suggestion dismissed. For send-code patterns, Abduljalil can create a local GitHub issue draft URL for a roadmap gap signal; it does not submit anything automatically.
 
 Agent surface:
 
@@ -144,7 +144,7 @@ Accepted tools can also appear as Revit ribbon buttons when the accepted suggest
 
 ## Archive Behavior
 
-Accepted tools have lifecycle metadata. When a tool is archived, Bimwright keeps registry history but removes it from the active ribbon/runtime path. `run_baked_tool` returns archived-state guidance instead of executing it, and `list_baked_tools` remains the place to inspect active tools and replacements.
+Accepted tools have lifecycle metadata. When a tool is archived, Abduljalil keeps registry history but removes it from the active ribbon/runtime path. `run_baked_tool` returns archived-state guidance instead of executing it, and `list_baked_tools` remains the place to inspect active tools and replacements.
 
 Archive is for tools that should not stay on the working ribbon but should remain auditable. Prefer archiving over deleting local history.
 

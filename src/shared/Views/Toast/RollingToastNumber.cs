@@ -89,6 +89,7 @@ namespace RvtMcp.Plugin.Views.Toast
         internal RollingToastNumber()
         {
             Orientation = Orientation.Horizontal;
+            FlowDirection = FlowDirection.LeftToRight; // digit columns, not text
             Height = SlotHeight;
             ClipToBounds = true;
         }

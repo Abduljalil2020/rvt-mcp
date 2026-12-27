@@ -17,6 +17,7 @@ namespace RvtMcp.Plugin.Views
             MaxHeight = SystemParameters.WorkArea.Height * 0.9;
             ResizeMode = ResizeMode.NoResize; WindowStartupLocation = WindowStartupLocation.CenterOwner;
             ShowInTaskbar = false;
+            UiDirection.Follow(this);
             Resources.MergedDictionaries.Add(BimwrightStyles.Dictionary);
             var panel = new StackPanel { Margin = new Thickness(20) };
             panel.Children.Add(new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap });

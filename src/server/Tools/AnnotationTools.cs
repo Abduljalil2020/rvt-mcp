@@ -1,6 +1,7 @@
 using System.Threading.Tasks;
 using ModelContextProtocol.Server;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace RvtMcp.Server
 {
@@ -51,9 +52,23 @@ namespace RvtMcp.Server
         public static async Task<string> CreateDetailLine(double startX, double startY, double endX, double endY, long? viewId = null, long? lineStyleId = null)
             => await ToolGateway.CallAsync("create_detail_line", new { start_x = startX, start_y = startY, end_x = endX, end_y = endY, view_id = viewId, line_style_id = lineStyleId });
 
-        [McpServerTool(Name = "revit_create_callout_view", ReadOnly = false, Destructive = false, Idempotent = false, OpenWorld = false), System.ComponentModel.Description("Create a callout view in a parent view.")]
+        [McpServerTool(Name = "revit_create_callout_view", ReadOnly = false, Destructive = false, Idempotent = false, OpenWorld = false), System.ComponentModel.Description("Create a callout view in a plan, section, elevation or detail view. minX, minY, maxX, maxY are mm: model X/Y when the parent is a plan, right/up from the parent view origin otherwise. Without viewFamilyTypeId the callout uses the parent's own view type; a Detail type also works except in ceiling plans. Example: a stair enlargement on a plan, parentViewId=312, minX=4000, minY=2000, maxX=7000, maxY=8000, name='Stair 1'.")]
         public static async Task<string> CreateCalloutView(long parentViewId, double minX, double minY, double maxX, double maxY, long? viewFamilyTypeId = null, string name = "")
             => await ToolGateway.CallAsync("create_callout_view", new { parent_view_id = parentViewId, min_x = minX, min_y = minY, max_x = maxX, max_y = maxY, view_family_type_id = viewFamilyTypeId, name });
+
+        [McpServerTool(Name = "revit_move_tags", ReadOnly = false, Destructive = true, Idempotent = false, OpenWorld = false), System.ComponentModel.Description("Replace tag positions; restore them with Revit Undo. Moves existing element, room, area and space tags (up to 200 per call), and can set the leader, its elbow and its end. If one tag cannot be changed, none is. dryRun=true returns the planned positions only. Call revit_survey_change_impact first and read back the result.")]
+        public static async Task<string> MoveTags(
+            [System.ComponentModel.Description("JSON array, one object per tag: tag_id with dx_mm/dy_mm (model mm along the view's right and up) or x_mm/y_mm/z_mm (model position), and optionally leader (true/false), elbow and leader_end ({\"x_mm\",\"y_mm\",\"z_mm\"}). Example: [{\"tag_id\":123,\"dx_mm\":600,\"dy_mm\":300,\"leader\":true}].")] string moves,
+            bool dryRun = false)
+            => await ToolGateway.CallWithParamsAsync("move_tags", () =>
+            {
+                var parsedMoves = JArray.Parse(moves);
+                return new { moves = parsedMoves, dry_run = dryRun };
+            });
+
+        [McpServerTool(Name = "revit_set_grid_bubble_elbow", ReadOnly = false, Destructive = true, Idempotent = true, OpenWorld = false), System.ComponentModel.Description("Replace a grid or level bubble's position in one view by adding or adjusting its elbow, for bubbles that overlap; restore it with Revit Undo. offsetMm is the shift on paper: positive is right, or up for a line drawn left to right; 0 puts the bubble back in line. end: visible (every bubble shown), end0 or end1. Only this view changes. Example: gridName='C', offsetMm=8. Call revit_survey_change_impact first and read back the result.")]
+        public static async Task<string> SetGridBubbleElbow(double offsetMm, long? gridId = null, string gridName = "", long? viewId = null, string end = "visible")
+            => await ToolGateway.CallAsync("set_grid_bubble_elbow", new { grid_id = gridId, grid_name = gridName, view_id = viewId, end, offset_mm = offsetMm });
 
         [McpServerTool(Name = "revit_list_keynotes", ReadOnly = true, Destructive = false, Idempotent = true, OpenWorld = false), System.ComponentModel.Description("List all keynotes loaded in the model with prefix and search filters.")]
         public static async Task<string> ListKeynotes(string keyPrefix = "", string search = "", int limit = 200)

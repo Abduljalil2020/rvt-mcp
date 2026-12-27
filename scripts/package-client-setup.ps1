@@ -94,7 +94,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 $publishedServerExe = Join-Path $serverStage 'RvtMcp.Server.exe'
-$friendlyServerExe = Join-Path $serverStage 'rvt-mcp.exe'
+$friendlyServerExe = Join-Path $serverStage 'abduljalil-mcp.exe'
 if (-not (Test-Path $publishedServerExe)) {
     throw "Published server executable not found: $publishedServerExe"
 }
@@ -191,7 +191,7 @@ $packedYears = @($pluginManifest | ForEach-Object { $_.year } | Sort-Object -Uni
 $supportedYears = @(2022, 2023, 2024, 2025, 2026, 2027)
 
 $manifest = [ordered]@{
-    name = 'RvtMcp.Setup'
+    name = 'AbduljalilMcp.Setup'
     version = $Version
     generatedAtUtc = (Get-Date).ToUniversalTime().ToString('o')
     commit = $commit
@@ -201,7 +201,7 @@ $manifest = [ordered]@{
     supportedYears = @($supportedYears)
     supportedRevitYears = @($supportedYears)
     server = [ordered]@{
-        command = 'server/rvt-mcp.exe'
+        command = 'server/abduljalil-mcp.exe'
         selfContained = $true
         requiresDotnet = $false
     }
@@ -212,7 +212,7 @@ $manifest = [ordered]@{
 $manifestPath = Join-Path $stageRoot 'manifest.json'
 $manifest | ConvertTo-Json -Depth 20 | Set-Content -Path $manifestPath -Encoding UTF8
 
-$setupZip = Join-Path $OutputDir ("RvtMcp.Setup-{0}-win-x64.zip" -f $displayVersion)
+$setupZip = Join-Path $OutputDir ("AbduljalilMcp.Setup-{0}-win-x64.zip" -f $displayVersion)
 if (Test-Path $setupZip) {
     Remove-Item -Path $setupZip -Force
 }

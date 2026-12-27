@@ -395,7 +395,7 @@ namespace RvtMcp.Plugin.Reports.Views
             if (_meta.Children.Count > 1)
                 _meta.Children.Add(Spaced(new TextBlock { Text = "·", Foreground = _palette.Muted, VerticalAlignment = VerticalAlignment.Center }));
             var block = new TextBlock { Text = text, Foreground = _palette.TextSecondary, FontSize = 12, VerticalAlignment = VerticalAlignment.Center };
-            if (mono) { block.FontFamily = ReportsStyles.Mono; block.FontSize = 11.5; }
+            if (mono) { block.FontFamily = ReportsStyles.Mono; block.FontSize = 11.5; UiDirection.LeftToRight(block); }
             _meta.Children.Add(Spaced(block));
         }
 

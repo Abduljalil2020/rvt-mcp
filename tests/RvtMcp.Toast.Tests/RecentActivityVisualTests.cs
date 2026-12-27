@@ -44,7 +44,7 @@ internal static class RecentActivityVisualTests
     }
 
     /// <summary>
-    /// Title "rvt-mcp 2027 · Claude · PID n": the agent follows the latest call, the PID is laid out but transparent
+    /// Title "abduljalil-mcp 2027 · Claude · PID n": the agent follows the latest call, the PID is laid out but transparent
     /// until a deliberate hover (also with branding off), and the expanded card's pause button pauses without
     /// opening History.
     /// </summary>
@@ -53,7 +53,7 @@ internal static class RecentActivityVisualTests
         var cursor = new Point(10, 10);
         var clicks = 0; var pauses = 0; var paused = false; var settingsOpens = 0;
         var window = new McpToastWindow(Snapshot(), null, null, _ => clicks++, null, null,
-            () => cursor, () => true, "rvt-mcp 2027 · Claude", () => paused, value => { pauses++; paused = value; return paused; },
+            () => cursor, () => true, "abduljalil-mcp 2027 · Claude", () => paused, value => { pauses++; paused = value; return paused; },
             onOpenSettings: () => settingsOpens++);
         try
         {
@@ -65,8 +65,8 @@ internal static class RecentActivityVisualTests
             var pid = Field<SolidColorBrush>(window, "_pidBrush");
             int processId;
             using (var process = Process.GetCurrentProcess()) processId = process.Id;
-            if (Program.PlainText(title) != "rvt-mcp 2027 · Claude · PID " + processId || pid.Opacity != 0
-                || (string)title.ToolTip != "rvt-mcp 2027 · Claude · PID " + processId)
+            if (Program.PlainText(title) != "abduljalil-mcp 2027 · Claude · PID " + processId || pid.Opacity != 0
+                || (string)title.ToolTip != "abduljalil-mcp 2027 · Claude · PID " + processId)
                 throw new Exception("The title must name the instance and agent, with the PID laid out but hidden: " + Program.PlainText(title));
             var compactWidth = title.ActualWidth;
 
@@ -142,11 +142,11 @@ internal static class RecentActivityVisualTests
             if (!ReferenceEquals(settingsGlyph.Foreground, ToastPalette.Light.TextSecondary))
                 throw new Exception("Switching back to light theme must re-theme the settings icon.");
 
-            window.SetIdentityTitle("rvt-mcp 2027 · Codex");
-            if (Program.PlainText(title) != "rvt-mcp 2027 · Codex · PID " + processId)
+            window.SetIdentityTitle("abduljalil-mcp 2027 · Codex");
+            if (Program.PlainText(title) != "abduljalil-mcp 2027 · Codex · PID " + processId)
                 throw new Exception("An update from another agent must rename the title.");
             window.SetIdentityTitle(null);
-            if (Program.PlainText(title) != "rvt-mcp · PID " + processId)
+            if (Program.PlainText(title) != "abduljalil-mcp · PID " + processId)
                 throw new Exception("No identity must fall back to the product name.");
 
             cursor = new Point(90, 90); Raise(window, Mouse.MouseLeaveEvent);

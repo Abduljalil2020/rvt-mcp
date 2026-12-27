@@ -23,7 +23,7 @@ namespace RvtMcp.Plugin.Views.Update
             _info = info ?? throw new ArgumentNullException(nameof(info));
             _prompt = UpdateNoticeText.BuildAgentPrompt(info);
 
-            Title = T("update.title", "rvt-mcp update available");
+            Title = T("update.title", "Abduljalil MCP update available");
             Width = 480;
             SizeToContent = SizeToContent.Height;
             ResizeMode = ResizeMode.NoResize;
@@ -33,6 +33,7 @@ namespace RvtMcp.Plugin.Views.Update
             Topmost = false;
             WindowStartupLocation = WindowStartupLocation.Manual;
             FontFamily = new FontFamily("Segoe UI");
+            UiDirection.Follow(this);
             FontSize = 13;
             Foreground = SettingsStyles.Text;
             Background = SettingsStyles.Background;
@@ -100,7 +101,7 @@ namespace RvtMcp.Plugin.Views.Update
             root.Children.Add(new TextBlock
             {
                 Text = T("update.message",
-                    "A new version of rvt-mcp is available ({latest}). Copy the prompt below and paste it to your AI agent to update.",
+                    "A new version of Abduljalil MCP is available ({latest}). Copy the prompt below and paste it to your AI agent to update.",
                     ("latest", info.LatestVersion)),
                 TextWrapping = TextWrapping.Wrap,
                 FontWeight = FontWeights.SemiBold,
@@ -162,7 +163,7 @@ namespace RvtMcp.Plugin.Views.Update
                     BorderThickness = new Thickness(0),
                     Background = Brushes.Transparent,
                     Foreground = SettingsStyles.Text,
-                    FontFamily = new FontFamily("Consolas"),
+                    FontFamily = new FontFamily("Consolas"), FlowDirection = FlowDirection.LeftToRight,
                     FontSize = 11,
                     Padding = new Thickness(8, 6, 8, 6),
                 },
