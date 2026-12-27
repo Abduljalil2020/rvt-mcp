@@ -3851,12 +3851,24 @@
   },
   "revit_move_tags": {
     "success": {
-      "calls": [],
-      "result": "Error: INVALID_ARGUMENT: an argument that takes JSON text is not valid JSON (Unexpected character encountered while parsing value: p. Path '', line 0, position 0.) Pass the JSON object or array shown in the parameter description, not a plain name or number."
+      "calls": [
+        {
+          "command": "move_tags",
+          "params": "{\"moves\":[{\"tag_id\":1,\"dx_mm\":100}],\"dry_run\":false}",
+          "timeout": null
+        }
+      ],
+      "result": "{\r\n  \"golden_probe\": true,\r\n  \"items\": [\r\n    1,\r\n    2\r\n  ]\r\n}"
     },
     "failure": {
-      "calls": [],
-      "result": "Error: INVALID_ARGUMENT: an argument that takes JSON text is not valid JSON (Unexpected character encountered while parsing value: p. Path '', line 0, position 0.) Pass the JSON object or array shown in the parameter description, not a plain name or number."
+      "calls": [
+        {
+          "command": "move_tags",
+          "params": "{\"moves\":[{\"tag_id\":1,\"dx_mm\":100}],\"dry_run\":false}",
+          "timeout": null
+        }
+      ],
+      "result": "Error: golden probe failure"
     }
   },
   "revit_move_viewport": {
