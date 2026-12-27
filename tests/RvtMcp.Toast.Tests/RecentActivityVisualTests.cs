@@ -486,7 +486,7 @@ internal static class RecentActivityVisualTests
             track.Thumb.ApplyTemplate();
             var thumbBorder = (Border)track.Thumb.Template.FindName("ThumbBorder", track.Thumb);
             if (thumbBorder.CornerRadius != new CornerRadius(4) || thumbBorder.Margin != new Thickness(1)
-                || ((SolidColorBrush)track.Thumb.Background).Color != (Color)ColorConverter.ConvertFromString("#CBD5E1"))
+                || ((SolidColorBrush)track.Thumb.Background).Color != (Color)ColorConverter.ConvertFromString("#CFC8B9"))
                 throw new Exception("Scrollbar thumb differs from the RVT ribbon style.");
             if (!VisualChildren<TextBlock>(list).Any(t => t.Text == panel.Entries[4999].LocalTimeText)
                 || VisualChildren<TextBlock>(list).Any(t => t.Text == "830 ms" || t.Text == "0.8 s"))
