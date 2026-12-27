@@ -204,7 +204,7 @@ namespace RvtMcp.Plugin.Handlers
             // 2. Perform transaction / mutations
             if (allOrNothing)
             {
-                using (var tx = new Transaction(doc, "RvtMcp: set parameter by GUID"))
+                using (var tx = new Transaction(doc, "Abduljalil MCP: set parameter by GUID"))
                 {
                     tx.Start();
 
@@ -250,7 +250,7 @@ namespace RvtMcp.Plugin.Handlers
             }
             else
             {
-                using (var tx = new Transaction(doc, "RvtMcp: set parameter by GUID"))
+                using (var tx = new Transaction(doc, "Abduljalil MCP: set parameter by GUID"))
                 {
                     tx.Start();
 

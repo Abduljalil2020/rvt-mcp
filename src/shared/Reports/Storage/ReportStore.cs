@@ -27,7 +27,7 @@ namespace RvtMcp.Plugin.Reports.Storage
         private int _parsedFiles;
 
         public static string DefaultDirectory => Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Bimwright", "rvt-mcp", "reports");
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Abduljalil", "abduljalil-mcp", "reports");
 
         public ReportStore(string directory = null, Action<string> log = null)
         {
@@ -149,7 +149,7 @@ namespace RvtMcp.Plugin.Reports.Storage
 
         private void PruneImported(string directory, string keep)
         {
-            if (LogRetentionPolicy.KeepAll) return; // BIMWRIGHT_KEEP_ALL_LOGS keeps every report
+            if (LogRetentionPolicy.KeepAll) return; // ABDULJALIL_KEEP_ALL_LOGS keeps every report
             foreach (var old in Files(directory).Skip(MaxImported))
             {
                 if (string.Equals(old.FullName, keep, StringComparison.OrdinalIgnoreCase)) continue;

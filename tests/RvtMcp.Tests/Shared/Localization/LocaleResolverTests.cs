@@ -6,9 +6,10 @@ namespace RvtMcp.Tests
     public class LocaleResolverTests
     {
         [Theory]
-        [InlineData(null, "auto")]
-        [InlineData("", "auto")]
-        [InlineData("  ", "auto")]
+        [InlineData(null, "ar")]          // nothing configured: the product default
+        [InlineData("", "ar")]
+        [InlineData("  ", "ar")]
+        [InlineData("ar", "ar")]
         [InlineData("vi", "auto")]        // not offered by Revit — invalid, not a locale
         [InlineData("pt-br", "auto")]     // case-sensitive
         [InlineData("en-US", "auto")]
@@ -48,6 +49,13 @@ namespace RvtMcp.Tests
         }
 
         [Fact]
+        public void OnlyArabic_IsRightToLeft()
+        {
+            foreach (var locale in LocaleResolver.SupportedLocales)
+                Assert.Equal(locale == "ar", LocaleResolver.IsRightToLeft(locale));
+        }
+
+        [Fact]
         public void ResolveLocale_ExplicitCodeWinsOverRevit()
         {
             Assert.Equal("ja", LocaleResolver.ResolveLocale("German", "ja"));
@@ -60,9 +68,9 @@ namespace RvtMcp.Tests
         }
 
         [Fact]
-        public void SupportedLocales_Has15ShippedCatalogs()
+        public void SupportedLocales_Has16ShippedCatalogs()
         {
-            Assert.Equal(15, LocaleResolver.SupportedLocales.Count);
+            Assert.Equal(16, LocaleResolver.SupportedLocales.Count);
         }
 
         [Fact]
@@ -74,7 +82,7 @@ namespace RvtMcp.Tests
                 Assert.False(string.IsNullOrEmpty(name));
                 Assert.NotEqual(locale, name);   // resolved to a real display name
             }
-            Assert.Equal(15, LocaleResolver.NativeNames.Count);
+            Assert.Equal(16, LocaleResolver.NativeNames.Count);
         }
     }
 }

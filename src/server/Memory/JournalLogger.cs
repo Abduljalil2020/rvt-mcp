@@ -22,7 +22,7 @@ namespace RvtMcp.Server.Memory
             _enabled = enabled;
             _journalDir = journalDir ?? Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "Bimwright", "rvt-mcp", "journal");
+                "Abduljalil", "abduljalil-mcp", "journal");
         }
 
         public void Log(JournalEntry entry) => TryLog(entry);

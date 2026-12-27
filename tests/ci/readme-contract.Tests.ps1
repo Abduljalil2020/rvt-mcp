@@ -13,7 +13,7 @@ function New-ValidFixture([string]$Root) {
 
     $contract = @{
         contractVersion = 'BW-DOC-001'
-        repo = 'rvt-mcp'
+        repo = 'abduljalil-mcp'
         profile = 'mcp-gateway'
         appName = 'Revit'
         maxLines = 250
@@ -24,7 +24,7 @@ function New-ValidFixture([string]$Root) {
         maxQuickStartLines = 45
         requiredKeywords = @('Revit', '2022-2027', 'BIM', 'MCP', '.NET', 'local', 'elements', 'views', 'schedules')
         forbiddenTerms = @('Cursor')
-        requiredHeadings = @('Overview', 'Capabilities', 'Showcase', 'Quick Start', 'Architecture', 'Supported Versions', 'Tools', 'Safety and Permissions', 'Documentation', 'The bimwright Family', 'License')
+        requiredHeadings = @('Overview', 'Capabilities', 'Showcase', 'Quick Start', 'Architecture', 'Supported Versions', 'Tools', 'Safety and Permissions', 'Documentation', 'The abduljalil Family', 'License')
         optionalHeadings = @('Showcase')
         requiredLanguages = @('README.md', 'README.vi.md', 'README.zh-CN.md', 'README.ja.md')
         familyRepos = @('rvt-mcp', 'dwg-mcp', 'nwd-mcp', 'ipt-mcp', 'bim-wiki')
@@ -59,8 +59,8 @@ function New-ValidFixture([string]$Root) {
     "`$publicDocs = @('docs/install.md','docs/mcp-client-wiring.md','docs/tools.md','docs/configuration.md','docs/safety.md','docs/host-ui.md','docs/workflows.md')" | Set-Content -LiteralPath (Join-Path $Root 'scripts/check-public-tree.ps1') -Encoding UTF8
 
     $readme = @'
-<!-- mcp-name: io.github.bimwright/rvt-mcp -->
-<h1 align="center">rvt-mcp</h1>
+<!-- mcp-name: io.github.abduljalil2020/rvt-mcp -->
+<h1 align="center">abduljalil-mcp</h1>
 <p align="center">Local MCP gateway for Autodesk Revit 2022-2027.</p>
 <p align="center">English | <a href="README.vi.md">Tieng Viet</a> | <a href="README.zh-CN.md">zh</a> | <a href="README.ja.md">ja</a></p>
 
@@ -81,7 +81,7 @@ Local .NET MCP gateway for Autodesk Revit 2022-2027 BIM elements, views, and sch
 ### Option 1: Agent-assisted install
 
 ```text
-Check the current version of Revit in this PC and install the BIMwright rvt-mcp latest release for me
+Check the current version of Revit in this PC and install the Abduljalil abduljalil-mcp latest release for me
 ```
 
 ### Option 2: Manual install (PowerShell Setup ZIP)
@@ -114,13 +114,13 @@ See [docs/safety.md](docs/safety.md).
 
 See [docs/install.md](docs/install.md).
 
-## The bimwright Family
+## The abduljalil Family
 
-- [rvt-mcp](https://github.com/bimwright/rvt-mcp)
-- [dwg-mcp](https://github.com/bimwright/dwg-mcp)
-- [nwd-mcp](https://github.com/bimwright/nwd-mcp)
-- [ipt-mcp](https://github.com/bimwright/ipt-mcp)
-- [bim-wiki](https://github.com/bimwright/bim-wiki)
+- [abduljalil-mcp](https://github.com/abduljalil2020/rvt-mcp)
+- [dwg-mcp](https://github.com/abduljalil2020/dwg-mcp)
+- [nwd-mcp](https://github.com/abduljalil2020/nwd-mcp)
+- [ipt-mcp](https://github.com/abduljalil2020/ipt-mcp)
+- [bim-wiki](https://github.com/abduljalil2020/bim-wiki)
 
 ## License
 
@@ -211,7 +211,7 @@ Assert-RuleFails 'i18n-heading-mismatch' 'DOC-I18N-01' { param($d)
 }
 Assert-RuleFails 'missing-family-repo' 'DOC-FAM-01' { param($d)
     $p = Join-Path $d 'README.md'
-    (Get-Content -LiteralPath $p -Raw) -replace 'https://github.com/bimwright/bim-wiki', 'https://example.com' | Set-Content -LiteralPath $p -Encoding UTF8
+    (Get-Content -LiteralPath $p -Raw) -replace 'https://github.com/abduljalil2020/bim-wiki', 'https://example.com' | Set-Content -LiteralPath $p -Encoding UTF8
 }
 Assert-RuleFails 'tool-count-mismatch' 'DOC-TOOL-01' { param($d)
     Add-Content -LiteralPath (Join-Path $d 'src/server/Tools.cs') -Value "`npublic class Extra { [McpServerTool(Name = `"revit_three`", ReadOnly = false)] public void C(){} }"

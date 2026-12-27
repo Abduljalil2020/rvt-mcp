@@ -70,7 +70,7 @@ internal static class FailureModelPickerChecks
             var pumpRow = (ComboBoxItem)picker.ItemContainerGenerator.ContainerFromItem(entries[1]);
             Expect(Equals(picker.PreviewedItem, entries[1]) && picker.SearchBox.IsKeyboardFocused, "Down highlights the visible row without stealing editor focus");
             var previewBorder = (Border)pumpRow.Template.FindName("Row", pumpRow);
-            Expect(previewBorder.Background.ToString() == "#FFE5F2FF", "preview flag paints the actual row background");
+            Expect(previewBorder.Background.ToString() == "#FFE1F1EF", "preview flag paints the actual row background");
             Expect(Equals(picker.SelectedItem, entries[0]), "arrow navigation only previews");
             SendKey(pumpRow, Key.Escape);
             Pump();

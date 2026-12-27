@@ -180,7 +180,7 @@ namespace RvtMcp.Plugin.Handlers
             if (curveArray.Size == 0)
                 return CommandResult.Fail("Fewer than one valid segment was produced.");
 
-            using (var tx = new Transaction(doc, "RvtMcp: Create Room Separator"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: Create Room Separator"))
             {
                 tx.Start();
                 try

@@ -82,7 +82,7 @@ namespace RvtMcp.Plugin.Handlers
             var succeeded = new List<string>();
             var failed = new List<object>();
 
-            using (var tx = new Transaction(doc, "RvtMcp: set category visibility"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: set category visibility"))
             {
                 tx.Start();
                 try

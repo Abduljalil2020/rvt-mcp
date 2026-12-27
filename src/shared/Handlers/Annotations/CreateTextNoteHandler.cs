@@ -110,7 +110,7 @@ namespace RvtMcp.Plugin.Handlers
                 return CommandResult.Fail("No TextNoteType found in the project.");
 
             TextNote note = null;
-            using (var tx = new Transaction(doc, "RvtMcp: create text note"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: create text note"))
             {
                 tx.Start();
                 try

@@ -12,7 +12,7 @@ using RvtMcp.Plugin;
 namespace RvtMcp.Server
 {
     /// <summary>
-    /// Deduplicates session/client capability observations per server instance so <c>rvt-mcp.log</c>
+    /// Deduplicates session/client capability observations per server instance so <c>abduljalil-mcp.log</c>
     /// captures protocol version, client identity, transport, and advertised MCP capabilities
     /// without spamming repeated tool calls or leaking memory on stateless HTTP.
     /// </summary>

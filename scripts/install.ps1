@@ -8,34 +8,34 @@
     - the matching per-Revit add-in from plugins/ for every installed Revit
       2022-2027 (a year counts when its Revit.exe exists)
     - the self-contained MCP server from server/ at the fixed path
-      %LOCALAPPDATA%\Bimwright\rvt-mcp\server\current\rvt-mcp.exe
-    - a default %LOCALAPPDATA%\Bimwright\rvt-mcp\rvtmcp.config.json with
+      %LOCALAPPDATA%\Abduljalil\abduljalil-mcp\server\current\abduljalil-mcp.exe
+    - a default %LOCALAPPDATA%\Abduljalil\abduljalil-mcp\rvtmcp.config.json with
       toolsets=["all"] (skipped when the file already sets toolsets)
 
-  An existing %LOCALAPPDATA%\RvtMcp\ data folder is moved whole to
-  %LOCALAPPDATA%\Bimwright\rvt-mcp\ before anything else is written (Revit and
-  MCP clients using rvt-mcp must be closed); when both folders exist the
+  An existing %LOCALAPPDATA%\AbduljalilMcp\ data folder is moved whole to
+  %LOCALAPPDATA%\Abduljalil\abduljalil-mcp\ before anything else is written (Revit and
+  MCP clients using abduljalil-mcp must be closed); when both folders exist the
   install stops so nothing is merged silently.
 
   It changes MCP client configs only for the clients named with -Client
   (BW-INSTALL-001): without -Client it reports the detected clients and the
   server path to configure. Config edits are minimal text edits (JSONC comments
   survive) with a <config>.bak backup first; custom launchers and legacy
-  bimwright-rvt* entries are reported but never replaced. Updating keeps the
+  abduljalil-rvt* entries are reported but never replaced. Updating keeps the
   server path, so configured clients only need a restart.
 
   -Inspect reports the machine state and the install plan without changing
-  anything. -ResultPath writes a JSON result (schema bimwright.install/v1);
+  anything. -ResultPath writes a JSON result (schema abduljalil.install/v1);
   the exit code says what happened: 0 ok, 1 error, 2 invalid arguments,
   10 Revit running, 11 blocked, 20 package invalid, 30 no compatible Revit
   year, 40 partial, 50 failed and rolled back, 60 needs repair.
 
   Every replacement is recorded and rolled back on error. Other add-in
-  manifests carrying RvtMcp's AddInId (Bimwright-era copies) are removed; a
+  manifests carrying RvtMcp's AddInId (Abduljalil-era copies) are removed; a
   machine-wide copy blocks the install. With -Years only those Revit years
-  change: another year that already has rvt-mcp keeps its add-in, with a warning
+  change: another year that already has abduljalil-mcp keeps its add-in, with a warning
   when it does not match the new server. Without -Years every year that has
-  rvt-mcp is updated, or dropped with a warning when the package lacks it. The installed
+  abduljalil-mcp is updated, or dropped with a warning when the package lacks it. The installed
   add-ins are verified against the package and the server is started once with
   --help.
 
@@ -50,7 +50,7 @@
 .PARAMETER Years
   Revit years to install or update, as a comma list (2022-2027). Other years are
   left as they are. Omitted: every detected Revit and every year that already
-  has rvt-mcp.
+  has abduljalil-mcp.
 
 .PARAMETER Uninstall
   Remove the RvtMcp add-ins for every Revit year 2022-2027 (or -Years),
@@ -63,7 +63,7 @@
   every detected client. Omitted or 'none': no client config is changed.
   Claude Desktop uses the .mcpb extension instead. Every edit is previewed
   under -WhatIf and backed up to <config>.bak first. With -Uninstall, removes
-  the rvt-mcp entry from the named clients.
+  the abduljalil-mcp entry from the named clients.
 
 .PARAMETER WireClient
   Deprecated alias of -Client; merged into the client list if passed.
@@ -77,11 +77,11 @@
   Report the machine state and the install plan; change nothing.
 
 .PARAMETER ResultPath
-  Write the result as JSON (schema bimwright.install/v1) to this file, outside
+  Write the result as JSON (schema abduljalil.install/v1) to this file, outside
   the setup folder.
 
 .EXAMPLE
-  pwsh .\install.ps1 -Inspect -ResultPath $env:TEMP\rvt-mcp-plan.json
+  pwsh .\install.ps1 -Inspect -ResultPath $env:TEMP\abduljalil-mcp-plan.json
   pwsh .\install.ps1 -WhatIf
   pwsh .\install.ps1                        # add-ins and server; no client config change
   pwsh .\install.ps1 -Client cursor,claude  # also configure specific clients
@@ -104,7 +104,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'install-contract.ps1')
-$script:bwResult = New-BwInstallResult 'rvt-mcp' $(if ($Inspect) { 'inspect' } elseif ($Uninstall) { 'uninstall' } else { 'install' })
+$script:bwResult = New-BwInstallResult 'abduljalil-mcp' $(if ($Inspect) { 'inspect' } elseif ($Uninstall) { 'uninstall' } else { 'install' })
 # Every terminating error ends here: record it, write -ResultPath, exit with its code.
 trap { Complete-BwInstallFailure $_ $ResultPath }
 Assert-BwResultPathOutside $PSScriptRoot
@@ -155,7 +155,7 @@ if ($setupVersion -notmatch '^v?\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?$' -and $set
 # Fixed path for every version: MCP clients are configured once and an update
 # only replaces the files behind it.
 if (-not $ServerInstallRoot) {
-    $ServerInstallRoot = Join-Path $env:LOCALAPPDATA 'Bimwright\rvt-mcp\server\current'
+    $ServerInstallRoot = Join-Path $env:LOCALAPPDATA 'Abduljalil\abduljalil-mcp\server\current'
 }
 
 # A year counts only when Revit.exe exists: registry keys survive uninstalls.
@@ -216,7 +216,7 @@ function Find-RvtMcpManifests([string]$Folder, [int]$Year) {
     return $found
 }
 
-# Other manifests in the year folder that carry RvtMcp's AddInId (Bimwright-era
+# Other manifests in the year folder that carry RvtMcp's AddInId (Abduljalil-era
 # copies, stray duplicates), plus assembly folders directly under the year
 # folder that only those manifests use. Revit loads one manifest per AddInId,
 # so a leftover could silently shadow the add-in being installed.
@@ -237,7 +237,7 @@ function Get-DuplicateAddinItems([int]$Year, [string]$AddinsRoot, [string]$KeepM
         $items += $dupe
         foreach ($asm in (Read-AddinManifest $dupe).Assemblies) {
             $dir = Split-Path -Parent $asm
-            if ((Split-Path -Parent $dir) -ne $root -or (Split-Path -Leaf $dir) -eq 'RvtMcp') { continue }
+            if ((Split-Path -Parent $dir) -ne $root -or (Split-Path -Leaf $dir) -eq 'AbduljalilMcp') { continue }
             if (@($stillUsed | Where-Object { $_.StartsWith($dir + '\', [StringComparison]::OrdinalIgnoreCase) }).Count) { continue }
             if ((Test-Path -LiteralPath $dir -PathType Container) -and $items -notcontains $dir) { $items += $dir }
         }
@@ -248,7 +248,7 @@ function Get-DuplicateAddinItems([int]$Year, [string]$AddinsRoot, [string]$KeepM
 function Find-ServerSourceExe {
     param([string]$ServerDir)
     if (-not $ServerDir) { return $null }
-    $preferred = Join-Path $ServerDir 'rvt-mcp.exe'
+    $preferred = Join-Path $ServerDir 'abduljalil-mcp.exe'
     if (Test-Path $preferred) { return $preferred }
     $fallback = Join-Path $ServerDir 'RvtMcp.Server.exe'
     if (Test-Path $fallback) { return $fallback }
@@ -256,14 +256,14 @@ function Find-ServerSourceExe {
 }
 
 function Get-RvtMcpAddinId([int]$Year) {
-    # Product identity, unchanged since v0.1.0: Bimwright-era manifests carry the same IDs.
+    # Product identity, unchanged since v0.1.0: Abduljalil-era manifests carry the same IDs.
     $ids = @{
-        2022 = 'ee3a01ad-2e01-4a8d-825e-3b24d56075d5'
-        2023 = '43bec7a5-3c7d-4547-9b4a-80b7914d6258'
-        2024 = '460442af-5b1e-4bf8-9f50-f27047ace447'
-        2025 = '5de5a098-6d35-41cd-9280-91380d4f5d46'
-        2026 = '5e077288-82fd-4b2f-9f4e-a1849c38bb00'
-        2027 = 'd50b0e16-5a4e-47e6-87ea-fa2890c758e3'
+        2022 = 'c313809f-be94-4dff-aeea-8cb51798a1c4'
+        2023 = 'bc257fd4-1b7b-4368-9fd3-a6e716ae40e5'
+        2024 = '6b9e3897-73af-4048-81fd-beee3c8117cf'
+        2025 = '95668339-e450-4fe0-a245-6f36427ff910'
+        2026 = '62d9b3d1-f135-4b57-898b-da02cc9c8aa6'
+        2027 = '5d298966-ae62-41fe-a029-765df6d64e86'
     }
     if (-not $ids.ContainsKey($Year)) { throw "No RvtMcp AddInId for Revit $Year." }
     return $ids[$Year]
@@ -275,7 +275,7 @@ function Get-AgentsGuidePath([string]$ScriptRoot) {
             if (Test-Path -LiteralPath $candidate -PathType Leaf) { return $candidate }
         }
     }
-    return 'https://github.com/bimwright/rvt-mcp/blob/master/AGENTS.md'
+    return 'https://github.com/abduljalil2020/rvt-mcp/blob/master/AGENTS.md'
 }
 
 # Refuse linked paths (junctions/symlinks) when mutating install targets or configs.
@@ -445,12 +445,12 @@ function Test-RvtExecutableRunning([string]$Path) {
     return $false
 }
 
-# Executables of rvt-mcp servers running from a folder under $Root. Such a
+# Executables of abduljalil-mcp servers running from a folder under $Root. Such a
 # server keeps the folder from being moved, and would keep writing its data
 # there while it moves (IC-HST-03).
 function Get-ServerProcessPathsUnder([string]$Root) {
     $prefix = [IO.Path]::GetFullPath($Root).TrimEnd('\') + '\'
-    @(foreach ($process in @(Get-Process -Name 'rvt-mcp', 'RvtMcp.Server' -ErrorAction SilentlyContinue)) {
+    @(foreach ($process in @(Get-Process -Name 'abduljalil-mcp', 'RvtMcp.Server' -ErrorAction SilentlyContinue)) {
         $path = Get-RvtProcessImagePath $process
         if ($path -and ([IO.Path]::GetFullPath($path)).StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) { $path }
     }) | Sort-Object -Unique
@@ -458,15 +458,15 @@ function Get-ServerProcessPathsUnder([string]$Root) {
 
 function Complete-LegacyMigration {
     if (-not $script:legacyRootRelocated) { return }
-    $marker = Join-Path $env:LOCALAPPDATA 'Bimwright\rvt-mcp\.migrated-from-rvtmcp-v2'
+    $marker = Join-Path $env:LOCALAPPDATA 'Abduljalil\abduljalil-mcp\.migrated-from-rvtmcp-v2'
     if (-not (Test-Path -LiteralPath $marker)) {
         Write-InstallText $marker ([DateTime]::UtcNow.ToString('o'))
     }
 }
 
-# Pre-rename installs kept every per-user file under %LOCALAPPDATA%\RvtMcp\,
+# Pre-rename installs kept every per-user file under %LOCALAPPDATA%\AbduljalilMcp\,
 # server copies nested as rvt\server\<name>. The product root is now
-# %LOCALAPPDATA%\Bimwright\rvt-mcp\. The old tree is moved whole - a rename,
+# %LOCALAPPDATA%\Abduljalil\abduljalil-mcp\. The old tree is moved whole - a rename,
 # never a copy - so data stays byte-identical, then the nested rvt\server is
 # flattened to server\. Each rename is recorded as a Relocate entry so a failed
 # install restores the old folder exactly; Remove-InstallPath never sees these
@@ -474,8 +474,8 @@ function Complete-LegacyMigration {
 function Move-LegacyProductRoot {
     [CmdletBinding(SupportsShouldProcess = $true)]
     param([string]$LocalAppData = $env:LOCALAPPDATA)
-    $oldRoot = Join-Path $LocalAppData 'RvtMcp'
-    $newRoot = Join-Path $LocalAppData 'Bimwright\rvt-mcp'
+    $oldRoot = Join-Path $LocalAppData 'AbduljalilMcp'
+    $newRoot = Join-Path $LocalAppData 'Abduljalil\abduljalil-mcp'
     Assert-SetupPlainPath $oldRoot
     Assert-SetupPlainPath $newRoot
     if (-not (Test-Path -LiteralPath $oldRoot -PathType Container)) { return }
@@ -494,18 +494,18 @@ function Move-LegacyProductRoot {
     }
     $running = @(Get-ServerProcessPathsUnder $oldRoot)
     if ($running.Count) {
-        Add-BwNextStep 'RESTART_CLIENT' "Close the MCP clients that run rvt-mcp from $oldRoot, then run the installer again."
+        Add-BwNextStep 'RESTART_CLIENT' "Close the MCP clients that run abduljalil-mcp from $oldRoot, then run the installer again."
         if ($WhatIfPreference) {
-            Write-Warning "[migration] blocked: an rvt-mcp server is running from $oldRoot ($($running -join ', ')). Close MCP clients using rvt-mcp before running the real install."
-            Add-BwWarning 'LEGACY_ROOT_IN_USE' ("An rvt-mcp server is running from {0}; an install would stop with exit code 11 until the MCP clients that use it are closed." -f $oldRoot)
+            Write-Warning "[migration] blocked: an abduljalil-mcp server is running from $oldRoot ($($running -join ', ')). Close MCP clients using abduljalil-mcp before running the real install."
+            Add-BwWarning 'LEGACY_ROOT_IN_USE' ("An abduljalil-mcp server is running from {0}; an install would stop with exit code 11 until the MCP clients that use it are closed." -f $oldRoot)
             return
         }
-        throw (New-BwInstallError 'blocked' 'LEGACY_ROOT_IN_USE' ("An rvt-mcp server is running from {0} ({1}), so that folder cannot be moved to {2}. Close the MCP clients that use rvt-mcp, then run the installer again - nothing was changed." -f $oldRoot, ($running -join ', '), $newRoot))
+        throw (New-BwInstallError 'blocked' 'LEGACY_ROOT_IN_USE' ("An abduljalil-mcp server is running from {0} ({1}), so that folder cannot be moved to {2}. Close the MCP clients that use abduljalil-mcp, then run the installer again - nothing was changed." -f $oldRoot, ($running -join ', '), $newRoot))
     }
     $nestedServer = Join-Path $newRoot 'rvt\server'
     $flatServer = Join-Path $newRoot 'server'
-    $closeHint = 'Close Revit and any MCP clients using rvt-mcp, then run the installer again.'
-    if (-not $PSCmdlet.ShouldProcess("$oldRoot -> $newRoot", 'Relocate legacy rvt-mcp data folder')) {
+    $closeHint = 'Close Revit and any MCP clients using abduljalil-mcp, then run the installer again.'
+    if (-not $PSCmdlet.ShouldProcess("$oldRoot -> $newRoot", 'Relocate legacy abduljalil-mcp data folder')) {
         Write-Host ("[migrate] preview move {0} -> {1}" -f $oldRoot, $newRoot)
         if ((Test-Path -LiteralPath (Join-Path $oldRoot 'rvt\server') -PathType Container)) {
             Write-Host ("[migrate] preview move {0} -> {1}" -f (Join-Path $oldRoot 'rvt\server'), $flatServer)
@@ -605,8 +605,8 @@ function Assert-PluginArchive([string]$Zip, [string]$AddinFile, [int]$Year) {
             if ($entry.FullName -match '(^[\\/]|:|(^|[\\/])\.\.([\\/]|$))') { throw "Unsafe ZIP entry: $($entry.FullName)" }
         }
         if (@($archive.Entries | Where-Object { $_.FullName -eq $AddinFile }).Count -ne 1 -or
-            @($archive.Entries | Where-Object { $_.FullName -eq 'RvtMcp.Plugin.dll' }).Count -ne 1) {
-            throw "Invalid plugin ZIP $Zip : expected root $AddinFile and RvtMcp.Plugin.dll."
+            @($archive.Entries | Where-Object { $_.FullName -eq 'AbduljalilMcp.Plugin.dll' }).Count -ne 1) {
+            throw "Invalid plugin ZIP $Zip : expected root $AddinFile and AbduljalilMcp.Plugin.dll."
         }
         # The manifest must carry this year's RvtMcp AddInId and point at the
         # plugin folder the installer creates.
@@ -619,7 +619,7 @@ function Assert-PluginArchive([string]$Zip, [string]$AddinFile, [int]$Year) {
             $nodes = @($xml.SelectNodes('//AddIn'))
             $valid = $nodes.Count -eq 1 -and
                 $nodes[0].SelectSingleNode('AddInId').InnerText.Trim().Trim('{', '}').ToLowerInvariant() -eq (Get-RvtMcpAddinId $Year) -and
-                $nodes[0].SelectSingleNode('Assembly').InnerText.Trim() -eq 'RvtMcp\RvtMcp.Plugin.dll'
+                $nodes[0].SelectSingleNode('Assembly').InnerText.Trim() -eq 'AbduljalilMcp\AbduljalilMcp.Plugin.dll'
         } catch { $valid = $false }
         if (-not $valid) { throw "Plugin ZIP for Revit $Year has an unexpected add-in manifest: $Zip" }
     } finally { $archive.Dispose() }
@@ -752,13 +752,13 @@ function Get-OtherServerVersions([string]$InstallRoot) {
 }
 
 function Test-ServerCopy([string]$Dir) {
-    return (Test-Path -LiteralPath (Join-Path $Dir 'rvt-mcp.exe')) -or (Test-Path -LiteralPath (Join-Path $Dir 'RvtMcp.Server.exe'))
+    return (Test-Path -LiteralPath (Join-Path $Dir 'abduljalil-mcp.exe')) -or (Test-Path -LiteralPath (Join-Path $Dir 'RvtMcp.Server.exe'))
 }
 
 # A running server's exe cannot be deleted. Probe it first so a copy that an
 # MCP client still runs is kept whole instead of half-deleted.
 function Remove-ServerCopy([string]$Dir) {
-    foreach ($name in 'rvt-mcp.exe', 'RvtMcp.Server.exe') {
+    foreach ($name in 'abduljalil-mcp.exe', 'RvtMcp.Server.exe') {
         $exe = Join-Path $Dir $name
         if (Test-Path -LiteralPath $exe) {
             try { Remove-Item -LiteralPath $exe -Force -ErrorAction Stop } catch { return $false }
@@ -791,7 +791,7 @@ function Remove-StaleServerVersions {
         $normDir = ConvertTo-RvtNormalizedPath $dir.FullName
         $refs = @()
         if ($normDir -and $refsByCopy.ContainsKey($normDir)) { $refs = @($refsByCopy[$normDir].ToArray()) }
-        $isRunning = (Test-RvtExecutableRunning (Join-Path $dir.FullName 'rvt-mcp.exe')) -or
+        $isRunning = (Test-RvtExecutableRunning (Join-Path $dir.FullName 'abduljalil-mcp.exe')) -or
             (Test-RvtExecutableRunning (Join-Path $dir.FullName 'RvtMcp.Server.exe'))
         if ($refs.Count -or $isRunning) {
             Write-Warning ("[server] kept {0}: {1}" -f $dir.FullName, $(if ($refs.Count) { "still used by $($refs -join ', ')" } else { 'running' }))
@@ -818,7 +818,7 @@ function Remove-StaleServerVersions {
 # so JSONC comments and key order survive - with a <path>.bak backup and a
 # parse-check that restores the backup on failure. CLI clients go through
 # their own `mcp add`. Nothing is touched unless -Client names it.
-# The config entry key is always the literal 'rvt-mcp'.
+# The config entry key is always the literal 'abduljalil-mcp'.
 
 # Per-client spec. Kind: cli (own `mcp` command), file (edit config),
 # deeplink (no safe file path - hand the user a cherrystudio:// URL).
@@ -858,7 +858,7 @@ function Get-McpClientSpecs {
     )
 }
 
-# The rvt-mcp entry literal per client shape (path escaped for JSON).
+# The abduljalil-mcp entry literal per client shape (path escaped for JSON).
 function Get-McpEntryText([string]$EntryKind, [string]$Exe) {
     $e = $Exe.Replace('\', '\\')
     switch ($EntryKind) {
@@ -1058,7 +1058,7 @@ function Save-ClientConfigText([string]$Path, [string]$NewText, [string]$OldText
     Write-InstallText $Path $NewText
 }
 
-# True when the config's top-level <RootKey> object has an rvt-mcp member.
+# True when the config's top-level <RootKey> object has an abduljalil-mcp member.
 # Text scan only, so a file ConvertFrom-Json rejects is still inspected.
 function Test-McpConfigHasEntry([string]$Path, [string]$RootKey) {
     $text = [IO.File]::ReadAllText($Path)
@@ -1066,10 +1066,10 @@ function Test-McpConfigHasEntry([string]$Path, [string]$RootKey) {
     if ($rootOpen -ge $text.Length -or $text[$rootOpen] -ne '{') { return $false }
     $keySpan = Get-JsonMemberSpan $text $rootOpen $RootKey
     if ($null -eq $keySpan -or $text[$keySpan.ValueStart] -ne '{') { return $false }
-    return $null -ne (Get-JsonMemberSpan $text $keySpan.ValueStart 'rvt-mcp')
+    return $null -ne (Get-JsonMemberSpan $text $keySpan.ValueStart 'abduljalil-mcp')
 }
 
-# Minimal-edit add/remove of the rvt-mcp entry in a file config.
+# Minimal-edit add/remove of the abduljalil-mcp entry in a file config.
 # Returns a status word: created|added|repointed|already|custom|removed|absent|previewed.
 function Set-McpConfigEntry {
     [CmdletBinding(SupportsShouldProcess = $true)]
@@ -1082,15 +1082,15 @@ function Set-McpConfigEntry {
     $entryText = if ($Exe) { Get-McpEntryText $EntryKind $Exe } else { $null }
     # Spans the whole JSON string value (quote to quote), so a repoint replaces
     # the full path rather than splicing the new one after the old prefix.
-    # Repoint entries whose command is under the old %LOCALAPPDATA%\RvtMcp root
+    # Repoint entries whose command is under the old %LOCALAPPDATA%\AbduljalilMcp root
     # (any server folder, including its own current\) or at a versioned copy
-    # under the new %LOCALAPPDATA%\Bimwright\rvt-mcp root (never its current\).
-    $legacyRx = '(?i)(?<=")(?:[^"]*?rvtmcp(?:\\{2}|\\)+rvt(?:\\{2}|\\)+server(?:\\{2}|\\)+[^"\\]+(?:\\{2}|\\)+rvt-mcp\.exe|[^"]*?rvt-mcp(?:\\{2}|\\)+server(?:\\{2}|\\)+(?!current(?:\\{2}|\\)+)[^"\\]+(?:\\{2}|\\)+rvt-mcp\.exe)(?=")'
+    # under the new %LOCALAPPDATA%\Abduljalil\abduljalil-mcp root (never its current\).
+    $legacyRx = '(?i)(?<=")(?:[^"]*?abduljalilmcp(?:\\{2}|\\)+rvt(?:\\{2}|\\)+server(?:\\{2}|\\)+[^"\\]+(?:\\{2}|\\)+abduljalil-mcp\.exe|[^"]*?abduljalil-mcp(?:\\{2}|\\)+server(?:\\{2}|\\)+(?!current(?:\\{2}|\\)+)[^"\\]+(?:\\{2}|\\)+abduljalil-mcp\.exe)(?=")'
 
     if (-not (Test-Path -LiteralPath $full)) {
         if ($Remove) { return 'absent' }
-        $body = '{ "' + $RootKey + '": { "rvt-mcp": ' + $entryText + ' } }'
-        if ($PSCmdlet.ShouldProcess($full, 'Wire rvt-mcp into client config')) {
+        $body = '{ "' + $RootKey + '": { "abduljalil-mcp": ' + $entryText + ' } }'
+        if ($PSCmdlet.ShouldProcess($full, 'Wire abduljalil-mcp into client config')) {
             Write-InstallText $full $body
             return 'created'
         }
@@ -1101,8 +1101,8 @@ function Set-McpConfigEntry {
     if ($text -notmatch '\S') {
         # Empty file (windsurf ships one) - write the full skeleton.
         if ($Remove) { return 'absent' }
-        $body = '{ "' + $RootKey + '": { "rvt-mcp": ' + $entryText + ' } }'
-        if (-not $PSCmdlet.ShouldProcess($full, 'Wire rvt-mcp into client config')) { return 'previewed' }
+        $body = '{ "' + $RootKey + '": { "abduljalil-mcp": ' + $entryText + ' } }'
+        if (-not $PSCmdlet.ShouldProcess($full, 'Wire abduljalil-mcp into client config')) { return 'previewed' }
         Save-McpConfigText $full $body $text
         return 'created'
     }
@@ -1120,7 +1120,7 @@ function Set-McpConfigEntry {
     $keySpan = Get-JsonMemberSpan $text $rootOpen $RootKey
     # Legacy pre-rename entries are reported, never removed silently.
     if ($null -ne $keySpan -and $text[$keySpan.ValueStart] -eq '{') {
-        $legacy = @(Get-JsonObjectMemberNames $text $keySpan.ValueStart | Where-Object { $_ -like 'bimwright-rvt*' })
+        $legacy = @(Get-JsonObjectMemberNames $text $keySpan.ValueStart | Where-Object { $_ -like 'abduljalil-rvt*' })
         if ($legacy.Count) {
             Write-Warning "[client] $full has legacy entries ($($legacy -join ', ')) - left in place; remove them in the client if unwanted."
         }
@@ -1128,7 +1128,7 @@ function Set-McpConfigEntry {
 
     if ($Remove) {
         if ($null -eq $keySpan -or $text[$keySpan.ValueStart] -ne '{') { return 'absent' }
-        $entrySpan = Get-JsonMemberSpan $text $keySpan.ValueStart 'rvt-mcp'
+        $entrySpan = Get-JsonMemberSpan $text $keySpan.ValueStart 'abduljalil-mcp'
         if ($null -eq $entrySpan) { return 'absent' }
         # Cut the member plus one adjacent comma (trailing preferred).
         $after = Skip-JsonSpace $text $entrySpan.MemberEnd
@@ -1139,29 +1139,29 @@ function Set-McpConfigEntry {
             $before = Skip-JsonSpaceBack $text ($entrySpan.MemberStart - 1)
             if ($before -ge 0 -and $text[$before] -eq ',') { $from = $before }
         }
-        if (-not $PSCmdlet.ShouldProcess($full, 'Remove rvt-mcp from client config')) { return 'previewed' }
+        if (-not $PSCmdlet.ShouldProcess($full, 'Remove abduljalil-mcp from client config')) { return 'previewed' }
         Save-McpConfigText $full ($text.Substring(0, $from) + $text.Substring($to)) $text
         return 'removed'
     }
 
     if ($null -eq $keySpan -or $text[$keySpan.ValueStart] -ne '{') {
-        # Insert "<RootKey>": { "rvt-mcp": <entry> } as the first root member.
-        $inner = '"' + $RootKey + '": { "rvt-mcp": ' + $entryText + ' }'
+        # Insert "<RootKey>": { "abduljalil-mcp": <entry> } as the first root member.
+        $inner = '"' + $RootKey + '": { "abduljalil-mcp": ' + $entryText + ' }'
         $next = Skip-JsonSpace $text ($rootOpen + 1)
         if ($next -lt $text.Length -and $text[$next] -ne '}') { $inner += ',' }
         $newText = $text.Insert($rootOpen + 1, "`n    " + $inner + "`n")
-        if (-not $PSCmdlet.ShouldProcess($full, 'Wire rvt-mcp into client config')) { return 'previewed' }
+        if (-not $PSCmdlet.ShouldProcess($full, 'Wire abduljalil-mcp into client config')) { return 'previewed' }
         Save-McpConfigText $full $newText $text
         return 'added'
     }
 
-    $entrySpan = Get-JsonMemberSpan $text $keySpan.ValueStart 'rvt-mcp'
+    $entrySpan = Get-JsonMemberSpan $text $keySpan.ValueStart 'abduljalil-mcp'
     if ($null -eq $entrySpan) {
         $next = Skip-JsonSpace $text ($keySpan.ValueStart + 1)
-        $inner = '"rvt-mcp": ' + $entryText
+        $inner = '"abduljalil-mcp": ' + $entryText
         if ($next -lt $text.Length -and $text[$next] -ne '}') { $inner += ',' }
         $newText = $text.Insert($keySpan.ValueStart + 1, "`n        " + $inner + "`n    ")
-        if (-not $PSCmdlet.ShouldProcess($full, 'Wire rvt-mcp into client config')) { return 'previewed' }
+        if (-not $PSCmdlet.ShouldProcess($full, 'Wire abduljalil-mcp into client config')) { return 'previewed' }
         Save-McpConfigText $full $newText $text
         return 'added'
     }
@@ -1176,7 +1176,7 @@ function Set-McpConfigEntry {
         # metachar reinterpretation of the replacement string.
         $newMember = [regex]::Replace($memberText, $legacyRx, { param($m) $escapedExe })
         $newText = $text.Substring(0, $entrySpan.MemberStart) + $newMember + $text.Substring($entrySpan.MemberEnd)
-        if (-not $PSCmdlet.ShouldProcess($full, 'Repoint rvt-mcp to the current server')) { return 'previewed' }
+        if (-not $PSCmdlet.ShouldProcess($full, 'Repoint abduljalil-mcp to the current server')) { return 'previewed' }
         Save-McpConfigText $full $newText $text
         return 'repointed'
     }
@@ -1218,11 +1218,11 @@ function Resolve-McpConfigPath($spec) {
 }
 
 # codex `mcp add` replaces the whole entry - pull args forward from the
-# existing [mcp_servers.rvt-mcp] table so a repoint doesn't drop them.
+# existing [mcp_servers.abduljalil-mcp] table so a repoint doesn't drop them.
 function Read-CodexEntryArgs([string]$TomlPath) {
     if (-not (Test-Path -LiteralPath $TomlPath)) { return @() }
     $text = [IO.File]::ReadAllText($TomlPath)
-    $m = [regex]::Match($text, '(?ms)^\[mcp_servers\.rvt-mcp\]\s*$(.*?)(?=^\[|\z)')
+    $m = [regex]::Match($text, '(?ms)^\[mcp_servers\.abduljalil-mcp\]\s*$(.*?)(?=^\[|\z)')
     if (-not $m.Success) { return @() }
     $a = [regex]::Match($m.Groups[1].Value, 'args\s*=\s*\[(.*?)\]')
     if (-not $a.Success) { return @() }
@@ -1234,11 +1234,11 @@ function Set-CodexConfigCommand {
     param([string]$Path, [string]$Exe)
     if (-not [IO.File]::Exists($Path)) { return $null }
     $text = [IO.File]::ReadAllText($Path)
-    $table = [regex]::Match($text, '(?ms)^\[mcp_servers\.rvt-mcp\][ \t]*\r?$\r?\n(?<body>.*?)(?=^\[|\z)')
+    $table = [regex]::Match($text, '(?ms)^\[mcp_servers\.abduljalil-mcp\][ \t]*\r?$\r?\n(?<body>.*?)(?=^\[|\z)')
     if (-not $table.Success) {
         # Quoted/inline TOML tables need a parser; never replace a possible
         # existing entry via `mcp add` just because this minimal edit cannot read it.
-        if ($text -match 'rvt-mcp') { return 'custom' }
+        if ($text -match 'abduljalil-mcp') { return 'custom' }
         return $null
     }
     $commands = [regex]::Matches($table.Groups['body'].Value, '(?m)^[ \t]*command[ \t]*=[ \t]*(?<value>"(?:[^"\\]|\\.)*"|''[^'']*'')[ \t]*(?:#.*)?\r?$')
@@ -1246,14 +1246,14 @@ function Set-CodexConfigCommand {
     $value = $commands[0].Groups['value']
     $command = try { if ($value.Value.StartsWith('"')) { $value.Value | ConvertFrom-Json } else { $value.Value.Substring(1, $value.Value.Length - 2) } } catch { return 'custom' }
     if (Test-SamePath $command $Exe) { return 'already' }
-    if ($command -notmatch '(?i)(?:[\\/]RvtMcp[\\/]rvt|[\\/]Bimwright[\\/]rvt-mcp)[\\/]server[\\/][^\\/]+[\\/]rvt-mcp\.exe$') { return 'custom' }
-    if (-not $PSCmdlet.ShouldProcess($Path, 'Repoint only the Codex rvt-mcp command; keep args/env/other tables')) { return 'previewed' }
+    if ($command -notmatch '(?i)(?:[\\/]AbduljalilMcp[\\/]rvt|[\\/]Abduljalil[\\/]abduljalil-mcp)[\\/]server[\\/][^\\/]+[\\/]abduljalil-mcp\.exe$') { return 'custom' }
+    if (-not $PSCmdlet.ShouldProcess($Path, 'Repoint only the Codex abduljalil-mcp command; keep args/env/other tables')) { return 'previewed' }
     $offset = $table.Groups['body'].Index + $value.Index
     Save-ClientConfigText $Path ($text.Remove($offset, $value.Length).Insert($offset, ($Exe | ConvertTo-Json -Compress))) $text
     return 'repointed'
 }
 
-# Cut the [mcp_servers.rvt-mcp] table and its sub-tables out of a TOML config
+# Cut the [mcp_servers.abduljalil-mcp] table and its sub-tables out of a TOML config
 # (codex, grok) when the client CLI cannot remove it (IC-CLI-07). Comment lines
 # right before the next table stay with that table.
 function Remove-TomlMcpTable {
@@ -1261,9 +1261,9 @@ function Remove-TomlMcpTable {
     param([string]$Path)
     if (-not [IO.File]::Exists($Path)) { return 'absent' }
     $text = [IO.File]::ReadAllText($Path)
-    $tables = [regex]::Matches($text, '(?ms)^[ \t]*\[mcp_servers\.(?:"rvt-mcp"|rvt-mcp)(?:\.[^\]\r\n]+)?\][ \t]*(?:\r?\n|\z).*?(?=^(?:[ \t]*#[^\r\n]*\r?\n)*[ \t]*\[|\z)')
+    $tables = [regex]::Matches($text, '(?ms)^[ \t]*\[mcp_servers\.(?:"abduljalil-mcp"|abduljalil-mcp)(?:\.[^\]\r\n]+)?\][ \t]*(?:\r?\n|\z).*?(?=^(?:[ \t]*#[^\r\n]*\r?\n)*[ \t]*\[|\z)')
     if ($tables.Count -eq 0) { return 'absent' }
-    if (-not $PSCmdlet.ShouldProcess($Path, 'Remove the rvt-mcp table from the client config')) { return 'previewed' }
+    if (-not $PSCmdlet.ShouldProcess($Path, 'Remove the abduljalil-mcp table from the client config')) { return 'previewed' }
     $newText = $text
     for ($i = $tables.Count - 1; $i -ge 0; $i--) { $newText = $newText.Remove($tables[$i].Index, $tables[$i].Length) }
     Save-ClientConfigText $Path $newText $text
@@ -1316,7 +1316,7 @@ function Get-JsonConfigProblem([string]$Path) {
 # Fresh installs default the server to the full tool surface: seed
 # rvtmcp.config.json with toolsets=["all"]. An existing toolsets key is the
 # user's explicit choice and is kept; --toolsets/--read-only args and
-# BIMWRIGHT_* env vars still outrank the file. The write rides the install
+# ABDULJALIL_* env vars still outrank the file. The write rides the install
 # transaction, so a failed install restores the previous config.
 function Set-DefaultToolsetsConfig {
     [CmdletBinding(SupportsShouldProcess = $true)]
@@ -1379,7 +1379,7 @@ function Invoke-ClientCli {
     if ($LASTEXITCODE -ne 0 -and -not $AllowFailure -and $null -ne $script:installChanges) { throw "Client CLI $Cli failed (exit $LASTEXITCODE)." }
 }
 
-# Remove the user-scope rvt-mcp entry of a CLI client (IC-CLI-07). The CLI goes
+# Remove the user-scope abduljalil-mcp entry of a CLI client (IC-CLI-07). The CLI goes
 # first; the config file is then read back, because a missing CLI or a failed
 # `mcp remove` must not read as removed. An entry still there is cut out of
 # the file directly (JSON for claude, TOML for codex/grok); if it survives
@@ -1389,11 +1389,11 @@ function Remove-CliClientEntry {
     param($Spec, $Cli, $Report)
     $before = Get-RvtClientEntry $Spec
     if ($before.HasEntry -eq $false) {
-        $Report.Add("$($Spec.Name): no rvt-mcp entry")
-        Add-BwClientResult $Spec.Name 'unchanged' $before.Path 'no rvt-mcp entry'
+        $Report.Add("$($Spec.Name): no abduljalil-mcp entry")
+        Add-BwClientResult $Spec.Name 'unchanged' $before.Path 'no abduljalil-mcp entry'
         return
     }
-    $preview = -not $PSCmdlet.ShouldProcess($Spec.Name, 'remove rvt-mcp from the client')
+    $preview = -not $PSCmdlet.ShouldProcess($Spec.Name, 'remove abduljalil-mcp from the client')
     # A config that cannot be read fails the run below; a preview reports it the same way.
     if ($preview -and $null -ne $before.HasEntry) {
         $Report.Add("$($Spec.Name): previewed")
@@ -1402,9 +1402,9 @@ function Remove-CliClientEntry {
     }
     if ($Cli -and -not $preview) {
         switch ($Spec.Name) {
-            'claude' { $null = Invoke-ClientCli claude @('mcp', 'remove', 'rvt-mcp', '-s', 'user') -AllowFailure }
-            'codex'  { $null = Invoke-ClientCli codex @('mcp', 'remove', 'rvt-mcp') -AllowFailure }
-            'grok'   { $null = Invoke-ClientCli grok @('mcp', 'remove', '--scope', 'user', 'rvt-mcp') -AllowFailure }
+            'claude' { $null = Invoke-ClientCli claude @('mcp', 'remove', 'abduljalil-mcp', '-s', 'user') -AllowFailure }
+            'codex'  { $null = Invoke-ClientCli codex @('mcp', 'remove', 'abduljalil-mcp') -AllowFailure }
+            'grok'   { $null = Invoke-ClientCli grok @('mcp', 'remove', '--scope', 'user', 'abduljalil-mcp') -AllowFailure }
         }
     }
     $after = Get-RvtClientEntry $Spec
@@ -1418,8 +1418,8 @@ function Remove-CliClientEntry {
         $Report.Add("$($Spec.Name): removed")
         Add-BwClientResult $Spec.Name 'removed' $after.Path $null
     } else {
-        $reason = if ($null -eq $after.HasEntry -or $fileStatus -eq 'skipped') { 'config file could not be read; cannot confirm the rvt-mcp entry is removed' }
-            elseif ($Cli) { "$($Spec.Cli) mcp remove left the rvt-mcp entry in place" } else { "$($Spec.Cli) CLI not on PATH and the entry could not be removed from the file" }
+        $reason = if ($null -eq $after.HasEntry -or $fileStatus -eq 'skipped') { 'config file could not be read; cannot confirm the abduljalil-mcp entry is removed' }
+            elseif ($Cli) { "$($Spec.Cli) mcp remove left the abduljalil-mcp entry in place" } else { "$($Spec.Cli) CLI not on PATH and the entry could not be removed from the file" }
         $Report.Add("$($Spec.Name): failed - $reason")
         Add-BwClientResult $Spec.Name 'failed' $after.Path $reason
     }
@@ -1477,7 +1477,7 @@ function Invoke-McpClientWiring {
                                 continue
                             }
                         }
-                        if (-not $PSCmdlet.ShouldProcess($spec.Name, 'wire rvt-mcp via client CLI')) {
+                        if (-not $PSCmdlet.ShouldProcess($spec.Name, 'wire abduljalil-mcp via client CLI')) {
                             $report.Add("$($spec.Name): previewed")
                             Add-BwClientResult $spec.Name 'skipped' $spec.Paths[0] 'dry_run'
                             continue
@@ -1488,34 +1488,34 @@ function Invoke-McpClientWiring {
                             'claude' {
                                 # User scope only (IC-CLI-04). A project/local entry is the
                                 # user's own and is reported below, never removed.
-                                $out = Invoke-ClientCli claude @('mcp', 'add', '-s', 'user', 'rvt-mcp', '--', $Exe)
-                                $verify = Invoke-ClientCli claude @('mcp', 'get', 'rvt-mcp')
+                                $out = Invoke-ClientCli claude @('mcp', 'add', '-s', 'user', 'abduljalil-mcp', '--', $Exe)
+                                $verify = Invoke-ClientCli claude @('mcp', 'get', 'abduljalil-mcp')
                             }
                             'codex' {
                                 $toml = Join-Path ($(if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $env:USERPROFILE '.codex' })) 'config.toml'
                                 $oldArgs = Read-CodexEntryArgs $toml
-                                $out = Invoke-ClientCli codex (@('mcp', 'add', 'rvt-mcp', '--', $Exe) + @($oldArgs))
-                                $verify = Invoke-ClientCli codex @('mcp', 'get', 'rvt-mcp', '--json')
+                                $out = Invoke-ClientCli codex (@('mcp', 'add', 'abduljalil-mcp', '--', $Exe) + @($oldArgs))
+                                $verify = Invoke-ClientCli codex @('mcp', 'get', 'abduljalil-mcp', '--json')
                             }
                             'grok' {
-                                $out = Invoke-ClientCli grok @('mcp', 'add', '--scope', 'user', '--transport', 'stdio', 'rvt-mcp', $Exe)
+                                $out = Invoke-ClientCli grok @('mcp', 'add', '--scope', 'user', '--transport', 'stdio', 'abduljalil-mcp', $Exe)
                                 $verify = Invoke-ClientCli grok @('mcp', 'list')
                             }
                         }
                         # A refused add leaves the old entry in place; `get`
-                        # still finds rvt-mcp, so it must not read as wired.
+                        # still finds abduljalil-mcp, so it must not read as wired.
                         if (($out | Out-String) -match 'already exists') {
-                            $report.Add("$($spec.Name): existing rvt-mcp entry left unchanged - inspect it with $($spec.Cli) mcp list")
+                            $report.Add("$($spec.Name): existing abduljalil-mcp entry left unchanged - inspect it with $($spec.Cli) mcp list")
                             Add-BwClientResult $spec.Name 'unchanged' $spec.Paths[0] 'existing entry left unchanged'
                             continue
                         }
-                        $verified = ($verify | Out-String) -match 'rvt-mcp'
+                        $verified = ($verify | Out-String) -match 'abduljalil-mcp'
                         $report.Add("$($spec.Name): " + $(if ($verified) { 'wired' } else { 'wired (verify inconclusive - check the client)' }))
                         Add-BwClientResult $spec.Name 'added' $spec.Paths[0] $(if ($verified) { $null } else { 'verify inconclusive' })
                         if (($spec.Name -eq 'grok' -and ($verify | Out-String) -match '\(project\)') -or
                             ($spec.Name -eq 'claude' -and ($verify | Out-String) -match '(?i)scope:\s*(local|project)')) {
                             $report.Add("$($spec.Name): a project-scope entry may shadow the user one - check $($spec.Cli) mcp list from the project folder")
-                            Add-BwWarning 'PROJECT_ENTRY_SHADOWS' "$($spec.Name): a project or local rvt-mcp entry may shadow the user entry; it was left unchanged."
+                            Add-BwWarning 'PROJECT_ENTRY_SHADOWS' "$($spec.Name): a project or local abduljalil-mcp entry may shadow the user entry; it was left unchanged."
                         }
                     }
                 }
@@ -1535,7 +1535,7 @@ function Invoke-McpClientWiring {
                     $report.Add("$($spec.Name): $status -> $path")
                     if ($Mode -eq 'Remove' -and $status -eq 'skipped') {
                         # IC-CLI-07: an unreadable config cannot confirm the entry is gone; -WhatIf predicts the same.
-                        Add-BwClientResult $spec.Name 'failed' $path 'config file could not be read; cannot confirm the rvt-mcp entry is removed'
+                        Add-BwClientResult $spec.Name 'failed' $path 'config file could not be read; cannot confirm the abduljalil-mcp entry is removed'
                     } else {
                         Add-BwClientResult $spec.Name (ConvertTo-BwClientAction $status) $path $(if ($status -eq 'custom') { 'custom entry left unchanged' } elseif ($status -eq 'skipped') { 'config is not valid JSON' } else { $null })
                     }
@@ -1552,11 +1552,11 @@ function Invoke-McpClientWiring {
                 }
                 'deeplink' {
                     if ($Mode -eq 'Remove') {
-                        $report.Add('cherry-studio: remove rvt-mcp in Settings -> MCP Servers')
-                        Add-BwClientResult 'cherry-studio' 'handoff' $null 'remove rvt-mcp in Settings -> MCP Servers'
+                        $report.Add('cherry-studio: remove abduljalil-mcp in Settings -> MCP Servers')
+                        Add-BwClientResult 'cherry-studio' 'handoff' $null 'remove abduljalil-mcp in Settings -> MCP Servers'
                         continue
                     }
-                    $json = '{"mcpServers":{"rvt-mcp":{"command":"' + $Exe.Replace('\', '\\') + '","args":[]}}}'
+                    $json = '{"mcpServers":{"abduljalil-mcp":{"command":"' + $Exe.Replace('\', '\\') + '","args":[]}}}'
                     $url = 'cherrystudio://mcp/install?servers=' + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($json))
                     $report.Add('cherry-studio: open this URL to install: ' + $url)
                     Add-BwClientResult 'cherry-studio' 'handoff' $null ('open this URL to install: ' + $url)
@@ -1606,8 +1606,8 @@ function Resolve-ClientArgument([object[]]$Values) {
 function Add-BwClientResult([string]$Id, [string]$Action, [string]$Path, [string]$Reason) {
     $spec = @(Get-McpClientSpecs | Where-Object { $_.Name -eq $Id }) | Select-Object -First 1
     $entry = if ($spec) { Get-RvtClientEntry $spec } else { $null }
-    $root = if ($ServerInstallRoot) { $ServerInstallRoot } else { Join-Path $env:LOCALAPPDATA 'Bimwright\rvt-mcp\server\current' }
-    $exe = Join-Path $root 'rvt-mcp.exe'
+    $root = if ($ServerInstallRoot) { $ServerInstallRoot } else { Join-Path $env:LOCALAPPDATA 'Abduljalil\abduljalil-mcp\server\current' }
+    $exe = Join-Path $root 'abduljalil-mcp.exe'
     $hasEntry = if ($entry) { $entry.HasEntry } else { $null }
     $command = if ($entry) { $entry.Command } else { $null }
     Add-BwResultItem 'clients' ([ordered]@{
@@ -1648,16 +1648,16 @@ function Get-PackageYears {
     return @($years | Sort-Object -Unique)
 }
 
-# Revit years currently managed by rvt-mcp under per-user Addins\<year>\.
+# Revit years currently managed by abduljalil-mcp under per-user Addins\<year>\.
 function Get-ManagedYears {
     $managed = @()
     foreach ($year in 2022..2027) {
         $root = Get-AddinsRoot $year
         if (-not (Test-Path -LiteralPath $root -PathType Container)) { continue }
         $yy = '{0:D2}' -f ($year - 2000)
-        $hasManifest = (Test-Path -LiteralPath (Join-Path $root "RvtMcp.R$yy.addin") -PathType Leaf) -or
+        $hasManifest = (Test-Path -LiteralPath (Join-Path $root "AbduljalilMcp.R$yy.addin") -PathType Leaf) -or
             (@(Find-RvtMcpManifests -Folder $root -Year $year).Count -gt 0)
-        $hasPayload = Test-Path -LiteralPath (Join-Path $root 'RvtMcp') -PathType Container
+        $hasPayload = Test-Path -LiteralPath (Join-Path $root 'AbduljalilMcp') -PathType Container
         if ($hasManifest -or $hasPayload) { $managed += $year }
     }
     return $managed
@@ -1697,7 +1697,7 @@ function Test-RvtPathInFolder([string]$Path, [string]$Folder, [switch]$AllowEqua
 function Test-RvtServerExeCommand([string]$Command) {
     if ([string]::IsNullOrWhiteSpace($Command)) { return $false }
     try { $leaf = [IO.Path]::GetFileName($Command.Trim().Replace('/', '\')) } catch { return $false }
-    return ($leaf -in @('rvt-mcp.exe', 'RvtMcp.Server.exe'))
+    return ($leaf -in @('abduljalil-mcp.exe', 'RvtMcp.Server.exe'))
 }
 
 function Get-RvtCandidateArgPaths([string[]]$EntryArgs) {
@@ -1759,17 +1759,17 @@ function ConvertTo-StringArray($Value) {
 
 function Read-RvtJsonEntryObject($EntryObj, [string]$EntryKind) {
     if (-not (Test-JsonObject $EntryObj)) {
-        return [pscustomobject]@{ Command = $null; Args = @(); UnreadableReason = 'rvt-mcp entry is not a JSON object' }
+        return [pscustomobject]@{ Command = $null; Args = @(); UnreadableReason = 'abduljalil-mcp entry is not a JSON object' }
     }
     $cmdProp = Get-JsonProperty $EntryObj 'command'
     if (-not $cmdProp.Found) {
-        return [pscustomobject]@{ Command = $null; Args = @(); UnreadableReason = 'rvt-mcp entry has no command' }
+        return [pscustomobject]@{ Command = $null; Args = @(); UnreadableReason = 'abduljalil-mcp entry has no command' }
     }
     switch ($EntryKind) {
         'opencode' {
             $arr = ConvertTo-StringArray $cmdProp.Value
             if (-not $arr.Valid -or $arr.Items.Count -eq 0 -or [string]::IsNullOrWhiteSpace($arr.Items[0])) {
-                return [pscustomobject]@{ Command = $null; Args = @(); UnreadableReason = 'rvt-mcp entry command is not a non-empty string array' }
+                return [pscustomobject]@{ Command = $null; Args = @(); UnreadableReason = 'abduljalil-mcp entry command is not a non-empty string array' }
             }
             $entryArgs = @()
             if ($arr.Items.Count -gt 1) { $entryArgs = @($arr.Items[1..($arr.Items.Count - 1)]) }
@@ -1779,14 +1779,14 @@ function Read-RvtJsonEntryObject($EntryObj, [string]$EntryKind) {
             if (Test-JsonObject $cmdProp.Value) {
                 $pathProp = Get-JsonProperty $cmdProp.Value 'path'
                 if (-not $pathProp.Found -or -not ($pathProp.Value -is [string]) -or [string]::IsNullOrWhiteSpace($pathProp.Value)) {
-                    return [pscustomobject]@{ Command = $null; Args = @(); UnreadableReason = 'rvt-mcp entry command object has no string path' }
+                    return [pscustomobject]@{ Command = $null; Args = @(); UnreadableReason = 'abduljalil-mcp entry command object has no string path' }
                 }
                 $argsProp = Get-JsonProperty $cmdProp.Value 'args'
                 $entryArgs = @()
                 if ($argsProp.Found -and $null -ne $argsProp.Value) {
                     $arr = ConvertTo-StringArray $argsProp.Value
                     if (-not $arr.Valid) {
-                        return [pscustomobject]@{ Command = $null; Args = @(); UnreadableReason = 'rvt-mcp entry command.args is not a string array' }
+                        return [pscustomobject]@{ Command = $null; Args = @(); UnreadableReason = 'abduljalil-mcp entry command.args is not a string array' }
                     }
                     $entryArgs = $arr.Items
                 }
@@ -1798,24 +1798,24 @@ function Read-RvtJsonEntryObject($EntryObj, [string]$EntryKind) {
                 if ($argsProp.Found -and $null -ne $argsProp.Value) {
                     $arr = ConvertTo-StringArray $argsProp.Value
                     if (-not $arr.Valid) {
-                        return [pscustomobject]@{ Command = $null; Args = @(); UnreadableReason = 'rvt-mcp entry args is not a string array' }
+                        return [pscustomobject]@{ Command = $null; Args = @(); UnreadableReason = 'abduljalil-mcp entry args is not a string array' }
                     }
                     $entryArgs = $arr.Items
                 }
                 return [pscustomobject]@{ Command = $cmdProp.Value; Args = $entryArgs; UnreadableReason = $null }
             }
-            return [pscustomobject]@{ Command = $null; Args = @(); UnreadableReason = 'rvt-mcp entry command is not a string or path object' }
+            return [pscustomobject]@{ Command = $null; Args = @(); UnreadableReason = 'abduljalil-mcp entry command is not a string or path object' }
         }
         default {
             if (-not ($cmdProp.Value -is [string]) -or [string]::IsNullOrWhiteSpace($cmdProp.Value)) {
-                return [pscustomobject]@{ Command = $null; Args = @(); UnreadableReason = 'rvt-mcp entry has no string command' }
+                return [pscustomobject]@{ Command = $null; Args = @(); UnreadableReason = 'abduljalil-mcp entry has no string command' }
             }
             $argsProp = Get-JsonProperty $EntryObj 'args'
             $entryArgs = @()
             if ($argsProp.Found -and $null -ne $argsProp.Value) {
                 $arr = ConvertTo-StringArray $argsProp.Value
                 if (-not $arr.Valid) {
-                    return [pscustomobject]@{ Command = $null; Args = @(); UnreadableReason = 'rvt-mcp entry args is not a string array' }
+                    return [pscustomobject]@{ Command = $null; Args = @(); UnreadableReason = 'abduljalil-mcp entry args is not a string array' }
                 }
                 $entryArgs = $arr.Items
             }
@@ -1847,12 +1847,12 @@ function Read-RvtJsonClientEntry([string]$Text, [string]$Path, $Spec) {
     }
     $keySpan = Get-JsonMemberSpan $Text $rootOpen $rootKey
     if ($null -ne $keySpan -and $keySpan.ValueStart -lt $Text.Length -and $Text[$keySpan.ValueStart] -eq '{') {
-        $entrySpan = Get-JsonMemberSpan $Text $keySpan.ValueStart 'rvt-mcp'
+        $entrySpan = Get-JsonMemberSpan $Text $keySpan.ValueStart 'abduljalil-mcp'
         if ($null -ne $entrySpan) {
             $member = $Text.Substring($entrySpan.ValueStart, $entrySpan.MemberEnd - $entrySpan.ValueStart)
             try { $parsed = ConvertFrom-JsoncText $member }
             catch {
-                return [pscustomobject]@{ Id = $Spec.Name; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'could not parse rvt-mcp entry' }
+                return [pscustomobject]@{ Id = $Spec.Name; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'could not parse abduljalil-mcp entry' }
             }
             $read = Read-RvtJsonEntryObject $parsed $entryKind
             return [pscustomobject]@{ Id = $Spec.Name; Path = $Path; HasEntry = $true; Command = $read.Command; Args = @($read.Args); UnreadableReason = $read.UnreadableReason }
@@ -1864,7 +1864,7 @@ function Read-RvtJsonClientEntry([string]$Text, [string]$Path, $Spec) {
     }
     $rootProp = Get-JsonProperty $doc $rootKey
     if ($rootProp.Found -and (Test-JsonObject $rootProp.Value)) {
-        $entryProp = Get-JsonProperty $rootProp.Value 'rvt-mcp'
+        $entryProp = Get-JsonProperty $rootProp.Value 'abduljalil-mcp'
         if ($entryProp.Found) {
             $read = Read-RvtJsonEntryObject $entryProp.Value $entryKind
             return [pscustomobject]@{ Id = $Spec.Name; Path = $Path; HasEntry = $true; Command = $read.Command; Args = @($read.Args); UnreadableReason = $read.UnreadableReason }
@@ -1934,38 +1934,38 @@ function Test-TomlLineEnd([string]$Text, [int]$Index) {
 }
 
 function Read-RvtTomlClientEntry([string]$Text, [string]$Path, [string]$ClientId) {
-    $tables = [regex]::Matches($Text, '(?ms)^[ \t]*\[mcp_servers\.(?:"rvt-mcp"|''rvt-mcp''|rvt-mcp)\][ \t]*(?:#[^\r\n]*)?\r?$(?<body>.*?)(?=^[ \t]*\[|\z)')
+    $tables = [regex]::Matches($Text, '(?ms)^[ \t]*\[mcp_servers\.(?:"abduljalil-mcp"|''abduljalil-mcp''|abduljalil-mcp)\][ \t]*(?:#[^\r\n]*)?\r?$(?<body>.*?)(?=^[ \t]*\[|\z)')
     if ($tables.Count -eq 0) {
-        if ($Text -match '(?m)^[ \t]*(?:\[mcp_servers\.(?:"rvt-mcp"|''rvt-mcp''|rvt-mcp)(?![A-Za-z0-9_-])|(?:mcp_servers\.)?(?:"rvt-mcp"|''rvt-mcp''|rvt-mcp)(?:\.[A-Za-z0-9_-]+)*[ \t]*=)') {
-            return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'could not parse TOML rvt-mcp entry' }
+        if ($Text -match '(?m)^[ \t]*(?:\[mcp_servers\.(?:"abduljalil-mcp"|''abduljalil-mcp''|abduljalil-mcp)(?![A-Za-z0-9_-])|(?:mcp_servers\.)?(?:"abduljalil-mcp"|''abduljalil-mcp''|abduljalil-mcp)(?:\.[A-Za-z0-9_-]+)*[ \t]*=)') {
+            return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'could not parse TOML abduljalil-mcp entry' }
         }
         return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $false; Command = $null; Args = @(); UnreadableReason = $null }
     }
     if ($tables.Count -gt 1) {
-        return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'multiple TOML rvt-mcp tables' }
+        return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'multiple TOML abduljalil-mcp tables' }
     }
     $body = $tables[0].Groups['body'].Value
     $cmdMatches = [regex]::Matches($body, '(?m)^[ \t]*command[ \t]*=[ \t]*')
     if ($cmdMatches.Count -eq 0) {
-        return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'TOML rvt-mcp entry has no command' }
+        return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'TOML abduljalil-mcp entry has no command' }
     }
     if ($cmdMatches.Count -gt 1) {
-        return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'TOML rvt-mcp entry has multiple command keys' }
+        return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'TOML abduljalil-mcp entry has multiple command keys' }
     }
     $cmdTok = Read-TomlStringToken $body ($cmdMatches[0].Index + $cmdMatches[0].Length)
     if ($null -eq $cmdTok -or -not (Test-TomlLineEnd $body $cmdTok.NextIndex) -or [string]::IsNullOrWhiteSpace($cmdTok.Value)) {
-        return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'TOML rvt-mcp entry has no valid string command' }
+        return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'TOML abduljalil-mcp entry has no valid string command' }
     }
 
     $entryArgs = New-Object System.Collections.Generic.List[string]
     $argsMatches = [regex]::Matches($body, '(?m)^[ \t]*args[ \t]*=[ \t]*')
     if ($argsMatches.Count -gt 1) {
-        return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'TOML rvt-mcp entry has multiple args keys' }
+        return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'TOML abduljalil-mcp entry has multiple args keys' }
     }
     if ($argsMatches.Count -eq 1) {
         $pos = $argsMatches[0].Index + $argsMatches[0].Length
         if ($pos -ge $body.Length -or $body[$pos] -ne '[') {
-            return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'TOML rvt-mcp args is not an array' }
+            return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'TOML abduljalil-mcp args is not an array' }
         }
         $pos++
         $closed = $false
@@ -1975,29 +1975,29 @@ function Read-RvtTomlClientEntry([string]$Text, [string]$Path, [string]$ClientId
             if ($body[$pos] -eq ']') {
                 $pos++
                 if (-not (Test-TomlLineEnd $body $pos)) {
-                    return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'TOML rvt-mcp args has unexpected trailing content' }
+                    return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'TOML abduljalil-mcp args has unexpected trailing content' }
                 }
                 $closed = $true
                 break
             }
             $argTok = Read-TomlStringToken $body $pos
             if ($null -eq $argTok) {
-                return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'TOML rvt-mcp args contains an invalid element' }
+                return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'TOML abduljalil-mcp args contains an invalid element' }
             }
             $entryArgs.Add($argTok.Value)
             $pos = Skip-TomlArraySpace $body $argTok.NextIndex
             if ($pos -lt $body.Length -and $body[$pos] -eq ',') { $pos++; continue }
             if ($pos -lt $body.Length -and $body[$pos] -eq ']') { continue }
-            return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'TOML rvt-mcp args array is malformed' }
+            return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'TOML abduljalil-mcp args array is malformed' }
         }
         if (-not $closed) {
-            return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'TOML rvt-mcp args array is unterminated' }
+            return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $null; Args = @(); UnreadableReason = 'TOML abduljalil-mcp args array is unterminated' }
         }
     }
     return [pscustomobject]@{ Id = $ClientId; Path = $Path; HasEntry = $true; Command = $cmdTok.Value; Args = @($entryArgs.ToArray()); UnreadableReason = $null }
 }
 
-# The rvt-mcp entry a client has now: config path, whether it exists, command
+# The abduljalil-mcp entry a client has now: config path, whether it exists, command
 # and args read by the client's shape (never env or other members), and any
 # reason the entry could not be read.
 function Get-RvtClientEntry($Spec) {
@@ -2090,7 +2090,7 @@ function Get-RvtOldServerReferences([string]$InstallRoot, [string[]]$CopyDirs, $
     return $refsByCopy
 }
 
-# Detected clients and clients that already have an rvt-mcp entry.
+# Detected clients and clients that already have an abduljalil-mcp entry.
 function Get-RvtClientStates([string]$Exe) {
     foreach ($spec in @(Get-McpClientSpecs)) {
         $detected = [bool](Test-McpClientDetected $spec)
@@ -2118,7 +2118,7 @@ function Get-RvtOldServerCopies([string]$InstallRoot, $ClientStates, [string[]]$
         $normDir = ConvertTo-RvtNormalizedPath $dir.FullName
         $refs = @()
         if ($normDir -and $refsByCopy.ContainsKey($normDir)) { $refs = @($refsByCopy[$normDir].ToArray()) }
-        $running = (Test-RvtExecutableRunning (Join-Path $dir.FullName 'rvt-mcp.exe')) -or
+        $running = (Test-RvtExecutableRunning (Join-Path $dir.FullName 'abduljalil-mcp.exe')) -or
             (Test-RvtExecutableRunning (Join-Path $dir.FullName 'RvtMcp.Server.exe')) -or
             (@($InUseDirs | Where-Object { Test-SamePath $_ $dir.FullName }).Count -gt 0)
         [ordered]@{ path = $dir.FullName; running = $running; referenced_by = $refs }
@@ -2126,8 +2126,8 @@ function Get-RvtOldServerCopies([string]$InstallRoot, $ClientStates, [string[]]$
 }
 
 function Get-RvtLegacyRootState([string]$LocalAppData = $env:LOCALAPPDATA) {
-    $old = Join-Path $LocalAppData 'RvtMcp'
-    $new = Join-Path $LocalAppData 'Bimwright\rvt-mcp'
+    $old = Join-Path $LocalAppData 'AbduljalilMcp'
+    $new = Join-Path $LocalAppData 'Abduljalil\abduljalil-mcp'
     $hasMarker = Test-Path -LiteralPath (Join-Path $new '.migrated-from-rvtmcp-v2') -PathType Leaf
     $status = if (-not (Test-Path -LiteralPath $old)) {
         if ($hasMarker) { 'migrated' } else { 'absent' }
@@ -2162,7 +2162,7 @@ function Get-RvtYearPlan([int[]]$Requested, [int[]]$Packed, [int[]]$Detected, [i
 
 # Version of an installed add-in, for example 2.5.3+bf47ce05...; empty when unreadable.
 function Get-RvtAddinVersion([int]$Year) {
-    $dll = Join-Path (Get-AddinsRoot $Year) 'RvtMcp\RvtMcp.Plugin.dll'
+    $dll = Join-Path (Get-AddinsRoot $Year) 'AbduljalilMcp\AbduljalilMcp.Plugin.dll'
     if (-not [IO.File]::Exists($dll)) { return '' }
     return ([string][Diagnostics.FileVersionInfo]::GetVersionInfo($dll).ProductVersion).Trim()
 }
@@ -2175,8 +2175,8 @@ function Set-RvtResultState([int[]]$Packed, [int[]]$Selected, [int[]]$Managed) {
     Set-BwResultField 'host' ([ordered]@{ app = 'Revit'; process = 'Revit'; running = [bool]@(Get-Process -Name Revit -ErrorAction SilentlyContinue).Count
         years_detected = @(Get-InstalledRevitYears); years_selected = @($Selected) })
     Set-BwResultField 'installed_before' ([ordered]@{ version = $(if ($receipt) { [string]$receipt.version } else { $null }); source = $(if ($receipt) { 'receipt' } else { 'unknown' }); plugin_years = @($Managed) })
-    Set-BwResultField 'mcp_entry' ([ordered]@{ command = (Join-Path $ServerInstallRoot 'rvt-mcp.exe'); args = @() })
-    Set-BwResultField 'data' ([ordered]@{ root = (Join-Path $env:LOCALAPPDATA 'Bimwright\rvt-mcp'); action = 'kept'; remaining = @() })
+    Set-BwResultField 'mcp_entry' ([ordered]@{ command = (Join-Path $ServerInstallRoot 'abduljalil-mcp.exe'); args = @() })
+    Set-BwResultField 'data' ([ordered]@{ root = (Join-Path $env:LOCALAPPDATA 'Abduljalil\abduljalil-mcp'); action = 'kept'; remaining = @() })
     $script:bwResult.legacy_roots.Clear()
     Add-BwResultItem 'legacy_roots' (Get-RvtLegacyRootState)
     if ($script:bwResult.host.running) { Add-BwNextStep 'CLOSE_HOST' 'Close every Revit window, then run the installer again.' }
@@ -2185,36 +2185,36 @@ function Set-RvtResultState([int[]]$Packed, [int[]]$Selected, [int[]]$Managed) {
 function Add-RvtPluginResults([int[]]$Selected, [int[]]$Refresh, [int[]]$Drop, [int[]]$Managed, [int[]]$Packed, [int[]]$Keep = @()) {
     foreach ($year in $Selected) {
         $missing = $Packed.Count -and $Packed -notcontains $year
-        Add-BwResultItem 'plugins' ([ordered]@{ year = $year; path = (Join-Path (Get-AddinsRoot $year) 'RvtMcp')
+        Add-BwResultItem 'plugins' ([ordered]@{ year = $year; path = (Join-Path (Get-AddinsRoot $year) 'AbduljalilMcp')
             action = $(if ($missing) { 'blocked' } elseif ($Managed -contains $year) { 'updated' } else { 'installed' })
             reason = $(if ($missing) { 'not in this package' } else { $null }) })
     }
     foreach ($year in $Refresh) {
-        Add-BwResultItem 'plugins' ([ordered]@{ year = $year; path = (Join-Path (Get-AddinsRoot $year) 'RvtMcp'); action = 'refreshed'; reason = 'already installed; replaced from this package' })
+        Add-BwResultItem 'plugins' ([ordered]@{ year = $year; path = (Join-Path (Get-AddinsRoot $year) 'AbduljalilMcp'); action = 'refreshed'; reason = 'already installed; replaced from this package' })
     }
     foreach ($year in $Drop) {
-        Add-BwResultItem 'plugins' ([ordered]@{ year = $year; path = (Join-Path (Get-AddinsRoot $year) 'RvtMcp'); action = 'dropped'; reason = 'not in this package' })
+        Add-BwResultItem 'plugins' ([ordered]@{ year = $year; path = (Join-Path (Get-AddinsRoot $year) 'AbduljalilMcp'); action = 'dropped'; reason = 'not in this package' })
         Add-BwWarning 'MANAGED_YEAR_DROPPED' "Revit ${year}: this package has no add-in for it, so the installed one is removed. Keep an older release for that year or use another Revit year."
     }
     foreach ($year in $Keep) {
-        Add-BwResultItem 'plugins' ([ordered]@{ year = $year; path = (Join-Path (Get-AddinsRoot $year) 'RvtMcp'); action = 'unchanged'; reason = 'not selected' })
+        Add-BwResultItem 'plugins' ([ordered]@{ year = $year; path = (Join-Path (Get-AddinsRoot $year) 'AbduljalilMcp'); action = 'unchanged'; reason = 'not selected' })
         $version = Get-RvtAddinVersion $year
         $release = $setupVersion.TrimStart('v')
         if ($version -eq ('{0}+{1}' -f $release, $(if ($manifest) { $manifest.commit }))) { continue }
-        Add-BwWarning 'MANAGED_YEAR_KEPT' ("Revit {0} was not selected, so it keeps its rvt-mcp add-in ({1}) while the server becomes {2}. Some tools may not work in that Revit until you run the installer again and select it." -f $year, $(if ($version) { $version.Split('+')[0] } else { 'unknown version' }), $release)
+        Add-BwWarning 'MANAGED_YEAR_KEPT' ("Revit {0} was not selected, so it keeps its abduljalil-mcp add-in ({1}) while the server becomes {2}. Some tools may not work in that Revit until you run the installer again and select it." -f $year, $(if ($version) { $version.Split('+')[0] } else { 'unknown version' }), $release)
     }
 }
 
 function Add-RvtClientNextSteps($States, [string]$Exe) {
     $stale = @($States | Where-Object { $_.has_entry -and $_.points_to_current -eq $false -and (Test-RvtServerExeCommand $_.command) })
     if ($stale.Count) {
-        $detail = "{0} still start an older rvt-mcp server; point them at {1}" -f (($stale | ForEach-Object { $_.id }) -join ', '), $Exe
+        $detail = "{0} still start an older abduljalil-mcp server; point them at {1}" -f (($stale | ForEach-Object { $_.id }) -join ', '), $Exe
         if (@($stale | Where-Object { $_.id -ne 'claude-desktop' }).Count) { $detail += ' (or run install.ps1 -Client <name>)' }
-        if (@($stale | Where-Object { $_.id -eq 'claude-desktop' }).Count) { $detail += '; for Claude Desktop install the rvt-mcp .mcpb from the release again' }
+        if (@($stale | Where-Object { $_.id -eq 'claude-desktop' }).Count) { $detail += '; for Claude Desktop install the abduljalil-mcp .mcpb from the release again' }
         Add-BwNextStep 'REPOINT_CLIENT' ($detail + '.')
     }
     if (-not @($States | Where-Object { $_.has_entry -and $_.points_to_current }).Count) {
-        Add-BwNextStep 'CONFIGURE_CLIENT' "Add an MCP server named rvt-mcp with command $Exe to your MCP client, or run install.ps1 -Client <name>."
+        Add-BwNextStep 'CONFIGURE_CLIENT' "Add an MCP server named abduljalil-mcp with command $Exe to your MCP client, or run install.ps1 -Client <name>."
     }
 }
 
@@ -2229,10 +2229,10 @@ function Get-WindowsSetupEntries([string]$SetupDir) {
 }
 
 # A machine installed with the Windows Setup (.exe) keeps its uninstaller under
-# setup\. When this script updates rvt-mcp, the removal scripts there and the
+# setup\. When this script updates abduljalil-mcp, the removal scripts there and the
 # version that Installed apps shows move to this release as well.
 function Update-WindowsSetup {
-    $setupDir = Join-Path $env:LOCALAPPDATA 'Bimwright\rvt-mcp\setup'
+    $setupDir = Join-Path $env:LOCALAPPDATA 'Abduljalil\abduljalil-mcp\setup'
     $entries = @(Get-WindowsSetupEntries $setupDir)
     if (-not $entries.Count -or -not (Test-Path -LiteralPath $setupDir -PathType Container)) { return }
     try {
@@ -2241,7 +2241,7 @@ function Update-WindowsSetup {
         }
         foreach ($entry in $entries) { Set-ItemProperty -LiteralPath $entry -Name 'DisplayVersion' -Value $setupVersion.TrimStart('v') }
     } catch {
-        Write-Warning ("Installed apps still shows the previous rvt-mcp version: {0}" -f $_.Exception.Message)
+        Write-Warning ("Installed apps still shows the previous abduljalil-mcp version: {0}" -f $_.Exception.Message)
     }
 }
 
@@ -2254,7 +2254,7 @@ if ($WireClient) {
 $resolvedYears = @(Resolve-YearsArgument $Years)
 $Client = @(Resolve-ClientArgument $Client)
 if (-not $Uninstall -and $Client -contains 'claude-desktop') {
-    throw (New-BwInstallError 'invalid_arguments' 'CLIENT_USE_MCPB' 'Claude Desktop is configured with the rvt-mcp .mcpb extension from the GitHub release, not by install.ps1. Remove claude-desktop from -Client.')
+    throw (New-BwInstallError 'invalid_arguments' 'CLIENT_USE_MCPB' 'Claude Desktop is configured with the abduljalil-mcp .mcpb extension from the GitHub release, not by install.ps1. Remove claude-desktop from -Client.')
 }
 
 $packedYears = @(Get-PackageYears)
@@ -2275,13 +2275,13 @@ if ($Inspect) {
     Set-RvtResultState $packedYears $selected $script:managedBefore
     $legacy = Get-RvtLegacyRootState
     if ($legacy.status -eq 'pending' -and @(Get-ServerProcessPathsUnder $legacy.path).Count) {
-        Add-BwWarning 'LEGACY_ROOT_IN_USE' ("An rvt-mcp server is running from {0}; an install would stop with exit code 11 until the MCP clients that use it are closed." -f $legacy.path)
-        Add-BwNextStep 'RESTART_CLIENT' "Close the MCP clients that run rvt-mcp from $($legacy.path), then run the installer again."
+        Add-BwWarning 'LEGACY_ROOT_IN_USE' ("An abduljalil-mcp server is running from {0}; an install would stop with exit code 11 until the MCP clients that use it are closed." -f $legacy.path)
+        Add-BwNextStep 'RESTART_CLIENT' "Close the MCP clients that run abduljalil-mcp from $($legacy.path), then run the installer again."
     } elseif ($legacy.status -eq 'conflict') {
-        Add-BwWarning 'LEGACY_ROOT_CONFLICT' ("Both {0} and {1} exist without a completed migration marker; an install would stop with exit code 11." -f $legacy.path, (Join-Path $env:LOCALAPPDATA 'Bimwright\rvt-mcp'))
+        Add-BwWarning 'LEGACY_ROOT_CONFLICT' ("Both {0} and {1} exist without a completed migration marker; an install would stop with exit code 11." -f $legacy.path, (Join-Path $env:LOCALAPPDATA 'Abduljalil\abduljalil-mcp'))
     }
     Add-RvtPluginResults $selected $refresh $drop $script:managedBefore $(if ($hasPackage) { $packedYears } else { @() }) $keep
-    $exe = Join-Path $ServerInstallRoot 'rvt-mcp.exe'
+    $exe = Join-Path $ServerInstallRoot 'abduljalil-mcp.exe'
     $states = @(Get-RvtClientStates $exe)
     Set-BwResultField 'server' ([ordered]@{
         path       = $exe
@@ -2363,7 +2363,7 @@ try {
             $yearTwo = "{0:D2}" -f ($year - 2000)
             $zip = Join-Path $pluginSourceDir "RvtMcp.Plugin.R$yearTwo.zip"
             if (-not (Test-Path -LiteralPath $zip)) { throw (New-BwInstallError 'package_invalid' 'PACKAGE_INVALID' "Missing plugin ZIP for Revit ${year}: $zip") }
-            try { Assert-PluginArchive -Zip $zip -AddinFile "RvtMcp.R$yearTwo.addin" -Year $year }
+            try { Assert-PluginArchive -Zip $zip -AddinFile "AbduljalilMcp.R$yearTwo.addin" -Year $year }
             catch { throw (New-BwInstallError 'package_invalid' 'PACKAGE_INVALID' $_.Exception.Message) }
         }
         if ($serverSourceDir -and -not (Find-ServerSourceExe $serverSourceDir)) {
@@ -2404,7 +2404,7 @@ try {
             # Recheck after staging; a user may have launched Revit meanwhile.
             Assert-RevitClosed
         }
-        # Relocate the pre-rename %LOCALAPPDATA%\RvtMcp\ tree before the first
+        # Relocate the pre-rename %LOCALAPPDATA%\AbduljalilMcp\ tree before the first
         # write under the new product root (server deploy, config seeding).
         Move-LegacyProductRoot -LocalAppData $env:LOCALAPPDATA
         if ($script:legacyRootRelocated) { $script:serverExistedBefore = Test-ServerCopy $ServerInstallRoot }
@@ -2412,9 +2412,9 @@ try {
 
     foreach ($year in $targetYears) {
         $yearTwo = "{0:D2}" -f ($year - 2000)
-        $addinFile = "RvtMcp.R$yearTwo.addin"
+        $addinFile = "AbduljalilMcp.R$yearTwo.addin"
         $addinsRoot = Get-AddinsRoot $year
-        $pluginDir = Join-Path $addinsRoot 'RvtMcp'
+        $pluginDir = Join-Path $addinsRoot 'AbduljalilMcp'
         $addinPath = Join-Path $addinsRoot $addinFile
         $duplicates = @(Get-DuplicateAddinItems -Year $year -AddinsRoot $addinsRoot -KeepManifest $addinPath)
 
@@ -2465,8 +2465,8 @@ try {
         foreach ($year in $dropYears) {
             $yearTwo = "{0:D2}" -f ($year - 2000)
             $addinsRoot = Get-AddinsRoot $year
-            $pluginDir = Join-Path $addinsRoot 'RvtMcp'
-            $addinPath = Join-Path $addinsRoot "RvtMcp.R$yearTwo.addin"
+            $pluginDir = Join-Path $addinsRoot 'AbduljalilMcp'
+            $addinPath = Join-Path $addinsRoot "AbduljalilMcp.R$yearTwo.addin"
             $duplicates = @(Get-DuplicateAddinItems -Year $year -AddinsRoot $addinsRoot -KeepManifest $addinPath)
             $dropTargets = @(@($pluginDir, $addinPath) + $duplicates | Where-Object { Test-Path -LiteralPath $_ })
             foreach ($item in $dropTargets) {
@@ -2488,12 +2488,12 @@ try {
             foreach ($year in $targetYears) {
                 $yearTwo = "{0:D2}" -f ($year - 2000)
                 $addinsRoot = Get-AddinsRoot $year
-                Assert-InstalledPlugin -Year $year -Zip (Join-Path $pluginSourceDir "RvtMcp.Plugin.R$yearTwo.zip") -AddinPath (Join-Path $addinsRoot "RvtMcp.R$yearTwo.addin") -PluginDir (Join-Path $addinsRoot 'RvtMcp')
+                Assert-InstalledPlugin -Year $year -Zip (Join-Path $pluginSourceDir "RvtMcp.Plugin.R$yearTwo.zip") -AddinPath (Join-Path $addinsRoot "AbduljalilMcp.R$yearTwo.addin") -PluginDir (Join-Path $addinsRoot 'AbduljalilMcp')
                 $verified += "R$yearTwo"
             }
             Complete-LegacyMigration
         }
-        $configDefault = Set-DefaultToolsetsConfig -ConfigPath (Join-Path $env:LOCALAPPDATA 'Bimwright\rvt-mcp\rvtmcp.config.json')
+        $configDefault = Set-DefaultToolsetsConfig -ConfigPath (Join-Path $env:LOCALAPPDATA 'Abduljalil\abduljalil-mcp\rvtmcp.config.json')
         if ($clientRequested) {
             if ($serverCommand) {
                 $wiredClients = @(Invoke-McpClientWiring -Clients $Client -Exe $serverCommand -Mode Add)
@@ -2558,7 +2558,7 @@ if (-not $Uninstall -and -not $WhatIfPreference -and $serverCommand -and $ownSer
 # A relocated legacy tree can leave an emptied <root>\rvt\ behind once its
 # server\ was flattened to server\. Remove it only when completely empty.
 if (-not $Uninstall -and -not $WhatIfPreference) {
-    $strayRvt = Join-Path $env:LOCALAPPDATA 'Bimwright\rvt-mcp\rvt'
+    $strayRvt = Join-Path $env:LOCALAPPDATA 'Abduljalil\abduljalil-mcp\rvt'
     if (Test-Path -LiteralPath $strayRvt -PathType Container) {
         if (@(Get-ChildItem -LiteralPath $strayRvt -Force -ErrorAction SilentlyContinue).Count -eq 0) {
             Remove-Item -LiteralPath $strayRvt -Recurse -Force
@@ -2588,11 +2588,11 @@ if (-not $Uninstall) {
     if ($serverCommand) { Write-Host ("Server  : {0} (check: {1})" -f $serverCommand, $serverCheck) }
     else { Write-Host 'Server  : not in this package' }
     switch ($configDefault) {
-        'seeded'    { Write-Host ("Config  : seeded toolsets=all -> {0}\Bimwright\rvt-mcp\rvtmcp.config.json" -f $env:LOCALAPPDATA) }
-        'merged'    { Write-Host ("Config  : added toolsets=all to {0}\Bimwright\rvt-mcp\rvtmcp.config.json" -f $env:LOCALAPPDATA) }
+        'seeded'    { Write-Host ("Config  : seeded toolsets=all -> {0}\Abduljalil\abduljalil-mcp\rvtmcp.config.json" -f $env:LOCALAPPDATA) }
+        'merged'    { Write-Host ("Config  : added toolsets=all to {0}\Abduljalil\abduljalil-mcp\rvtmcp.config.json" -f $env:LOCALAPPDATA) }
         'kept'      { Write-Host 'Config  : kept existing toolsets setting' }
         'skipped'   { Write-Host 'Config  : unreadable config - unchanged' }
-        'previewed' { Write-Host ("Config  : preview seed toolsets=all -> {0}\Bimwright\rvt-mcp\rvtmcp.config.json" -f $env:LOCALAPPDATA) }
+        'previewed' { Write-Host ("Config  : preview seed toolsets=all -> {0}\Abduljalil\abduljalil-mcp\rvtmcp.config.json" -f $env:LOCALAPPDATA) }
     }
 }
 foreach ($w in $wiredClients) { Write-Host ("Client  : {0}" -f $w) }
@@ -2601,11 +2601,11 @@ if ($Uninstall -and -not $clientRequested) {
 }
 if ($inUse.Count) { Write-Host ("In use  : {0} - restart MCP clients; removed at next install" -f ($inUse -join ', ')) }
 if ($legacyServers.Count) { Write-Host ("Legacy  : {0} - repoint clients to the Server path, then run install.ps1 -PruneOldServers" -f (($legacyServers | ForEach-Object { $_.Name }) -join ', ')) }
-if (-not $Uninstall) { Write-Host ("Next    : restart wired MCP clients to load rvt-mcp; manual wiring: {0}" -f $agentsGuide) }
+if (-not $Uninstall) { Write-Host ("Next    : restart wired MCP clients to load abduljalil-mcp; manual wiring: {0}" -f $agentsGuide) }
 
 $outcome = 'ok'
 if ($script:bwResult) {
-    $exe = Join-Path $ServerInstallRoot 'rvt-mcp.exe'
+    $exe = Join-Path $ServerInstallRoot 'abduljalil-mcp.exe'
     $states = @(Get-RvtClientStates $exe)
     $script:bwResult.legacy_roots.Clear()
     Add-BwResultItem 'legacy_roots' (Get-RvtLegacyRootState)
@@ -2613,8 +2613,8 @@ if ($script:bwResult) {
         foreach ($year in $script:managedBefore) {
             $targeted = $targetYears -contains $year
             $addinsRoot = Get-AddinsRoot $year
-            $pluginDir = Join-Path $addinsRoot 'RvtMcp'
-            $addinPath = Join-Path $addinsRoot ("RvtMcp.R{0:D2}.addin" -f ($year - 2000))
+            $pluginDir = Join-Path $addinsRoot 'AbduljalilMcp'
+            $addinPath = Join-Path $addinsRoot ("AbduljalilMcp.R{0:D2}.addin" -f ($year - 2000))
             $left = $targeted -and -not $WhatIfPreference -and (
                 (Test-Path -LiteralPath $pluginDir) -or
                 (Test-Path -LiteralPath $addinPath) -or
@@ -2625,9 +2625,9 @@ if ($script:bwResult) {
                 reason = $(if ($left) { 'some files could not be removed; close the programs using them and run again' } else { $null }) })
         }
         Set-BwResultField 'server' ([ordered]@{ path = $exe; action = 'unchanged'; smoke_test = 'not_run'; running = (Test-RvtExecutableRunning $exe); old_copies = @() })
-        Set-BwResultField 'data' ([ordered]@{ root = (Join-Path $env:LOCALAPPDATA 'Bimwright\rvt-mcp'); action = 'kept'; remaining = @() })
+        Set-BwResultField 'data' ([ordered]@{ root = (Join-Path $env:LOCALAPPDATA 'Abduljalil\abduljalil-mcp'); action = 'kept'; remaining = @() })
         Set-BwResultField 'mcp_entry' ([ordered]@{ command = $exe; args = @() })
-        if (-not $WhatIfPreference -and $script:managedBefore.Count) { Add-BwNextStep 'RESTART_HOST' 'Restart Revit so it stops loading rvt-mcp.' }
+        if (-not $WhatIfPreference -and $script:managedBefore.Count) { Add-BwNextStep 'RESTART_HOST' 'Restart Revit so it stops loading abduljalil-mcp.' }
     } else {
         Add-RvtPluginResults $selectedYears $refreshYears $dropYears $script:managedBefore @() $keepYears
         Set-BwResultField 'server' ([ordered]@{ path = $exe
@@ -2635,9 +2635,9 @@ if ($script:bwResult) {
             smoke_test = $(if ($serverCheck -eq 'OK') { 'pass' } else { 'not_run' })
             running = (Test-RvtExecutableRunning $exe)
             old_copies = @(Get-RvtOldServerCopies $ServerInstallRoot $states $inUse) })
-        if (-not $WhatIfPreference) { Add-BwNextStep 'RESTART_HOST' 'Restart Revit to load the new rvt-mcp add-in.' }
-        if ($inUse.Count) { Add-BwNextStep 'RESTART_CLIENT' ("Restart the MCP clients that still run an older rvt-mcp server: {0}" -f ($inUse -join ', ')) }
-        elseif (@($states | Where-Object { $_.points_to_current }).Count) { Add-BwNextStep 'RESTART_CLIENT' 'Restart the MCP clients that use rvt-mcp to load the new server.' }
+        if (-not $WhatIfPreference) { Add-BwNextStep 'RESTART_HOST' 'Restart Revit to load the new abduljalil-mcp add-in.' }
+        if ($inUse.Count) { Add-BwNextStep 'RESTART_CLIENT' ("Restart the MCP clients that still run an older abduljalil-mcp server: {0}" -f ($inUse -join ', ')) }
+        elseif (@($states | Where-Object { $_.points_to_current }).Count) { Add-BwNextStep 'RESTART_CLIENT' 'Restart the MCP clients that use abduljalil-mcp to load the new server.' }
         Add-RvtClientNextSteps $states $exe
         Add-BwNextStep 'RUN_HEALTH_CHECK' 'After Revit and the MCP client restart, call revit_health.'
     }
@@ -2646,7 +2646,7 @@ if ($script:bwResult) {
         # IC-CLI-07: a failed client (for example one whose config could not be read) may still have its entry.
         $left = @(@($states | Where-Object { $_.has_entry } | ForEach-Object { $_.id }) +
             @($script:bwResult.clients | Where-Object { $_.action -eq 'failed' } | ForEach-Object { $_.id }) | Select-Object -Unique)
-        if ($left.Count) { Add-BwNextStep 'UNCONFIGURE_CLIENT' ("These clients still have an rvt-mcp entry, or their config could not be read: {0}" -f ($left -join ', ')) }
+        if ($left.Count) { Add-BwNextStep 'UNCONFIGURE_CLIENT' ("These clients still have an abduljalil-mcp entry, or their config could not be read: {0}" -f ($left -join ', ')) }
     }
     # IC-OUT-04: -WhatIf changes nothing, so clients it predicts to fail do not make it partial.
     if ((-not $WhatIfPreference -and @($script:bwResult.clients | Where-Object { $_.action -eq 'failed' }).Count) -or

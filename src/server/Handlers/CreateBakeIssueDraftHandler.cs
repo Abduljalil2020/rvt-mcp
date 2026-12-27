@@ -8,7 +8,7 @@ namespace RvtMcp.Server.Handlers
 {
     public static class CreateBakeIssueDraftHandler
     {
-        private const string IssueBaseUrl = "https://github.com/bimwright/rvt-mcp/issues/new";
+        private const string IssueBaseUrl = "https://github.com/abduljalil2020/rvt-mcp/issues/new";
 
         public static string Handle(BakeSuggestionRecord suggestion, string currentRevitVersion = null)
         {
@@ -51,7 +51,7 @@ namespace RvtMcp.Server.Handlers
                 "may be worth shipping.",
                 "",
                 "---",
-                "Submitted via rvt-mcp Suggestion Inbox v0.3.x"
+                "Submitted via abduljalil-mcp Suggestion Inbox v0.3.x"
             });
         }
 

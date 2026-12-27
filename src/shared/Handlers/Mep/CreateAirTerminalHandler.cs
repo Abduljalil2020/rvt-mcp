@@ -157,7 +157,7 @@ namespace RvtMcp.Plugin.Handlers
                     return CommandResult.Fail($"Host element with ID {hostId.Value} not found.");
             }
 
-            using (var tx = new Transaction(doc, "RvtMcp: create air terminal"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: create air terminal"))
             {
                 tx.Start();
                 try

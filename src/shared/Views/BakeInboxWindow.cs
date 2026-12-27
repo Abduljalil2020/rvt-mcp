@@ -24,8 +24,8 @@ namespace RvtMcp.Plugin.Views
             IsLoaded = true;
             var dialog = new TaskDialog(L.T("bakeInbox.title"))
             {
-                MainInstruction = L.T("bakeInbox.instruction"),
-                MainContent = BuildContent(),
+                MainInstruction = L.NativeDialog(L.T("bakeInbox.instruction")),
+                MainContent = L.NativeDialog(BuildContent()),
                 CommonButtons = TaskDialogCommonButtons.Ok
             };
             dialog.Show();

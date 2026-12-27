@@ -151,10 +151,10 @@ def main():
                 assert inner.testzip() is None
                 for name in inner.namelist():
                     safe_path(name)
-                for required in ("RvtMcp.Plugin.dll", f"RvtMcp.R{plugin['year']-2000}.addin",
+                for required in ("AbduljalilMcp.Plugin.dll", f"AbduljalilMcp.R{plugin['year']-2000}.addin",
                                  "e_sqlite3.dll", "runtimes/win-x64/native/e_sqlite3.dll"):
                     assert required in inner.namelist(), (plugin["year"], required)
-                plugin_hashes[str(plugin["year"])] = digest(inner.read("RvtMcp.Plugin.dll"))
+                plugin_hashes[str(plugin["year"])] = digest(inner.read("AbduljalilMcp.Plugin.dll"))
         report.update(version=manifest["version"], manifestCommit=manifest["commit"],
             checkedFileCount=len(manifest["files"]), pluginSha256=plugin_hashes,
             installerSha256=digest(archive.read("install.ps1")), packageIntegrityPassed=True)
@@ -164,13 +164,13 @@ def main():
     report["smoke"] = []
     # Package-only checks use a disposable profile. The opt-in live check needs
     # the real profile's discovery files and retains its existing behavior.
-    env = {k: v for k, v in os.environ.items() if not k.upper().startswith("BIMWRIGHT_")}
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith("ABDULJALIL_")}
     profile = package.parent / "smoke-profile"
     for key, path in (("USERPROFILE", profile), ("APPDATA", profile / "AppData/Roaming"),
                       ("LOCALAPPDATA", profile / "AppData/Local")):
         path.mkdir(parents=True, exist_ok=True)
         env[key] = str(path)
-    env["BIMWRIGHT_DISABLE_UPDATE_CHECK"] = "1"
+    env["ABDULJALIL_DISABLE_UPDATE_CHECK"] = "1"
     if args.live_2027:
         env = None
     report["profileMode"] = "real-profile-live-opt-in" if args.live_2027 else "disposable-package-only"
@@ -196,7 +196,7 @@ def main():
                 assert {"systemTypeId", "startElementId", "startConnectorId"} <= set(
                     tools["revit_create_pipe"]["inputSchema"]["properties"])
                 if args.live_2027:
-                    installed = Path(os.environ["APPDATA"]) / "Autodesk/Revit/Addins/2027/RvtMcp/RvtMcp.Plugin.dll"
+                    installed = Path(os.environ["APPDATA"]) / "Autodesk/Revit/Addins/2027/AbduljalilMcp/AbduljalilMcp.Plugin.dll"
                     assert digest(installed.read_bytes()) == plugin_hashes["2027"], "Installed plugin differs from package"
                     result = client.request("tools/call", {"name": "revit_get_current_view_info", "arguments": {}})
                     assert not result.get("isError"), result

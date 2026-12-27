@@ -20,14 +20,12 @@ namespace RvtMcp.Plugin
 
     public static class RibbonSetup
     {
-        private const string PanelName = "RvtMcp";
+        private const string PanelName = "Abduljalil MCP";
         private static readonly HashSet<string> CreatedButtons = new HashSet<string>();
-        private static object _styledRibbon;
-        private static int _styledLanguage = -1, _styleAttempts;
         /// <summary>
         /// Revit routes every item added after <c>AddSlideOut()</c> into the
         /// slide-out — so ordering is contractual: all main-panel items first,
-        /// then AddSlideOut, then the Language command; baked-tool
+        /// then AddSlideOut, then the notifications and Language commands; baked-tool
         /// buttons added later land below those commands in the slide-out.
         /// </summary>
         public static RibbonResult Create(UIControlledApplication application, RvtMcpConfig config = null, BakedToolRuntimeCache runtimeCache = null)
@@ -68,18 +66,20 @@ namespace RvtMcp.Plugin
                     : L.T("ribbon.toast.tooltip.disabled")
             };
 
-            var stack = panel.AddStackedItems(toggleData, historyData, toastData);
-            var reportStack = panel.AddStackedItems(ReportsData(assemblyPath), SettingsData(assemblyPath));
-            var reportsButton = reportStack[0] as PushButton;
-            var settingsButton = reportStack[1] as PushButton;
+            // One large state button, then the three windows as labelled rows.
+            var toggleButton = panel.AddItem(toggleData) as PushButton;
+            panel.AddSeparator();
+            var windows = panel.AddStackedItems(ReportsData(assemblyPath), historyData, SettingsData(assemblyPath));
+            var reportsButton = windows[0] as PushButton;
+            var settingsButton = windows[2] as PushButton;
             CreatedButtons.Add("ShowReports");
             CreatedButtons.Add("ShowSettings");
-            EnsureReportsStackIcons();
             PushButton bakeInboxButton = null;
             if (config?.EnableAdaptiveBakeOrDefault == true)
                 bakeInboxButton = AddBakeInboxButton(panel, assemblyPath);
 
             panel.AddSlideOut();
+            var toastButton = panel.AddItem(toastData) as PushButton;
             var languageButton = AddLanguageButton(panel, assemblyPath);
 
             // Baked-tool buttons must come AFTER the slide-out — they intentionally
@@ -90,9 +90,9 @@ namespace RvtMcp.Plugin
 
             return new RibbonResult
             {
-                ToggleButton = stack[0] as PushButton,
-                HistoryButton = stack[1] as PushButton,
-                ToastButton = stack[2] as PushButton,
+                ToggleButton = toggleButton,
+                HistoryButton = windows[1] as PushButton,
+                ToastButton = toastButton,
                 ReportsButton = reportsButton,
                 BakeInboxButton = bakeInboxButton,
                 SettingsButton = settingsButton,
@@ -170,30 +170,6 @@ namespace RvtMcp.Plugin
                 LongDescription = L.T("ribbon.settings.tooltip")
             };
             return data;
-        }
-
-        internal static void EnsureReportsStackIcons()
-        {
-            try
-            {
-                var assembly = Array.Find(AppDomain.CurrentDomain.GetAssemblies(), a => a.GetName().Name == "AdWindows");
-                var root = assembly?.GetType("Autodesk.Windows.ComponentManager")?.GetProperty("Ribbon", BindingFlags.Public | BindingFlags.Static)?.GetValue(null, null);
-                if (root == null || ReferenceEquals(root, _styledRibbon) && _styledLanguage == L.Version) return;
-                var reports = Ribbon.RibbonIconOnly.Apply(root, PanelName, "ShowReports");
-                var settings = Ribbon.RibbonIconOnly.Apply(root, PanelName, "ShowSettings");
-                if (reports == null || settings == null)
-                {
-                    if (++_styleAttempts == 10) App.DebugLog("Reports icon-only ribbon layout is unavailable; command labels remain accessible.");
-                    return;
-                }
-                if (reports is System.Windows.DependencyObject reportControl)
-                    System.Windows.Automation.AutomationProperties.SetName(reportControl, L.T("ribbon.reports.text"));
-                if (settings is System.Windows.DependencyObject settingsControl)
-                    System.Windows.Automation.AutomationProperties.SetName(settingsControl, L.T("ribbon.settings.text"));
-                _styledRibbon = root;
-                _styledLanguage = L.Version;
-            }
-            catch (Exception ex) { if (++_styleAttempts == 10) App.DebugLog("Reports ribbon styling failed: " + ex.Message); }
         }
 
         private static PushButton AddLanguageButton(RibbonPanel panel, string assemblyPath)

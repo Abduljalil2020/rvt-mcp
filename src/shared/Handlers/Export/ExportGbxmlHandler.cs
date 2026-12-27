@@ -92,7 +92,7 @@ namespace RvtMcp.Plugin.Handlers
                 using (var opts = new GBXMLExportOptions())
                 {
 #if REVIT2026 || REVIT2027_OR_GREATER
-                    using (var tx = new Transaction(doc, "RvtMcp: Export gbXML"))
+                    using (var tx = new Transaction(doc, "Abduljalil MCP: Export gbXML"))
                     {
                         tx.Start();
                         exported = doc.Export(outputFolder, bareName, opts);

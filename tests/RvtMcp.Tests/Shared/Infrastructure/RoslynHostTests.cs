@@ -152,7 +152,7 @@ namespace Autodesk.Revit.UI {
         [Fact]
         public void Unavailable_message_names_the_other_add_ins_compiler_and_skips_its_own()
         {
-            var own = Path.Combine(_dir, "RvtMcp");
+            var own = Path.Combine(_dir, "AbduljalilMcp");
             var other = Path.Combine(_dir, "OtherAddin", "bin", "netcore");
             var message = RoslynHost.DescribeUnavailable("detail", new[]
             {
@@ -170,7 +170,7 @@ namespace Autodesk.Revit.UI {
             var message = RoslynHost.DescribeUnavailable("detail", new[]
             {
                 Tuple.Create(new Version(4, 11, 0, 0), @"C:\Users\someone\AppData\Roaming\OtherAddin-Master\bin\netcore\Microsoft.CodeAnalysis.dll")
-            }, @"C:\Users\someone\AppData\Roaming\Autodesk\Revit\Addins\2026\RvtMcp");
+            }, @"C:\Users\someone\AppData\Roaming\Autodesk\Revit\Addins\2026\AbduljalilMcp");
 
             var redacted = McpResponsePrivacy.RedactErrorForResponse(ScriptErrorCodes.CompilerUnavailable + ": " + message);
 
@@ -202,7 +202,7 @@ namespace Autodesk.Revit.UI {
         [Fact]
         public void Compiler_load_failure_with_a_file_path_is_reported_as_SCRIPT_COMPILER_UNAVAILABLE()
         {
-            var load = new FileLoadException("x", @"C:\addins\RvtMcp\Microsoft.CodeAnalysis.CSharp.dll");
+            var load = new FileLoadException("x", @"C:\addins\AbduljalilMcp\Microsoft.CodeAnalysis.CSharp.dll");
             Assert.Equal(ScriptErrorCodes.CompilerUnavailable, RoslynHost.CompilerUnavailable(load)?.ErrorCode);
         }
 
@@ -211,7 +211,7 @@ namespace Autodesk.Revit.UI {
         {
             Assert.Null(RoslynHost.CompilerUnavailable(new FileNotFoundException("x", "Microsoft.CodeAnalysisTools, Version=1.0.0.0")));
             // A damaged file is not an add-in conflict, so it must not tell the agent to report one.
-            Assert.Null(RoslynHost.CompilerUnavailable(new BadImageFormatException("x", @"C:\addins\RvtMcp\Microsoft.CodeAnalysis.dll")));
+            Assert.Null(RoslynHost.CompilerUnavailable(new BadImageFormatException("x", @"C:\addins\AbduljalilMcp\Microsoft.CodeAnalysis.dll")));
         }
 
         [Theory]

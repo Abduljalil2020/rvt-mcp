@@ -80,7 +80,7 @@ namespace RvtMcp.Plugin.Reports.Activity
         }
 
         public static string DefaultDataRoot() =>
-            Path.Combine(LocalAppDataOverride ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Bimwright", "rvt-mcp");
+            Path.Combine(LocalAppDataOverride ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Abduljalil", "abduljalil-mcp");
 
         public static bool IsKnownAction(string action) =>
             !string.IsNullOrEmpty(action) && KnownActionSet.Contains(action);

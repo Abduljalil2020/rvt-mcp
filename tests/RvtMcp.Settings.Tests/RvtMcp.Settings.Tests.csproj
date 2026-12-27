@@ -6,6 +6,7 @@
   </PropertyGroup>
   <!-- Production Settings/History views on an STA dispatcher; host and ledger facades stay in memory. -->
   <ItemGroup>
+    <Compile Include="../../src/shared/Views/UiDirection.cs" Link="UiDirection.cs" />
     <Compile Include="../../src/shared/Infrastructure/Scripting/ScriptContracts.cs" Link="Scripting/ScriptContracts.cs" />
     <Compile Include="../../src/shared/Infrastructure/Scripting/ScriptIdentity.cs" Link="Scripting/ScriptIdentity.cs" />
     <Compile Include="../../src/shared/Infrastructure/Scripting/ScriptJson.cs" Link="Scripting/ScriptJson.cs" />
@@ -71,6 +72,7 @@
     <Compile Include="../../src/shared/Config/ToastPositionOptions.cs" Link="ToastPositionOptions.cs" />
     <Compile Include="../../src/shared/Config/ReportsWindowState.cs" Link="ReportsWindowState.cs" />
     <Compile Include="../../src/shared/Views/BrandAssets.cs" Link="BrandAssets.cs" />
+    <Compile Include="../../src/shared/Views/ReportAssets.cs" Link="ReportAssets.cs" />
     <Compile Include="../../src/shared/Views/BimwrightStyles.cs" Link="BimwrightStyles.cs" />
     <Compile Include="../../src/shared/Views/ScrollBarFadeBehavior.cs" Link="ScrollBarFadeBehavior.cs" />
     <Compile Include="../../src/shared/ToolCatalog/ToolCatalogModels.cs" Link="ToolCatalog\ToolCatalogModels.cs" />

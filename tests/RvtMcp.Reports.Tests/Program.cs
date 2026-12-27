@@ -12,14 +12,14 @@ internal static class Program
     {
         try
         {
-            InitializeLanguage();
+            InitializeLanguage(args.Length == 4 && args[2] == "--lang" ? args[3] : "en");
             if (args.Length == 1 && args[0] == "--demo") return Snapshots.Demo();
-            if (args.Length == 2 && args[0] == "--snapshot") return Snapshots.Save(args[1]);
+            if ((args.Length == 2 || (args.Length == 4 && args[2] == "--lang")) && args[0] == "--snapshot") return Snapshots.Save(args[1]);
             if (args.Length == 2 && args[0] == "--check") return RunChecks(args[1]);
             if (args.Length == 2 && args[0] == "--bench") return Benchmark.Run(args[1]);
             if (args.Length != 0)
             {
-                Console.Error.WriteLine("usage: [--demo | --snapshot <folder> | --check <number> | --bench <open|open-warm|use>]");
+                Console.Error.WriteLine("usage: [--demo | --snapshot <folder> [--lang <code>] | --check <number> | --bench <open|open-warm|use>]");
                 return 2;
             }
             return RunChecks();
@@ -32,12 +32,12 @@ internal static class Program
     }
 
     /// <summary>English catalog with real per-locale fallbacks, built inline so language switches are synchronous.</summary>
-    private static void InitializeLanguage()
+    private static void InitializeLanguage(string language)
     {
         var assembly = Assembly.GetExecutingAssembly();
         var english = EmbeddedCatalog.Load(assembly, "en");
         L.ForceSyncBuilds = true;
-        L.Initialize("English", "en", locale => StringTable.Build(locale, english, EmbeddedCatalog.Load(assembly, locale), null), null);
+        L.Initialize("English", language, locale => StringTable.Build(locale, english, EmbeddedCatalog.Load(assembly, locale), null), null);
     }
 
     private static int RunChecks(string number = null)

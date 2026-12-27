@@ -12,11 +12,11 @@
   <!--
     Test project does NOT reference a plugin shell. It uses two sources:
       1. ProjectReference to Server below — covers ToolsetFilter, ToolsetAttribute,
-         BimwrightConfig (all compiled into the Server assembly).
+         AbduljalilConfig (all compiled into the Server assembly).
       2. Compile-Include below — glob-includes Revit-API-free shared files that
          are NOT in the Server assembly (plugin-only: ErrorSanitizer, SchemaValidator,
          shared helpers) so we can unit-test them without loading Autodesk assemblies.
-    See `Checklist-Bimwright-v0.1.0.md` P2-001 scope — "Option 2 refined".
+    See `Checklist-Abduljalil-v0.1.0.md` P2-001 scope — "Option 2 refined".
   -->
   <ItemGroup>
     <Compile Include="..\..\src\shared\Documents\**\*.cs" LinkBase="Shared\Documents" />
@@ -33,7 +33,6 @@
     <Compile Include="..\..\src\shared\Reports\Presentation\**\*.cs" LinkBase="Shared\Reports\Presentation" />
     <Compile Include="..\..\src\shared\Reports\Binding\**\*.cs" LinkBase="Shared\Reports\Binding" />
     <Compile Include="..\..\src\shared\Reports\Changes\**\*.cs" Exclude="..\..\src\shared\Reports\Changes\ReportCallContext.cs" LinkBase="Shared\Reports\Changes" />
-    <Compile Include="..\..\src\shared\Ribbon\RibbonIconOnly.cs" Link="Shared\Ribbon\RibbonIconOnly.cs" />
     <Compile Include="..\..\src\shared\Reports\Storage\**\*.cs" LinkBase="Shared\Reports\Storage" />
     <Compile Include="..\..\src\shared\Reports\Navigation\**\*.cs" LinkBase="Shared\Reports\Navigation" />
     <Compile Include="..\..\src\shared\Reports\Model\**\*.cs" Exclude="..\..\src\shared\Reports\Model\ReportLimits.cs" LinkBase="Shared\Reports\Model" />
@@ -48,6 +47,10 @@
     <Compile Include="../../src/shared/Handlers/Parameters/ParameterUpdateSummary.cs" Link="Shared/Handlers/Parameters/ParameterUpdateSummary.cs" />
     <Compile Include="../../src/shared/Handlers/Parameters/SharedParameterFilePath.cs" Link="Shared/Handlers/Parameters/SharedParameterFilePath.cs" />
     <Compile Include="../../src/shared/Handlers/Workflows/SheetSetInput.cs" Link="Shared/Handlers/Workflows/SheetSetInput.cs" />
+    <Compile Include="../../src/shared/Handlers/Views/CalloutViewRules.cs" Link="Shared/Handlers/Views/CalloutViewRules.cs" />
+    <Compile Include="../../src/shared/Handlers/Annotations/TagMoveRequest.cs" Link="Shared/Handlers/Annotations/TagMoveRequest.cs" />
+    <Compile Include="../../src/shared/Handlers/Annotations/DatumElbowMath.cs" Link="Shared/Handlers/Annotations/DatumElbowMath.cs" />
+    <Compile Include="../../src/shared/Handlers/Schedules/ScheduleNumberFormatInput.cs" Link="Shared/Handlers/Schedules/ScheduleNumberFormatInput.cs" />
     <Compile Include="../../src/shared/Handlers/Schedules/ScheduleFieldKindInput.cs" Link="Shared/Handlers/Schedules/ScheduleFieldKindInput.cs" />
     <Compile Include="../../src/shared/Handlers/Schedules/ScheduleColumnWidthContract.cs" Link="Shared/Handlers/Schedules/ScheduleColumnWidthContract.cs" />
     <Compile Include="../../src/shared/Handlers/Schedules/ScheduleLayoutContract.cs" Link="Shared/Handlers/Schedules/ScheduleLayoutContract.cs" />

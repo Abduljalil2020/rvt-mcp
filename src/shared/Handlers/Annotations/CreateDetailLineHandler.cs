@@ -95,7 +95,7 @@ namespace RvtMcp.Plugin.Handlers
                 return CommandResult.Fail("Detail line must have a non-zero length.");
 
             DetailCurve detailCurve = null;
-            using (var tx = new Transaction(doc, "RvtMcp: create detail line"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: create detail line"))
             {
                 tx.Start();
                 try

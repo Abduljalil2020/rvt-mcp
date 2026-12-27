@@ -57,10 +57,10 @@ namespace RvtMcp.Server
                 return new { scheduleId, scheduleName, field = parsedField, insertIndex, columnHeading, hidden, columnWidth };
             });
 
-        [McpServerTool(Name = "revit_update_schedule_field", ReadOnly = false, Destructive = true, Idempotent = false, OpenWorld = false), System.ComponentModel.Description("Modify existing schedule fields; restore them with Revit Undo. Supports columnHeading, hidden, columnWidth (mm; returns retained width), horizontalAlignment, headingOrientation, combinedParameters (combined only; at least two segments), isTotal (Totals/Standard), and displayType. isPercentage is read-only and formula cannot be changed via the Revit API. Cannot change a field's underlying parameter — delete in Revit and re-add. Call revit_survey_change_impact first and read back the result.")]
+        [McpServerTool(Name = "revit_update_schedule_field", ReadOnly = false, Destructive = true, Idempotent = false, OpenWorld = false), System.ComponentModel.Description("Modify existing schedule fields; restore them with Revit Undo. Supports columnHeading, hidden, columnWidth (mm; returns retained width), horizontalAlignment, headingOrientation, combinedParameters (combined only; at least two segments), isTotal (Totals/Standard), displayType, and format (number format of a unit field). isPercentage is read-only and formula cannot be changed via the Revit API. Cannot change a field's underlying parameter — delete in Revit and re-add. Call revit_survey_change_impact first and read back the result.")]
         public static async Task<string> UpdateScheduleField(
             [System.ComponentModel.Description("JSON object identifying a field, e.g. {\"fieldName\":\"Level\"} or {\"fieldIndex\":3}; not a plain name or number.")] string fieldRef,
-            [System.ComponentModel.Description("JSON object of changes, e.g. {\"hidden\":true}.")] string changes,
+            [System.ComponentModel.Description("JSON object of changes, e.g. {\"hidden\":true}. Number format: {\"format\":{\"unit\":\"cubicMeters\",\"decimals\":2,\"symbol\":\"none\",\"suppressTrailingZeros\":false,\"digitGrouping\":true}}; give only the parts to change, accuracy instead of decimals for a rounding step, or {\"useDefault\":true} for project units.")] string changes,
             long? scheduleId = null, string scheduleName = "")
             => await ToolGateway.CallWithParamsAsync("update_schedule_field", () =>
             {

@@ -86,7 +86,7 @@ public sealed class BoundedLogTests : IDisposable
                 DiagnosticLog.Write("Pipe", "disconnected", "2027");
             }
             Assert.True(DiagnosticLog.Flush(5000));
-            var path = Path.Combine(_root, "Bimwright", "rvt-mcp", "rvt-mcp.log");
+            var path = Path.Combine(_root, "Abduljalil", "abduljalil-mcp", "abduljalil-mcp.log");
             var lines = File.ReadAllLines(path);
             Assert.Equal(4, lines.Length);
             Assert.All(lines, line => { Assert.Contains("pid=", line); Assert.Contains("revit=2027", line); Assert.Contains(DateTime.UtcNow.ToString("yyyy-MM-dd"), line); });
@@ -102,9 +102,9 @@ public sealed class BoundedLogTests : IDisposable
         try
         {
             DiagnosticLog.LocalAppDataOverride = _root;
-            var dir = Path.Combine(_root, "Bimwright", "rvt-mcp");
+            var dir = Path.Combine(_root, "Abduljalil", "abduljalil-mcp");
             Directory.CreateDirectory(dir);
-            var path = Path.Combine(dir, "rvt-mcp.log");
+            var path = Path.Combine(dir, "abduljalil-mcp.log");
             File.WriteAllText(path, "held");
             var before = DiagnosticLog.Dropped;
             using (var held = new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
@@ -128,7 +128,7 @@ public sealed class BoundedLogTests : IDisposable
         try
         {
             DiagnosticLog.LocalAppDataOverride = _root;
-            var legacy = Path.Combine(_root, "RvtMcp");
+            var legacy = Path.Combine(_root, "AbduljalilMcp");
             Directory.CreateDirectory(legacy);
             var old = Path.Combine(legacy, "revit-mcp.log");
             File.WriteAllText(old, string.Concat(Enumerable.Repeat("old noise\n", 20000)) + "last useful message\n");
@@ -147,7 +147,7 @@ public sealed class BoundedLogTests : IDisposable
     public void Legacy_cleanup_retries_a_locked_file_after_release_and_reports_completion()
     {
         using var clock = new CleanupClock(_root);
-        var legacy = Path.Combine(_root, "RvtMcp");
+        var legacy = Path.Combine(_root, "AbduljalilMcp");
         Directory.CreateDirectory(legacy);
         var path = Path.Combine(legacy, "revit-mcp.log");
         File.WriteAllText(path, string.Concat(Enumerable.Repeat("old noise\n", 20000)) + "last useful message sk-private-test-token-123456789\n");
@@ -157,7 +157,7 @@ public sealed class BoundedLogTests : IDisposable
             DiagnosticLog.MaintainLegacyLogs();
             Assert.True(timer.ElapsedMilliseconds < 100);
             Assert.True(DiagnosticLog.Flush(5000));
-            Assert.Contains("item=RvtMcp/revit-mcp.log status=pending attempt=1/3 reason=io_busy_or_unavailable", File.ReadAllText(clock.LogPath));
+            Assert.Contains("item=AbduljalilMcp/revit-mcp.log status=pending attempt=1/3 reason=io_busy_or_unavailable", File.ReadAllText(clock.LogPath));
         }
         clock.Advance(5);
         Assert.InRange(new FileInfo(path).Length, 1, 64 * 1024);
@@ -173,7 +173,7 @@ public sealed class BoundedLogTests : IDisposable
     public void Legacy_cleanup_exhausts_three_attempts_and_deduplicates_repeated_startup_calls()
     {
         using var clock = new CleanupClock(_root);
-        var legacy = Path.Combine(_root, "RvtMcp");
+        var legacy = Path.Combine(_root, "AbduljalilMcp");
         Directory.CreateDirectory(legacy);
         var path = Path.Combine(legacy, "debug.log");
         var contents = string.Concat(Enumerable.Repeat("locked legacy noise\n", 10000));
@@ -192,7 +192,7 @@ public sealed class BoundedLogTests : IDisposable
             clock.Advance(3600);
         }
         var diagnostics = File.ReadAllText(clock.LogPath);
-        Assert.Contains("item=RvtMcp/debug.log status=exhausted attempt=3/3 reason=io_busy_or_unavailable", diagnostics);
+        Assert.Contains("item=AbduljalilMcp/debug.log status=exhausted attempt=3/3 reason=io_busy_or_unavailable", diagnostics);
         Assert.Contains("Legacy cleanup status=exhausted attempt=3/3", diagnostics);
         Assert.Equal(3, File.ReadAllLines(clock.LogPath).Count(line => line.Contains("Legacy cleanup status=")));
         Assert.Equal(contents, File.ReadAllText(path));
@@ -208,7 +208,7 @@ public sealed class BoundedLogTests : IDisposable
         var path = Path.Combine(owner, "revit-mcp.log");
         var contents = string.Concat(Enumerable.Repeat("owner data\n", 10000));
         File.WriteAllText(path, contents);
-        var link = Path.Combine(_root, "RvtMcp");
+        var link = Path.Combine(_root, "AbduljalilMcp");
         Directory.CreateSymbolicLink(link, owner);
         try
         {
@@ -217,7 +217,7 @@ public sealed class BoundedLogTests : IDisposable
             clock.Advance(3600);
             Assert.Equal(contents, File.ReadAllText(path));
             var diagnostics = File.ReadAllText(clock.LogPath);
-            Assert.Contains("item=RvtMcp/revit-mcp.log status=skipped attempt=1/3 reason=unsafe_link", diagnostics);
+            Assert.Contains("item=AbduljalilMcp/revit-mcp.log status=skipped attempt=1/3 reason=unsafe_link", diagnostics);
             Assert.Contains("Legacy cleanup status=completed_with_skips attempt=1/3", diagnostics);
             Assert.DoesNotContain("status=pending", diagnostics);
             Assert.Single(File.ReadAllLines(clock.LogPath).Where(line => line.Contains("Legacy cleanup status=")));
@@ -298,9 +298,9 @@ public sealed class BoundedLogTests : IDisposable
         try
         {
             DiagnosticLog.LocalAppDataOverride = _root;
-            var dir = Path.Combine(_root, "Bimwright", "rvt-mcp");
+            var dir = Path.Combine(_root, "Abduljalil", "abduljalil-mcp");
             Directory.CreateDirectory(dir);
-            var path = Path.Combine(dir, "rvt-mcp.log");
+            var path = Path.Combine(dir, "abduljalil-mcp.log");
             var old = string.Concat(Enumerable.Repeat(new string('x', 1023) + "\n", 11000));
             File.WriteAllText(path, old);
             File.WriteAllText(path + ".1", old);
@@ -323,7 +323,7 @@ public sealed class BoundedLogTests : IDisposable
             var descriptor = "{\"schema_version\":3,\"host_app\":\"revit\",\"host_year\":2026,\"target_id\":\"revit-2026-12345\",\"auth_token\":\"abc123def456\"}";
             DiagnosticLog.Write("Discovery", "Read descriptor: " + descriptor, "2026");
             Assert.True(DiagnosticLog.Flush(5000));
-            var path = Path.Combine(_root, "Bimwright", "rvt-mcp", "rvt-mcp.log");
+            var path = Path.Combine(_root, "Abduljalil", "abduljalil-mcp", "abduljalil-mcp.log");
             var log = File.ReadAllText(path);
             Assert.DoesNotContain("abc123def456", log);
             Assert.Contains("\"auth_token\":\"[REDACTED]\"", log);
@@ -336,7 +336,7 @@ public sealed class BoundedLogTests : IDisposable
     public void CompactDiagnostics_retries_when_log_is_briefly_held_open()
     {
         Directory.CreateDirectory(_root);
-        var path = Path.Combine(_root, "rvt-mcp.log");
+        var path = Path.Combine(_root, "abduljalil-mcp.log");
         const long budget = 64 * 1024;
         var original = BuildOversizedLogBytes(out var lastLine);
         File.WriteAllBytes(path, original);
@@ -370,7 +370,7 @@ public sealed class BoundedLogTests : IDisposable
     public void CompactDiagnostics_moves_tail_into_place_when_log_vanishes_during_retry()
     {
         Directory.CreateDirectory(_root);
-        var path = Path.Combine(_root, "rvt-mcp.log");
+        var path = Path.Combine(_root, "abduljalil-mcp.log");
         const long budget = 64 * 1024;
         var original = BuildOversizedLogBytes(out var lastLine);
         File.WriteAllBytes(path, original);
@@ -464,7 +464,7 @@ public sealed class BoundedLogTests : IDisposable
     public void CompactDiagnostics_throws_and_keeps_log_when_log_stays_held_open()
     {
         Directory.CreateDirectory(_root);
-        var path = Path.Combine(_root, "rvt-mcp.log");
+        var path = Path.Combine(_root, "abduljalil-mcp.log");
         const long budget = 64 * 1024;
         var original = BuildOversizedLogBytes(out _);
         File.WriteAllBytes(path, original);
@@ -500,7 +500,7 @@ public sealed class BoundedLogTests : IDisposable
         public CleanupClock(string root)
         {
             Assert.True(DiagnosticLog.Flush(5000));
-            LogPath = Path.Combine(root, "Bimwright", "rvt-mcp", "rvt-mcp.log");
+            LogPath = Path.Combine(root, "Abduljalil", "abduljalil-mcp", "abduljalil-mcp.log");
             DiagnosticLog.LocalAppDataOverride = root;
             DiagnosticLog.LegacyCleanupTimestamp = () => Interlocked.Read(ref _timestamp);
         }

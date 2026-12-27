@@ -11,13 +11,17 @@ namespace RvtMcp.Plugin.Localization
     {
         public const string Auto = "auto";
 
+        /// <summary>Used until the user picks a language. Revit has no Arabic edition, so
+        /// following Revit would never select it.</summary>
+        public const string Default = "ar";
+
         /// <summary>
         /// Closed set of shipped locales, in ribbon ComboBox display order
-        /// (en right after auto, then CJK, then European).
+        /// (Arabic and English right after auto, then CJK, then European).
         /// </summary>
         public static readonly IReadOnlyList<string> SupportedLocales = new[]
         {
-            "en", "zh-CN", "zh-TW", "ja", "ko", "de", "fr", "es", "it",
+            "ar", "en", "zh-CN", "zh-TW", "ja", "ko", "de", "fr", "es", "it",
             "nl", "pt-BR", "ru", "cs", "pl", "hu"
         };
 
@@ -49,6 +53,7 @@ namespace RvtMcp.Plugin.Localization
         public static readonly IReadOnlyDictionary<string, string> NativeNames =
             new Dictionary<string, string>
             {
+                ["ar"] = "العربية",
                 ["en"] = "English",
                 ["zh-CN"] = "简体中文",
                 ["zh-TW"] = "繁體中文",
@@ -66,6 +71,8 @@ namespace RvtMcp.Plugin.Localization
                 ["hu"] = "Magyar",
             };
 
+        public static bool IsRightToLeft(string locale) => locale == "ar";
+
         public static string NativeName(string code)
         {
             string name;
@@ -73,12 +80,13 @@ namespace RvtMcp.Plugin.Localization
         }
 
         /// <summary>
-        /// Closed set, case-sensitive: "auto" or one of <see cref="SupportedLocales"/>.
+        /// Nothing configured resolves to <see cref="Default"/>. Otherwise a closed set,
+        /// case-sensitive: "auto" or one of <see cref="SupportedLocales"/>.
         /// Anything else — including "vi" or "pt-br" — resolves to "auto".
         /// </summary>
         public static string NormalizeCode(string raw)
         {
-            if (string.IsNullOrWhiteSpace(raw)) return Auto;
+            if (string.IsNullOrWhiteSpace(raw)) return Default;
             var trimmed = raw.Trim();
             if (trimmed == Auto) return Auto;
             return SupportedSet.Contains(trimmed) ? trimmed : Auto;

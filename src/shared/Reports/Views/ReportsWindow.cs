@@ -92,6 +92,7 @@ namespace RvtMcp.Plugin.Reports.Views
             WindowStyle = WindowStyle.SingleBorderWindow;
             ResizeMode = ResizeMode.CanResize;
             ShowInTaskbar = true;
+            UiDirection.Follow(this);
             FontFamily = ReportsStyles.Ui;
             FontSize = 12.5;
             Foreground = _palette.Text;

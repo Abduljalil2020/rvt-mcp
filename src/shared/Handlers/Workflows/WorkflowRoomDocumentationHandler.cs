@@ -111,10 +111,10 @@ namespace RvtMcp.Plugin.Handlers
             }
 
             var statusText = "succeeded";
-            using (var group = new TransactionGroup(doc, "RvtMcp: workflow room documentation"))
+            using (var group = new TransactionGroup(doc, "Abduljalil MCP: workflow room documentation"))
             {
                 group.Start();
-                using (var tx = new Transaction(doc, "RvtMcp: room documentation"))
+                using (var tx = new Transaction(doc, "Abduljalil MCP: room documentation"))
                 {
                     tx.Start();
                     try
@@ -336,7 +336,7 @@ namespace RvtMcp.Plugin.Handlers
             schedule.Name = WorkflowSupport.UniqueName(
                 doc,
                 new FilteredElementCollector(doc).OfClass(typeof(ViewSchedule)).Cast<Element>(),
-                "RvtMcp Room Finish Schedule");
+                "Abduljalil MCP Room Finish Schedule");
 
             foreach (var fieldName in new[] { "Number", "Name", "Level", "Base Finish", "Floor Finish", "Ceiling Finish", "Wall Finish" })
                 TryAddScheduleField(schedule, fieldName);

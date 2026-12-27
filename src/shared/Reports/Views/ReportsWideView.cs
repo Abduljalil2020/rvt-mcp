@@ -18,7 +18,7 @@ namespace RvtMcp.Plugin.Reports.Views
     // The plugin shells also compile RvtMcp.Plugin.Reports.Binding; name the WPF type explicitly.
     using Binding = System.Windows.Data.Binding;
 
-    /// <summary>Wide mode: report list with elastic GlassLens filter on the left, selected report detail on the right.</summary>
+    /// <summary>Wide mode: selected report detail first, report list with elastic GlassLens filter beside it.</summary>
     internal sealed class ReportsWideView : Grid, IDisposable
     {
         private readonly ReportsViewModel _vm;
@@ -52,10 +52,10 @@ namespace RvtMcp.Plugin.Reports.Views
             _changesExpandedChanged = changesExpandedChanged;
             var dict = ReportsStyles.DictionaryFor(_palette);
 
-            ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(250) });
             ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(262) });
 
-            // Left column: elastic GlassLens segmented filter + virtualized card list.
+            // List column: elastic GlassLens segmented filter + virtualized card list.
             _activeFilter = FilterButton(L.T("reports.filter.activeModel"), ReportFilter.ActiveModel, dict);
             _allFilter = FilterButton(L.T("reports.filter.all"), ReportFilter.All, dict);
             _filterLens = new Border
@@ -127,9 +127,11 @@ namespace RvtMcp.Plugin.Reports.Views
             var side = new DockPanel { Background = _palette.Side };
             side.Children.Add(filterBar);
             side.Children.Add(listArea);
-            Children.Add(new Border { BorderBrush = _palette.BorderBrush, BorderThickness = new Thickness(0, 0, 1, 0), Child = side });
+            var listColumn = new Border { BorderBrush = _palette.BorderBrush, BorderThickness = new Thickness(1, 0, 0, 0), Child = side };
+            SetColumn(listColumn, 1);
+            Children.Add(listColumn);
 
-            // Right column: two-line summary with Quick Preview toggle + Delete, meta wrap, scrollable body + history + changes.
+            // Detail column: two-line summary with Quick Preview toggle + Delete, meta wrap, scrollable body + history + changes.
             _summary = new TextBlock
             {
                 FontSize = 14, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, TextTrimming = TextTrimming.CharacterEllipsis,
@@ -209,7 +211,6 @@ namespace RvtMcp.Plugin.Reports.Views
             var main = new Grid { Background = _palette.Surface };
             main.Children.Add(_detail);
             main.Children.Add(_selectHint);
-            SetColumn(main, 1);
             Children.Add(main);
 
             _vm.PropertyChanged += OnViewModelChanged;
@@ -395,7 +396,7 @@ namespace RvtMcp.Plugin.Reports.Views
             if (_meta.Children.Count > 1)
                 _meta.Children.Add(Spaced(new TextBlock { Text = "·", Foreground = _palette.Muted, VerticalAlignment = VerticalAlignment.Center }));
             var block = new TextBlock { Text = text, Foreground = _palette.TextSecondary, FontSize = 12, VerticalAlignment = VerticalAlignment.Center };
-            if (mono) { block.FontFamily = ReportsStyles.Mono; block.FontSize = 11.5; }
+            if (mono) { block.FontFamily = ReportsStyles.Mono; block.FontSize = 11.5; UiDirection.LeftToRight(block); }
             _meta.Children.Add(Spaced(block));
         }
 

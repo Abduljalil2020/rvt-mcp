@@ -100,7 +100,7 @@ namespace RvtMcp.Plugin.Handlers
             ElementId typeId = ElementId.InvalidElementId;
             RevitLinkInstance createdInstance = null;
 
-            using (var tx = new Transaction(doc, "RvtMcp: Link Revit Model"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: Link Revit Model"))
             {
                 tx.Start();
                 try

@@ -39,13 +39,15 @@ namespace RvtMcp.Plugin.Views
             Height = Math.Min(Math.Max(720, MinHeight), MaxHeight);
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
             FontFamily = new FontFamily("Segoe UI");
+            UiDirection.Follow(this);
             Resources.MergedDictionaries.Add(BimwrightStyles.Dictionary);
             Resources.MergedDictionaries.Add(HistoryChrome.TabDictionary());
             ScrollBarFadeBehavior.SetIsEnabled(this, true);
             _activitiesView = new ActivityHistoryView(_vm.Activities);
             _activityTab = new TabItem { Content = _activitiesView };
             _issuesTab = new TabItem { Content = _issuesView };
-            _tabs = new TabControl();
+            _tabs = new TabControl { Tag = HistoryChrome.Brand() };
+            Background = FrozenBrush(0xF6, 0xF4, 0xEF);
             _tabs.Items.Add(_activityTab);
             _tabs.Items.Add(_issuesTab);
             _tabs.SetBinding(TabControl.SelectedIndexProperty, new Binding(nameof(HistoryShellViewModel.SelectedTab))
@@ -60,7 +62,7 @@ namespace RvtMcp.Plugin.Views
             DockPanel.SetDock(_closeButton, Dock.Right);
             closePanel.Children.Add(_closeButton);
             closePanel.Children.Add(_shellStatus);
-            var closeBar = new Border { Background = FrozenBrush(0xF7, 0xF8, 0xFA), BorderBrush = FrozenBrush(0xE0, 0xE0, 0xE0),
+            var closeBar = new Border { Background = FrozenBrush(0xF8, 0xF6, 0xF1), BorderBrush = FrozenBrush(0xE5, 0xE0, 0xD5),
                 BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(8, 6, 8, 8), Child = closePanel };
             var shell = new Grid();
             shell.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });

@@ -104,7 +104,7 @@ namespace RvtMcp.Plugin.Handlers
             int controlledCount = 0;
             int nonControlledCount = 0;
 
-            using (var tx = new Transaction(doc, "RvtMcp: create view template"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: create view template"))
             {
                 tx.Start();
                 try

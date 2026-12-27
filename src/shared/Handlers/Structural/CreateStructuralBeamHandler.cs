@@ -53,7 +53,7 @@ namespace RvtMcp.Plugin.Handlers
                 _ => StructuralType.Beam
             };
 
-            using (var tx = new Transaction(doc, "RvtMcp: Create structural beam"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: Create structural beam"))
             {
                 tx.Start();
                 try

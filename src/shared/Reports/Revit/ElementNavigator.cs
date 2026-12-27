@@ -105,7 +105,7 @@ namespace RvtMcp.Plugin.Reports.Revit
                 if (doc.IsReadOnly || doc.IsModifiable)
                     return PreviewResult(ReportQuickPreviewOutcome.Failed, request.ReportId, view: activeView, isActive: true, docTitle: docTitle,
                         error: doc.IsReadOnly ? "document_read_only" : "document_modifiable");
-                using (var tx = new Transaction(doc, "BIMwright: Restore view"))
+                using (var tx = new Transaction(doc, "Abduljalil: Restore view"))
                 {
                     tx.Start();
                     activeView.DisableTemporaryViewMode(TemporaryViewMode.TemporaryHideIsolate);
@@ -145,7 +145,7 @@ namespace RvtMcp.Plugin.Reports.Revit
             // Revit's IsolateElementsTemporary requires every member of a group (including nested groups) or assembly;
             // passing only the container ID leaves the isolated view blank or incomplete.
             var ids = ExpandContainerMembers(doc, graphic);
-            using (var tx = new Transaction(doc, "BIMwright: Preview report changes"))
+            using (var tx = new Transaction(doc, "Abduljalil: Preview report changes"))
             {
                 tx.Start();
                 var wasIsolated = activeView.IsTemporaryHideIsolateActive();

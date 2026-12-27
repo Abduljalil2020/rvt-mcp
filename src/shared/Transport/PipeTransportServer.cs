@@ -58,7 +58,7 @@ namespace RvtMcp.Plugin
                 if (_started || _stopped != 0) throw new InvalidOperationException("A transport instance has one lifetime; create a new instance to restart.");
                 _started = true;
                 _onRequest = onRequest;
-                _pipeName = _pipeNameOverride ?? $"RvtMcp-{Process.GetCurrentProcess().Id}";
+                _pipeName = _pipeNameOverride ?? $"AbduljalilMcp-{Process.GetCurrentProcess().Id}";
                 try
                 {
                     _activeClient = CreatePipe(_pipeName); // Reserve the name before advertising readiness.

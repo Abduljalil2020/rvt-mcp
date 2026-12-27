@@ -94,7 +94,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 $publishedServerExe = Join-Path $serverStage 'RvtMcp.Server.exe'
-$friendlyServerExe = Join-Path $serverStage 'rvt-mcp.exe'
+$friendlyServerExe = Join-Path $serverStage 'abduljalil-mcp.exe'
 if (-not (Test-Path $publishedServerExe)) {
     throw "Published server executable not found: $publishedServerExe"
 }
@@ -142,6 +142,8 @@ Copy-Item -Path (Join-Path $RepoRoot 'scripts\install.ps1') -Destination (Join-P
 Copy-Item -Path (Join-Path $RepoRoot 'scripts\install-contract.ps1') -Destination (Join-Path $stageRoot 'install-contract.ps1') -Force
 Copy-Item -Path (Join-Path $RepoRoot 'AGENTS.md') -Destination (Join-Path $stageRoot 'AGENTS.md') -Force
 Copy-Item -Path (Join-Path $RepoRoot 'CHANGELOG.md') -Destination (Join-Path $stageRoot 'CHANGELOG.md') -Force
+Copy-Item -Path (Join-Path $RepoRoot 'LICENSE') -Destination (Join-Path $stageRoot 'LICENSE') -Force
+Copy-Item -Path (Join-Path $RepoRoot 'NOTICE') -Destination (Join-Path $stageRoot 'NOTICE') -Force
 Copy-Item -Path (Join-Path $RepoRoot 'scripts\uninstall.ps1') -Destination (Join-Path $stageRoot 'uninstall.ps1') -Force
 Copy-Item -Path (Join-Path $RepoRoot 'scripts\uninstall-all.ps1') -Destination (Join-Path $stageRoot 'uninstall-all.ps1') -Force
 
@@ -191,7 +193,7 @@ $packedYears = @($pluginManifest | ForEach-Object { $_.year } | Sort-Object -Uni
 $supportedYears = @(2022, 2023, 2024, 2025, 2026, 2027)
 
 $manifest = [ordered]@{
-    name = 'RvtMcp.Setup'
+    name = 'AbduljalilMcp.Setup'
     version = $Version
     generatedAtUtc = (Get-Date).ToUniversalTime().ToString('o')
     commit = $commit
@@ -201,7 +203,7 @@ $manifest = [ordered]@{
     supportedYears = @($supportedYears)
     supportedRevitYears = @($supportedYears)
     server = [ordered]@{
-        command = 'server/rvt-mcp.exe'
+        command = 'server/abduljalil-mcp.exe'
         selfContained = $true
         requiresDotnet = $false
     }
@@ -212,7 +214,7 @@ $manifest = [ordered]@{
 $manifestPath = Join-Path $stageRoot 'manifest.json'
 $manifest | ConvertTo-Json -Depth 20 | Set-Content -Path $manifestPath -Encoding UTF8
 
-$setupZip = Join-Path $OutputDir ("RvtMcp.Setup-{0}-win-x64.zip" -f $displayVersion)
+$setupZip = Join-Path $OutputDir ("AbduljalilMcp.Setup-{0}-win-x64.zip" -f $displayVersion)
 if (Test-Path $setupZip) {
     Remove-Item -Path $setupZip -Force
 }

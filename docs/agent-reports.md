@@ -19,7 +19,7 @@ found elements the user should check. Call it after you have verified the whole 
 or when the job failed or was cancelled after changing the model. Do not call it for a
 quick answer in chat, for a job that stopped before changing anything, or after each
 tool. A report is the agent's own account: the window labels it "Self-reported by the
-agent" and shows next to it the changes rvt-mcp actually recorded.
+agent" and shows next to it the changes abduljalil-mcp actually recorded.
 
 The server reminds the agent, because a client that loads tool descriptions on demand
 may never read this tool's:
@@ -162,7 +162,7 @@ The first time the window opens, it shows "Loading reports…" until the list is
 
 Both modes:
 - filter reports to the open model (default) or show all models;
-- show the report body, then "Actual changes recorded by rvt-mcp";
+- show the report body, then "Actual changes recorded by abduljalil-mcp";
 - let the user share, quick-preview, or delete a report (body text stays selectable for copying).
 
 Table-heavy reports have collapsible sections at `##` headings; the first two sections
@@ -306,7 +306,7 @@ agent completed the whole task.
 
 ## Window chrome and reading
 
-The idle title shows the report icon and navy/green **BIMwright - Agent report**
+The idle title shows the report icon and navy/green **Abduljalil - Agent report**
 wordmark (localized feature name). Hover the icon/title area to reveal the owning
 Revit PID and live Pipe/TCP endpoint **on the title row itself**. Moving away restores
 the short caption; no title tooltip or popup is used. Both modes keep the same
@@ -317,10 +317,9 @@ remaining title space. The taskbar title stays short and accessibility help reta
 the full host details. Host changes update the hovered text; stopped/unknown clears
 stale endpoints. Hide resets the hover state. Dragging, Wide double-click
 maximize/restore and the title system menu are preserved.
-The Reports/Settings stack uses original vector icons, tooltips and accessible
-names. An optional host-ribbon adapter hides labels and enlarges those two icons;
-if the host cannot support it, labelled commands remain available. MCP/History/Toast,
-Language and Bake Inbox behavior is preserved.
+The ribbon stacks Reports, History and Settings as three labelled rows with vector
+icons, tooltips and accessible names. Toast and Language are in the panel slide-out.
+In Wide the selected report comes first and the report list is on the other side.
 
 Wide and Compact keep separate transient reading bookmarks for the current report.
 Brief opacity effects and wheel easing honor Windows client-area animation preferences;
@@ -337,7 +336,7 @@ category, name) and model titles. It leaves out session tokens, model keys, call
 and History; summary, body, From and note pass through secret masking again.
 
 **Import** (beside the list filter), or dropping files on the window, adds `.bwreport`
-files: at most 20 at a time and 2 MiB each. A file from another bimwright product, a
+files: at most 20 at a time and 2 MiB each. A file from another abduljalil product, a
 newer format, or one that fails the report limits is refused with a status message and
 changes nothing. Imported reports are kept under `reports\imported\` (at most 200; the
 oldest goes first). Importing the same report again replaces it. An imported report
@@ -354,7 +353,7 @@ for confirmation and saves a new report with `revit_report_task_result`. It neve
 changes the model.
 ## Report interaction log
 
-Every user interaction in the Reports window (opening or closing the window, selecting a report, clicking a body link or **Actual changes** item, toggling **Quick Preview**, switching filter, layout mode, or element zoom, paging **History evidence**, deleting, exporting, importing, or copying a re-link prompt) is appended asynchronously to `%LOCALAPPDATA%\Bimwright\rvt-mcp\report-activity.jsonl` (rotated daily, 5 MiB per file, 100 MiB / 30-day cap, obeying `BIMWRIGHT_KEEP_ALL_LOGS=1`).
+Every user interaction in the Reports window (opening or closing the window, selecting a report, clicking a body link or **Actual changes** item, toggling **Quick Preview**, switching filter, layout mode, or element zoom, paging **History evidence**, deleting, exporting, importing, or copying a re-link prompt) is appended asynchronously to `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\report-activity.jsonl` (rotated daily, 5 MiB per file, 100 MiB / 30-day cap, obeying `ABDULJALIL_KEEP_ALL_LOGS=1`).
 
 Link clicks and Quick Preview records include the report ID, source (`body_link` or `actual_change`), `zoom_percent`, active and chosen view, outcome, elapsed time, and per-element diagnostics (CLR type, category, category type, parent `group_id` / `assembly_id`, visibility) whenever an issue occurs or a group/assembly is involved. For imported `.bwreport` files, untrusted text fields (`label`, `summary`, sender, note) are omitted.
 
@@ -362,14 +361,14 @@ Link clicks and Quick Preview records include the report ID, source (`body_link`
 
 ## Storage and privacy
 
-- **Location:** `%LOCALAPPDATA%\Bimwright\rvt-mcp\reports\`, one JSON file per
+- **Location:** `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\reports\`, one JSON file per
   report. Every Revit process reads the folder, so a report written by one process
   shows in the others.
 - **Window:** shows the newest 500 reports.
 - **Retention:** reports are deleted after 30 days, when the add-in starts. Change this
   with `reportRetentionDays` (1-3650) in `rvtmcp.config.json`. Age is the only reason
   for automatic deletion; the user can also delete a report from the window.
-  `BIMWRIGHT_KEEP_ALL_LOGS=1` in the Revit process environment turns automatic deletion off.
+  `ABDULJALIL_KEEP_ALL_LOGS=1` in the Revit process environment turns automatic deletion off.
 - **Privacy:** `summary` and `body` pass through secret masking before they are
   stored. Reports stay on the user's machine. They can contain project and element
   names, so do not copy them into issues or tests.

@@ -23,7 +23,7 @@ namespace RvtMcp.Tests
             var oldRoot = McpLogger.LocalAppDataOverride; var oldJournal = SendCodeJournal.LocalAppDataOverride;
             try
             {
-                var directory = Path.Combine(root, "Bimwright", "rvt-mcp");
+                var directory = Path.Combine(root, "Abduljalil", "abduljalil-mcp");
                 ScriptBaselineFixture.CopyHistory(directory);
                 var before = Directory.GetFiles(directory).ToDictionary(p => p, File.ReadAllBytes);
                 McpLogger.LocalAppDataOverride = root; SendCodeJournal.LocalAppDataOverride = directory;

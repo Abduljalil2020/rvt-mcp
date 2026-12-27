@@ -1,42 +1,42 @@
 # Install, upgrade and uninstall
 
-The quick path is in the [README](../README.md#quick-start). This page has the details: what the installer does, upgrades, uninstall, developer and NuGet installs, and migration from `Bimwright.Rvt.*`.
+The quick path is in the [README](../README.md#quick-start). This page has the details: what the installer does, upgrades, uninstall, developer and NuGet installs, and migration from `Abduljalil.Rvt.*`.
 
 ## What the installer does
 
-Client machines should use the Windows Setup (`.exe`) or the setup ZIP from [GitHub Releases](https://github.com/bimwright/rvt-mcp/releases/latest). Both carry the same files. The package bundles a self-contained MCP server and Revit 2022-2027 plugins - no .NET SDK, NuGet global tool, or source clone. AI agents follow [AGENTS.md](../AGENTS.md).
+Client machines should use the Windows Setup (`.exe`) or the setup ZIP from [GitHub Releases](https://github.com/abduljalil2020/rvt-mcp/releases/latest). Both carry the same files. The package bundles a self-contained MCP server and Revit 2022-2027 plugins - no .NET SDK, NuGet global tool, or source clone. AI agents follow [AGENTS.md](../AGENTS.md).
 
-The installer detects Revit 2022-2027 (a year counts when its `Revit.exe` exists), installs the matching add-ins and the server at the fixed path `%LOCALAPPDATA%\Bimwright\rvt-mcp\server\current\rvt-mcp.exe`, checks that the server starts and verifies the add-ins against the package. It also seeds `%LOCALAPPDATA%\Bimwright\rvt-mcp\rvtmcp.config.json` with `"toolsets": ["all"]` when the file doesn't already set `toolsets` - so a fresh install exposes the full tool surface, while your own `toolsets` choice survives upgrades (a bare `rvt-mcp.exe` without the file still defaults to `query,create,view,meta`).
+The installer detects Revit 2022-2027 (a year counts when its `Revit.exe` exists), installs the matching add-ins and the server at the fixed path `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\server\current\abduljalil-mcp.exe`, checks that the server starts and verifies the add-ins against the package. It also seeds `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\rvtmcp.config.json` with `"toolsets": ["all"]` when the file doesn't already set `toolsets` - so a fresh install exposes the full tool surface, while your own `toolsets` choice survives upgrades (a bare `abduljalil-mcp.exe` without the file still defaults to `query,create,view,meta`).
 
-Without `-Client` (or with `-Client none`), it leaves MCP client configs untouched and reports the detected clients and server path. Pass `-Client <names>` (for example `claude,codex`) to configure only the requested client(s), or `-Client all` for every detected supported client; `claude` means Claude Code, while Claude Desktop uses the `.mcpb` extension (`-Client claude-desktop` is refused with exit 2). `-Inspect` reports the plan as JSON (`-ResultPath`), `-WhatIf` previews, and `-Uninstall -Client <names>` removes just the selected client's `rvt-mcp` entry. It applies [mcp-client-wiring.md](mcp-client-wiring.md): `.bak` backup before each edit, minimal text edits that keep JSONC comments, repointing old versioned paths, and reporting (never replacing) custom launchers and legacy `bimwright-rvt*` entries.
+Without `-Client` (or with `-Client none`), it leaves MCP client configs untouched and reports the detected clients and server path. Pass `-Client <names>` (for example `claude,codex`) to configure only the requested client(s), or `-Client all` for every detected supported client; `claude` means Claude Code, while Claude Desktop uses the `.mcpb` extension (`-Client claude-desktop` is refused with exit 2). `-Inspect` reports the plan as JSON (`-ResultPath`), `-WhatIf` previews, and `-Uninstall -Client <names>` removes just the selected client's `abduljalil-mcp` entry. It applies [mcp-client-wiring.md](mcp-client-wiring.md): `.bak` backup before each edit, minimal text edits that keep JSONC comments, repointing old versioned paths, and reporting (never replacing) custom launchers and legacy `abduljalil-rvt*` entries.
 
-Do **not** install v0.5.0 or earlier ZIPs. Do **not** `dotnet tool install -g Bimwright.Rvt.Server` (legacy 0.1-0.3). Do **not** use NuGet instead of this ZIP on a Revit client machine - the tool package has no add-in.
+Do **not** install v0.5.0 or earlier ZIPs. Do **not** `dotnet tool install -g Abduljalil.Rvt.Server` (legacy 0.1-0.3). Do **not** use NuGet instead of this ZIP on a Revit client machine - the tool package has no add-in.
 
 On a fresh machine, follow the [README verification steps](../README.md#quick-start) after installing and registering the MCP client.
 
 ## Windows Setup (.exe)
 
-From v2.6.1, `RvtMcp.Setup-v<version>-win-x64.exe` is the same package with a wizard in front. Every step is done by the `install.ps1` and `uninstall-all.ps1` described on this page, so the result, the checks and the rollback are the same.
+From v2.6.1, `AbduljalilMcp.Setup-v<version>-win-x64.exe` is the same package with a wizard in front. Every step is done by the `install.ps1` and `uninstall-all.ps1` described on this page, so the result, the checks and the rollback are the same.
 
-1. Compare the file with its `.sha256` asset: `Get-FileHash .\RvtMcp.Setup-v<version>-win-x64.exe`. The file is not code-signed yet, so Windows SmartScreen may show a warning.
+1. Compare the file with its `.sha256` asset: `Get-FileHash .\AbduljalilMcp.Setup-v<version>-win-x64.exe`. The file is not code-signed yet, so Windows SmartScreen may show a warning.
 2. Close Revit and run the file as your normal Windows user. It needs no administrator rights.
-3. Choose the Revit versions to add or update. A version you leave unticked stays as it is. If it already has rvt-mcp, its older add-in then runs with the newer server, and some tools may not work there until you update it too.
+3. Choose the Revit versions to add or update. A version you leave unticked stays as it is. If it already has abduljalil-mcp, its older add-in then runs with the newer server, and some tools may not work there until you update it too.
 4. Tick the AI apps to connect. None is ticked for you, and an app that already starts this server needs no tick. Claude Desktop uses the [`.mcpb` extension](#claude-desktop-mcpb) instead.
 5. Check the plan and click **Install**. Nothing changes before that. The last page says what is left to do; "installed" does not mean that Revit and your AI app are connected yet, so follow [Verify and hand off](#verify-and-hand-off).
 
 **Update:** run the newer `.exe`, or let an agent run the newer ZIP. Both update the same installation.
 
-**Remove:** open **Windows Settings > Apps > Installed apps > rvt-mcp > Uninstall**. The downloaded `.exe` is not needed. It removes the same parts as `uninstall-all.ps1 -Yes` and asks whether to keep your settings and history; keeping them is the default.
+**Remove:** open **Windows Settings > Apps > Installed apps > abduljalil-mcp > Uninstall**. The downloaded `.exe` is not needed. It removes the same parts as `uninstall-all.ps1 -Yes` and asks whether to keep your settings and history; keeping them is the default.
 
 Switches for an unattended run, for example by an IT administrator for the signed-in user:
 
 | Command | Effect |
 |---|---|
-| `RvtMcp.Setup-v<version>-win-x64.exe /VERYSILENT /SUPPRESSMSGBOXES` | Install for every detected Revit version; connect no AI app |
-| `... /YEARS=2025,2026` | Only these Revit versions; another one that already has rvt-mcp stays as it is |
+| `AbduljalilMcp.Setup-v<version>-win-x64.exe /VERYSILENT /SUPPRESSMSGBOXES` | Install for every detected Revit version; connect no AI app |
+| `... /YEARS=2025,2026` | Only these Revit versions; another one that already has abduljalil-mcp stays as it is |
 | `... /CLIENTS=codex,vscode` | Also connect these AI apps, with the names `install.ps1 -Client` takes |
 | `... /LOG="C:\path\setup.log"` | Write the log there instead of `%TEMP%` |
-| `"%LOCALAPPDATA%\Bimwright\rvt-mcp\setup\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES` | Remove rvt-mcp and keep user data; add `/PURGE` to delete user data too |
+| `"%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\setup\unins000.exe" /VERYSILENT /SUPPRESSMSGBOXES` | Remove abduljalil-mcp and keep user data; add `/PURGE` to delete user data too |
 
 A silent install that cannot finish (Revit is open, an AI app cannot be configured) ends with a non-zero exit code and changes nothing. A silent removal also changes nothing while Revit is open; if another program still uses a file, it removes the rest, ends with a non-zero exit code and stays in Installed apps, so run it again after closing that program. AI agents should keep using the ZIP and [AGENTS.md](../AGENTS.md), which report a JSON result.
 
@@ -48,13 +48,13 @@ A silent install that cannot finish (Revit is open, an AI app cannot be configur
 
 ## Claude Desktop MCPB
 
-Choose one published release and use its Setup ZIP and `rvt-mcp-desktop-<version>.mcpb` (`<version>` is the release tag without its leading `v`). Verify both against their SHA-256 sidecars. If the bundle or checksum is missing, stop rather than substituting an older extension. The extension does not install Revit, the gateway or its add-ins; check that release's notes for signing status.
+Choose one published release and use its Setup ZIP and `abduljalil-mcp-desktop-<version>.mcpb` (`<version>` is the release tag without its leading `v`). Verify both against their SHA-256 sidecars. If the bundle or checksum is missing, stop rather than substituting an older extension. The extension does not install Revit, the gateway or its add-ins; check that release's notes for signing status.
 
 1. Close Revit and stop clients using the gateway. Preview the matching installer
    with `install.ps1 -WhatIf -Client none`, then install with `install.ps1 -Client none`.
    To wire other clients, name only those clients with `-Client`; leave Claude Desktop
    to the extension. Existing Desktop config entries are preserved, so remove or
-   disable a previous manual `rvt-mcp` registration before enabling the extension.
+   disable a previous manual `abduljalil-mcp` registration before enabling the extension.
 2. In Claude Desktop, open **Settings → Extensions → Advanced settings → Install Extension…**
    and select the verified `.mcpb`. Labels may vary by Desktop build. Ask the user to
    perform this step unless the agent has an authorized UI tool; do not edit private
@@ -62,7 +62,7 @@ Choose one published release and use its Setup ZIP and `rvt-mcp-desktop-<version
    Use one registration for this gateway and connect/reconnect before verification.
 3. The launcher checks the executable SHA-256 against the server in the matching
    Setup ZIP. Its default path is
-   `%LOCALAPPDATA%\Bimwright\rvt-mcp\server\current\rvt-mcp.exe`.
+   `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\server\current\abduljalil-mcp.exe`.
    An override must point to those same executable bytes. Missing or mismatched
    files stop with `rvt_mcp_setup_status`; there is no PATH/global-tool fallback.
    This verifies the server file, not the add-in already loaded by Revit: update
@@ -96,18 +96,18 @@ If a user UI action, restart or model is still needed, report that stage as **pe
 
 ## Upgrade
 
-v1.0.x and v1.1.0 already use `%LOCALAPPDATA%\Bimwright\rvt-mcp\`. Upgrade that installation in place with the server and add-ins from one Setup ZIP. Older installers used `%LOCALAPPDATA%\RvtMcp\`; the new installer moves that whole folder to the current root, flattens `rvt\server\` to `server\`, and preserves settings, ToolBaker data and other personal files. Close Revit and MCP clients using rvt-mcp before this migration. Known client commands are repointed only after the installed server and all selected add-ins pass verification; a caught failure restores the old folder and leaves those commands unchanged. If both product folders already exist without a completed migration marker, the installer stops without merging them. A completed `.migrated-from-rvtmcp-v2` marker keeps the current profile and the legacy recovery files.
+v1.0.x and v1.1.0 already use `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\`. Upgrade that installation in place with the server and add-ins from one Setup ZIP. Older installers used `%LOCALAPPDATA%\AbduljalilMcp\`; the new installer moves that whole folder to the current root, flattens `rvt\server\` to `server\`, and preserves settings, ToolBaker data and other personal files. Close Revit and MCP clients using abduljalil-mcp before this migration. Known client commands are repointed only after the installed server and all selected add-ins pass verification; a caught failure restores the old folder and leaves those commands unchanged. If both product folders already exist without a completed migration marker, the installer stops without merging them. A completed `.migrated-from-rvtmcp-v2` marker keeps the current profile and the legacy recovery files.
 
 Development runtimes also migrate legacy user data before loading configuration, so
 starting a newer server/add-in without the installer does not silently select an empty
 profile. They copy settings, ToolBaker data and known user-data folders from `RvtMcp`
-or the older shared `Bimwright` root, preserving sources. SQLite uses a consistent
+or the older shared `Abduljalil` root, preserving sources. SQLite uses a consistent
 backup including committed WAL content. Partial copies can resume; differing existing
 files cause `MIGRATION_REQUIRED` and stop startup before fallback settings are loaded.
 Resolve the legacy/current conflict from backups before retrying. Known diagnostic
 `.log` files are excluded from runtime copying. Background maintenance
 retains a 64 KiB tail of each known legacy diagnostic file and uses the bounded shared
-`rvt-mcp.log` for new diagnostics. Generated record logs have a 30-day / 100 MiB
+`abduljalil-mcp.log` for new diagnostics. Generated record logs have a 30-day / 100 MiB
 retention limit per group; settings, models and databases are preserved.
 Completion markers are written only after successful migration.
 
@@ -120,8 +120,8 @@ and MCPB from the same release and follow this sequence:
 
 1. Close all Revit windows and fully quit clients using the gateway, including
    Claude Desktop in the tray. Extract the new Setup ZIP into a separate folder.
-2. Back up `%LOCALAPPDATA%\Bimwright\rvt-mcp\` while the gateway is stopped. If
-   `%LOCALAPPDATA%\RvtMcp\` still exists, back it up too. If both roots contain
+2. Back up `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\` while the gateway is stopped. If
+   `%LOCALAPPDATA%\AbduljalilMcp\` still exists, back it up too. If both roots contain
    data, preserve both and resolve the [migration conflict](#upgrade-troubleshooting)
    before retrying installation. Do not use `-Purge` during an upgrade.
 3. Preview and apply with the same explicit client selection (for example
@@ -131,7 +131,7 @@ and MCPB from the same release and follow this sequence:
    `-Client claude-desktop` is refused; keep the extension route and avoid
    adding a second Desktop registration.
 4. For MCPB, install the matching new `.mcpb` through Desktop's Extensions UI.
-   The extension ID remains `rvt-mcp-desktop`. Check that Desktop shows the
+   The extension ID remains `abduljalil-mcp-desktop`. Check that Desktop shows the
    selected release version, then review `toolsets`, `read_only`, `send_code`,
    `target`, `server_path` and permission choices. An override must point to the
    new Setup's gateway. Settings and permission retention are managed by Desktop;
@@ -149,7 +149,7 @@ without deleting the original files or replacing existing registry names. Invali
 entries or missing source files are reported in the audit log. Preserved data does
 not by itself prove that every old tool runs successfully in the selected Revit.
 
-The `server\current` command path stays the same across upgrades. A running client can still hold the previous gateway process, instructions and tool catalog: restart/reconnect it and verify the new connection before continuing. The summary lists retained running copies under `In use`; the next install removes them after they are free. For MCPB this stable path is not a compatibility guarantee: the extension's exact hash check still requires a matching extension update. Older add-in copies that carry RvtMcp's AddInId - Bimwright-era leftovers - are removed automatically, because Revit would otherwise load only one of them. A machine-wide copy under `%ProgramData%` stops the install (removing it needs admin rights).
+The `server\current` command path stays the same across upgrades. A running client can still hold the previous gateway process, instructions and tool catalog: restart/reconnect it and verify the new connection before continuing. The summary lists retained running copies under `In use`; the next install removes them after they are free. For MCPB this stable path is not a compatibility guarantee: the extension's exact hash check still requires a matching extension update. Older add-in copies that carry RvtMcp's AddInId - Abduljalil-era leftovers - are removed automatically, because Revit would otherwise load only one of them. A machine-wide copy under `%ProgramData%` stops the install (removing it needs admin rights).
 
 Before replacing files, the installer checks package checksums when a manifest is present, validates every selected plugin ZIP (including its add-in manifest), stages the payload and refuses installation while Revit is running. It then starts the new server once (`--help`) and verifies the installed add-ins byte for byte against the package. Any caught error restores the previous add-ins and server. If rollback is blocked by file locks or permissions, the error identifies retained `.rvtmcp-rollback-*` backups; hard termination or power loss requires manual recovery.
 
@@ -172,7 +172,7 @@ In `--read-only`, `revit_switch_target` is excluded. Select the intended process
 
 ### Troubleshooting upgrades
 
-For older v0.8.1/v0.6.x profiles, v1.0.0 introduced the move from `%LOCALAPPDATA%\RvtMcp\` to `%LOCALAPPDATA%\Bimwright\rvt-mcp\`. Installation reports include migration conflicts and locked-folder failures. The guidance below explains recovery; development-build diagnostics are not retroactive fixes to a published package.
+For older v0.8.1/v0.6.x profiles, v1.0.0 introduced the move from `%LOCALAPPDATA%\AbduljalilMcp\` to `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\`. Installation reports include migration conflicts and locked-folder failures. The guidance below explains recovery; development-build diagnostics are not retroactive fixes to a published package.
 
 | Symptom | What to check and how to recover |
 |---|---|
@@ -181,15 +181,15 @@ For older v0.8.1/v0.6.x profiles, v1.0.0 introduced the move from `%LOCALAPPDATA
 | Runtime reports `MIGRATION_REQUIRED` | Legacy/current files conflict or migration is incomplete. Keep source folders and backups, inspect the reported conflict and reconcile the data to retain before retrying. Do not erase the current profile to force fallback settings. |
 | A development build reports `PAIRING_REQUIRED`, or target verification says the add-in lacks the required protocol | The gateway and loaded add-in cannot perform verified writes together. Close Revit and clients, update the server and add-ins from one release, update MCPB too if used, then restart both and verify the target/document again. Retrying the same write or adding PID to every call does not repair pairing. |
 | `AMBIGUOUS_TARGET` or `TARGET_UNCONFIRMED` without a pairing error | List targets, select the intended instance by its listed PID and verify its open document. Updating packages does not choose a target or confirm a changed document. |
-| Client still points at `%LOCALAPPDATA%\RvtMcp\...` or a versioned server folder | Check the active client's command against the install summary's `Server :` path (`%LOCALAPPDATA%\Bimwright\rvt-mcp\server\current\rvt-mcp.exe`). Repoint only that entry, preserve args/env, and restart the target. Custom launchers require approval before changing. See [per-client wiring](mcp-client-wiring.md). |
+| Client still points at `%LOCALAPPDATA%\AbduljalilMcp\...` or a versioned server folder | Check the active client's command against the install summary's `Server :` path (`%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\server\current\abduljalil-mcp.exe`). Repoint only that entry, preserve args/env, and restart the target. Custom launchers require approval before changing. See [per-client wiring](mcp-client-wiring.md). |
 | Installer succeeded, but the client still has old tools or instructions | Fully restart/reconnect the requested client, inspect fresh serverInfo and tools/list, and compare with `revit_health` where available. Check for a project entry shadowing user config, an old executable in a custom launcher, or a mismatched MCPB. Package verification and client reload are separate stages. |
 | Desktop connects twice, or MCPB exposes `rvt_mcp_setup_status` after upgrade | Use [one Desktop registration route](#claude-desktop-choose-one-registration-route). Update Setup and extension from the same selected release; an older extension can reject the new executable's hash and display its own old expected version. Update that extension rather than downgrading a verified newer gateway. `-Client none` neither updates the extension nor removes an old manual entry. |
 
-After recovery, repeat the [three verification stages](#verify-and-hand-off). A closed Revit session or a pending Desktop restart is not a reason to uninstall or purge an otherwise valid installation. If recovery remains blocked, report the old/new versions, target client/install type and exact error at <https://github.com/bimwright/rvt-mcp/issues>; do not attach personal profile data or authentication tokens.
+After recovery, repeat the [three verification stages](#verify-and-hand-off). A closed Revit session or a pending Desktop restart is not a reason to uninstall or purge an otherwise valid installation. If recovery remains blocked, report the old/new versions, target client/install type and exact error at <https://github.com/abduljalil2020/rvt-mcp/issues>; do not attach personal profile data or authentication tokens.
 
 ## Uninstall
 
-If you installed with the Windows Setup, use **Windows Settings > Apps > Installed apps > rvt-mcp**. The script below works for both kinds of installation and removes that entry as well.
+If you installed with the Windows Setup, use **Windows Settings > Apps > Installed apps > abduljalil-mcp**. The script below works for both kinds of installation and removes that entry as well.
 
 From the setup ZIP root (or the repo's `scripts/`):
 
@@ -203,36 +203,36 @@ powershell -ExecutionPolicy Bypass -File .\scripts\uninstall-all.ps1 -WhatIf
 powershell -ExecutionPolicy Bypass -File .\scripts\uninstall-all.ps1 -Yes
 ```
 
-Removes the add-ins for every Revit year 2022-2027 (including Bimwright-era copies), the self-contained server, both legacy `revit-YYYY.json` and per-instance `revit-YYYY-PID.json` discovery files, the spill cache, and the `rvt-mcp` entry from every MCP client that has one (Claude Desktop included; entries that cannot be removed are reported with exit 40). Both descriptor formats are removed regardless of the installed version, under the current `%LOCALAPPDATA%\Bimwright\rvt-mcp\` root and any leftover legacy `%LOCALAPPDATA%\RvtMcp\` root. `uninstall.ps1` / `uninstall-all.ps1` never prompt and require `-Yes` (without `-Yes`, even with `-Purge`, they only report the plan and exit 2); if Revit is running they exit 10 without removing anything. Use `install.ps1 -Uninstall` if you want to remove add-ins only and keep the server and client entries. A server copy that a running MCP client still uses is kept; close the client and run again. Everything else under `%LOCALAPPDATA%\Bimwright\rvt-mcp` (settings, translations, ToolBaker data, firm profiles, shared parameters, logs, captures) is kept. `-Yes -Purge` deletes the whole folder; `-Yes -Purge -KeepLogs` keeps logs.
+Removes the add-ins for every Revit year 2022-2027 (including Abduljalil-era copies), the self-contained server, both legacy `revit-YYYY.json` and per-instance `revit-YYYY-PID.json` discovery files, the spill cache, and the `abduljalil-mcp` entry from every MCP client that has one (Claude Desktop included; entries that cannot be removed are reported with exit 40). Both descriptor formats are removed regardless of the installed version, under the current `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\` root and any leftover legacy `%LOCALAPPDATA%\AbduljalilMcp\` root. `uninstall.ps1` / `uninstall-all.ps1` never prompt and require `-Yes` (without `-Yes`, even with `-Purge`, they only report the plan and exit 2); if Revit is running they exit 10 without removing anything. Use `install.ps1 -Uninstall` if you want to remove add-ins only and keep the server and client entries. A server copy that a running MCP client still uses is kept; close the client and run again. Everything else under `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp` (settings, translations, ToolBaker data, firm profiles, shared parameters, logs, captures) is kept. `-Yes -Purge` deletes the whole folder; `-Yes -Purge -KeepLogs` keeps logs.
 
 ## Developer install
 
 ```powershell
-git clone https://github.com/bimwright/rvt-mcp.git
-cd rvt-mcp
+git clone https://github.com/abduljalil2020/rvt-mcp.git
+cd abduljalil-mcp
 dotnet build src/RvtMcp.sln -c Debug
 ```
 
-Close every Revit first - the build deploys plugin DLLs into `%APPDATA%\Autodesk\Revit\Addins\<year>\RvtMcp\`. Point your MCP client at `src/server/bin/Debug/net10.0/RvtMcp.Server.exe`. To exercise the real installer, build a throwaway setup package with `pwsh scripts/package-client-setup.ps1 -AllowDirty` and run `build/client-setup/stage/install.ps1` (`-Years 2024` for one year). Tests, packaging and conventions: [CONTRIBUTING.md](../CONTRIBUTING.md).
+Close every Revit first - the build deploys plugin DLLs into `%APPDATA%\Autodesk\Revit\Addins\<year>\AbduljalilMcp\`. Point your MCP client at `src/server/bin/Debug/net10.0/RvtMcp.Server.exe`. To exercise the real installer, build a throwaway setup package with `pwsh scripts/package-client-setup.ps1 -AllowDirty` and run `build/client-setup/stage/install.ps1` (`-Years 2024` for one year). Tests, packaging and conventions: [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## NuGet: server only
 
-[RvtMcp.Server 1.2.0](https://www.nuget.org/packages/RvtMcp.Server/1.2.0) is published on NuGet.org and listed in the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.bimwright%2Frvt-mcp/versions/1.2.0).
+[RvtMcp.Server 1.2.0](https://www.nuget.org/packages/RvtMcp.Server/1.2.0) is published on NuGet.org and listed in the [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.abduljalil%2Fabduljalil-mcp/versions/1.2.0).
 
 This does **not** install Revit plugins. Use it if the add-in is already on the machine (ZIP or a local build) and you want the MCP server on PATH:
 
 ```powershell
-dotnet tool uninstall -g Bimwright.Rvt.Server   # skip if you never installed the 0.1-0.3 tool
+dotnet tool uninstall -g Abduljalil.Rvt.Server   # skip if you never installed the 0.1-0.3 tool
 dotnet tool install -g RvtMcp.Server
 ```
 
-This installs the latest server; it must match your add-in, so add `--version <x.y.z>` if your add-in is older. Command name: `rvt-mcp`. Keep using the GitHub Release ZIP for plugins. `Bimwright.Rvt.Server` is obsolete.
+This installs the latest server; it must match your add-in, so add `--version <x.y.z>` if your add-in is older. Command name: `abduljalil-mcp`. Keep using the GitHub Release ZIP for plugins. `Abduljalil.Rvt.Server` is obsolete.
 
-## Migrating from `Bimwright.Rvt.*` (v0.3 and earlier)
+## Migrating from `Abduljalil.Rvt.*` (v0.3 and earlier)
 
-v0.4+ renamed packages and folders to `RvtMcp.*` (repo name and brand stay bimwright).
+v0.4+ renamed packages and folders to `RvtMcp.*` (repo name and brand stay abduljalil).
 
 1. Close every Revit.
-2. `pwsh scripts/uninstall-old.ps1` - drops old `%APPDATA%\…\Bimwright\` plugins and old server root; keeps user bake/journal data and migrates it to `%LOCALAPPDATA%\Bimwright\rvt-mcp\` on first new launch.
-3. Install the current GitHub Release ZIP (see the [README](../README.md#quick-start)). Do not install v0.5.0 or earlier packages. Uninstall the old global tool if present: `dotnet tool uninstall -g Bimwright.Rvt.Server`.
-4. Point MCP clients at entry name **`rvt-mcp`** (`install.ps1 -Client` wires it). The installer removes Bimwright-era add-ins automatically; `-Client` reports leftover `bimwright-rvt-r22`… client entries, but removing them stays your call.
+2. `pwsh scripts/uninstall-old.ps1` - drops old `%APPDATA%\…\Abduljalil\` plugins and old server root; keeps user bake/journal data and migrates it to `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\` on first new launch.
+3. Install the current GitHub Release ZIP (see the [README](../README.md#quick-start)). Do not install v0.5.0 or earlier packages. Uninstall the old global tool if present: `dotnet tool uninstall -g Abduljalil.Rvt.Server`.
+4. Point MCP clients at entry name **`abduljalil-mcp`** (`install.ps1 -Client` wires it). The installer removes Abduljalil-era add-ins automatically; `-Client` reports leftover `abduljalil-rvt-r22`… client entries, but removing them stays your call.

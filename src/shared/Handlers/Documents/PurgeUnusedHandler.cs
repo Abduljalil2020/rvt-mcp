@@ -72,7 +72,7 @@ namespace RvtMcp.Plugin.Handlers
 
             var deleted = 0;
             var failed = 0;
-            using (var tx = new Transaction(doc, "RvtMcp: Purge unused family symbols"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: Purge unused family symbols"))
             {
                 tx.Start();
                 try

@@ -102,7 +102,7 @@ namespace RvtMcp.Tests
             await wire.Send();
             Assert.Equal(TestDiagnostics.Root, DiagnosticLog.LocalAppDataOverride);
             Assert.True(DiagnosticLog.Flush(5000));
-            var log = Path.Combine(TestDiagnostics.Root, "Bimwright", "rvt-mcp", "rvt-mcp.log");
+            var log = Path.Combine(TestDiagnostics.Root, "Abduljalil", "abduljalil-mcp", "abduljalil-mcp.log");
             Assert.Contains("revit-2024-484848", File.ReadAllText(log));
         }
     }

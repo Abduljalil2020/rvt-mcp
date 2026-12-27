@@ -18,6 +18,7 @@ namespace RvtMcp.Tests
             "revit_capture_view_image",
             "revit_create_camera_view",
             "revit_create_view",
+            "revit_duplicate_view",
             "revit_place_view_on_sheet",
             "revit_set_view_crop",
             "revit_set_view_orientation",
@@ -149,6 +150,18 @@ namespace RvtMcp.Tests
             var json = sent.Json();
             Assert.Equal(50, json.Value<int>("scale"));
             Assert.Equal(7, json.Value<long>("view_id"));
+        }
+
+        [Fact]
+        public async Task Duplicate_view_sends_mode_and_name()
+        {
+            var sent = await Capture.Send(() => ViewTools.DuplicateView(view_name: "Level 1", mode: "with_detailing", new_name: "Stairs"));
+
+            Assert.Equal("duplicate_view", sent.Command);
+            var json = sent.Json();
+            Assert.Equal("Level 1", json.Value<string>("view_name"));
+            Assert.Equal("with_detailing", json.Value<string>("mode"));
+            Assert.Equal("Stairs", json.Value<string>("new_name"));
         }
 
         [Fact]

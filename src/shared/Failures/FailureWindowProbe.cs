@@ -38,9 +38,9 @@ namespace RvtMcp.Plugin.Failures
         private static void StartWindowProbe(IntPtr mainWindow)
         {
             _mainWindow = mainWindow;
-            if (Environment.GetEnvironmentVariable("BIMWRIGHT_RVT_WINDOW_PROBE") == "0")
+            if (Environment.GetEnvironmentVariable("ABDULJALIL_RVT_WINDOW_PROBE") == "0")
             {
-                App.DebugLog("Window probe disabled by BIMWRIGHT_RVT_WINDOW_PROBE=0");
+                App.DebugLog("Window probe disabled by ABDULJALIL_RVT_WINDOW_PROBE=0");
                 return;
             }
             try

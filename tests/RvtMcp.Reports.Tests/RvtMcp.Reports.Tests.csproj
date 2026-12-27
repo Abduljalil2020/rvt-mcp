@@ -6,6 +6,7 @@
   </PropertyGroup>
   <!-- Production Reports window and views on an STA dispatcher; runtime, navigation and screen are in-memory fakes. -->
   <ItemGroup>
+    <Compile Include="../../src/shared/Views/UiDirection.cs" Link="UiDirection.cs" />
     <Compile Include="../../src/shared/Reports/Model/**/*.cs" LinkBase="Reports/Model" />
     <Compile Include="../../src/shared/Reports/Presentation/**/*.cs" LinkBase="Reports/Presentation" />
     <Compile Include="../../src/shared/Reports/Views/**/*.cs" LinkBase="Reports/Views" />

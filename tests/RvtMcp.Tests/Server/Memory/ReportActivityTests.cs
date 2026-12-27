@@ -21,7 +21,7 @@ namespace RvtMcp.Tests.Server.Memory
         public ReportActivityTests()
         {
             _root = Path.Combine(Path.GetTempPath(), "rvt-report-activity-" + Guid.NewGuid().ToString("N"));
-            _dataDir = Path.Combine(_root, "Bimwright", "rvt-mcp");
+            _dataDir = Path.Combine(_root, "Abduljalil", "abduljalil-mcp");
             Directory.CreateDirectory(_dataDir);
             _previousOverride = ReportActivityLog.LocalAppDataOverride;
             ReportActivityLog.LocalAppDataOverride = _root;

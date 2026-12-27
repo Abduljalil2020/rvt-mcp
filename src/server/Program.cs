@@ -59,7 +59,7 @@ namespace RvtMcp.Server
                 string.Equals(a, "--http", StringComparison.OrdinalIgnoreCase)
                 || (a != null && a.StartsWith("--http=", StringComparison.OrdinalIgnoreCase))))
             {
-                error = "[RvtMcp] The --http transport has been removed. rvt-mcp runs over stdio only; configure your MCP client for stdio (or wrap it with an external stdio-to-HTTP proxy such as mcpo if you need an HTTP endpoint).";
+                error = "[RvtMcp] The --http transport has been removed. abduljalil-mcp runs over stdio only; configure your MCP client for stdio (or wrap it with an external stdio-to-HTTP proxy such as mcpo if you need an HTTP endpoint).";
                 return true;
             }
 

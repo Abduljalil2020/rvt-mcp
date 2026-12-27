@@ -6,7 +6,7 @@ namespace RvtMcp.Plugin.Handlers
     /// <summary>
     /// Resolves the shared parameter file path consistently across create/bind/list/export:
     /// explicit sharedParameterFilePath -> Revit Application.SharedParametersFilename ->
-    /// canonical %LOCALAPPDATA%\Bimwright\rvt-mcp\shared-parameters.txt fallback, validating
+    /// canonical %LOCALAPPDATA%\Abduljalil\abduljalil-mcp\shared-parameters.txt fallback, validating
     /// caller and fallback paths through ExportPathPolicy.
     /// </summary>
     internal static class SharedParameterFilePath
@@ -16,7 +16,7 @@ namespace RvtMcp.Plugin.Handlers
         internal static string DefaultPath(string localAppDataRoot) =>
             string.IsNullOrWhiteSpace(localAppDataRoot)
                 ? string.Empty
-                : Path.Combine(localAppDataRoot, "Bimwright", "rvt-mcp", "shared-parameters.txt");
+                : Path.Combine(localAppDataRoot, "Abduljalil", "abduljalil-mcp", "shared-parameters.txt");
 
         internal static bool TryResolveForRead(
             string customPath,

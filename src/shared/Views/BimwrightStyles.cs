@@ -16,11 +16,19 @@ namespace RvtMcp.Plugin.Views
         public const string PrimaryButtonKey = "BimPrimaryButton";
         public const string PlaceholderTextKey = "BimPlaceholderText";
         public const string IconButtonKey = "BimIconButton";
+        public const string FieldKey = "BimField";
 
         // One per thread, see ReportsStyles.
         [System.ThreadStatic] private static ResourceDictionary _dictionary;
 
         public static ResourceDictionary Dictionary => _dictionary ??= Parse();
+
+        // Dark brand surfaces shared by every window: petrol ink with an amber accent.
+        internal static readonly Brush Ink = Frozen("#12343B");
+        internal static readonly Brush InkRaised = Frozen("#1D4850");
+        internal static readonly Brush OnInkSoft = Frozen("#A9C2C5");
+        internal static readonly Brush Amber = Frozen("#F2A93B");
+        private static readonly Brush SelectedRow = Frozen("#CFE8E4");
 
         /// <summary>
         /// Selected cells keep the focused highlight after the grid loses focus.
@@ -30,15 +38,22 @@ namespace RvtMcp.Plugin.Views
         public static void KeepSelectionHighlight(DataGrid grid)
         {
             var selected = new Trigger { Property = DataGridCell.IsSelectedProperty, Value = true };
-            selected.Setters.Add(new Setter(Control.BackgroundProperty, SystemColors.HighlightBrush));
-            selected.Setters.Add(new Setter(Control.ForegroundProperty, SystemColors.HighlightTextBrush));
-            selected.Setters.Add(new Setter(Control.BorderBrushProperty, SystemColors.HighlightBrush));
+            selected.Setters.Add(new Setter(Control.BackgroundProperty, SelectedRow));
+            selected.Setters.Add(new Setter(Control.ForegroundProperty, Ink));
+            selected.Setters.Add(new Setter(Control.BorderBrushProperty, SelectedRow));
             var style = new Style(typeof(DataGridCell));
             style.Setters.Add(new Setter(Control.BackgroundProperty, Brushes.Transparent));
             style.Setters.Add(new Setter(Control.BorderBrushProperty, Brushes.Transparent));
             style.Setters.Add(new Setter(Control.BorderThicknessProperty, new Thickness(1)));
             style.Triggers.Add(selected);
             grid.CellStyle = style;
+        }
+
+        private static Brush Frozen(string hex)
+        {
+            var brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
+            brush.Freeze();
+            return brush;
         }
 
         private static ResourceDictionary Parse()
@@ -48,18 +63,18 @@ namespace RvtMcp.Plugin.Views
     xmlns:x=""http://schemas.microsoft.com/winfx/2006/xaml"">
 
     <!-- Palette -->
-    <SolidColorBrush x:Key=""BimPrimary"" Color=""#FF007ACC""/>
-    <SolidColorBrush x:Key=""BimPrimaryHover"" Color=""#FF005A9E""/>
-    <SolidColorBrush x:Key=""BimPrimaryPressed"" Color=""#FF004578""/>
+    <SolidColorBrush x:Key=""BimPrimary"" Color=""#FF0E7C7B""/>
+    <SolidColorBrush x:Key=""BimPrimaryHover"" Color=""#FF0A5F5E""/>
+    <SolidColorBrush x:Key=""BimPrimaryPressed"" Color=""#FF084746""/>
     <SolidColorBrush x:Key=""BimSurface"" Color=""#FFFFFF""/>
-    <SolidColorBrush x:Key=""BimSurfaceHover"" Color=""#F0F4F8""/>
-    <SolidColorBrush x:Key=""BimBackground"" Color=""#F5F5F5""/>
-    <SolidColorBrush x:Key=""BimBorder"" Color=""#FFE0E0E0""/>
-    <SolidColorBrush x:Key=""BimBorderStrong"" Color=""#FFBDBDBD""/>
+    <SolidColorBrush x:Key=""BimSurfaceHover"" Color=""#F3F0E9""/>
+    <SolidColorBrush x:Key=""BimBackground"" Color=""#F6F4EF""/>
+    <SolidColorBrush x:Key=""BimBorder"" Color=""#FFE5E0D5""/>
+    <SolidColorBrush x:Key=""BimBorderStrong"" Color=""#FFC8C1B2""/>
     <SolidColorBrush x:Key=""BimText"" Color=""#FF1E293B""/>
     <SolidColorBrush x:Key=""BimTextSecondary"" Color=""#FF64748B""/>
     <SolidColorBrush x:Key=""BimTextOnPrimary"" Color=""#FFFFFFFF""/>
-    <SolidColorBrush x:Key=""BimPressed"" Color=""#FFE2E8F0""/>
+    <SolidColorBrush x:Key=""BimPressed"" Color=""#FFE5E0D5""/>
 
     <!-- Font family (Segoe UI) for common controls -->
     <Style TargetType=""{x:Type TextBlock}"">
@@ -75,11 +90,56 @@ namespace RvtMcp.Plugin.Views
     <Style TargetType=""{x:Type TextBox}"">
         <Setter Property=""FontFamily"" Value=""Segoe UI""/>
     </Style>
+    <Style x:Key=""BimField"" TargetType=""{x:Type TextBox}"" BasedOn=""{StaticResource {x:Type TextBox}}"">
+        <Setter Property=""Background"" Value=""White""/>
+        <Setter Property=""BorderBrush"" Value=""#FFCFC8B9""/>
+        <Setter Property=""BorderThickness"" Value=""1""/>
+        <Setter Property=""Template"">
+            <Setter.Value>
+                <ControlTemplate TargetType=""{x:Type TextBox}"">
+                    <Border x:Name=""Chrome"" Background=""{TemplateBinding Background}"" BorderBrush=""{TemplateBinding BorderBrush}""
+                            BorderThickness=""{TemplateBinding BorderThickness}"" CornerRadius=""8"">
+                        <ScrollViewer x:Name=""PART_ContentHost"" Margin=""{TemplateBinding Padding}"" VerticalAlignment=""{TemplateBinding VerticalContentAlignment}""/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property=""IsKeyboardFocused"" Value=""True""><Setter TargetName=""Chrome"" Property=""BorderBrush"" Value=""#FF0E7C7B""/></Trigger>
+                        <Trigger Property=""IsEnabled"" Value=""False""><Setter Property=""Opacity"" Value=""0.5""/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
     <Style TargetType=""{x:Type ComboBox}"">
         <Setter Property=""FontFamily"" Value=""Segoe UI""/>
     </Style>
     <Style TargetType=""{x:Type DataGrid}"">
         <Setter Property=""FontFamily"" Value=""Segoe UI""/>
+        <Setter Property=""Background"" Value=""White""/>
+        <Setter Property=""RowBackground"" Value=""White""/>
+        <Setter Property=""BorderThickness"" Value=""0""/>
+        <Setter Property=""HorizontalGridLinesBrush"" Value=""#FFEFEBE3""/>
+        <Setter Property=""VerticalGridLinesBrush"" Value=""#FFEFEBE3""/>
+    </Style>
+
+    <!-- Panel card: title over a thin rule instead of the classic group frame -->
+    <Style TargetType=""{x:Type GroupBox}"">
+        <Setter Property=""FontFamily"" Value=""Segoe UI""/>
+        <Setter Property=""Background"" Value=""White""/>
+        <Setter Property=""Template"">
+            <Setter.Value>
+                <ControlTemplate TargetType=""{x:Type GroupBox}"">
+                    <Border Background=""{TemplateBinding Background}"" BorderBrush=""#FFE5E0D5"" BorderThickness=""1"" CornerRadius=""12"" SnapsToDevicePixels=""True"">
+                        <DockPanel>
+                            <Border DockPanel.Dock=""Top"" Padding=""14,9,14,8"" BorderBrush=""#FFEFEBE3"" BorderThickness=""0,0,0,1"">
+                                <ContentPresenter ContentSource=""Header"" RecognizesAccessKey=""True""
+                                                  TextElement.Foreground=""#FF12343B"" TextElement.FontSize=""13"" TextElement.FontWeight=""SemiBold""/>
+                            </Border>
+                            <ContentPresenter Margin=""{TemplateBinding Padding}""/>
+                        </DockPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <!-- Default button: rounded chrome, hover border ring, press scale -->
@@ -107,7 +167,7 @@ namespace RvtMcp.Plugin.Views
                                 CornerRadius=""6""
                                 SnapsToDevicePixels=""True"">
                             <Border.BorderBrush>
-                                <SolidColorBrush x:Name=""AnimatedBorderBrush"" Color=""#FFD0D7DE""/>
+                                <SolidColorBrush x:Name=""AnimatedBorderBrush"" Color=""#FFDDD7CA""/>
                             </Border.BorderBrush>
                             <Border.Effect>
                                 <DropShadowEffect Color=""#18000000"" Direction=""270"" ShadowDepth=""1"" BlurRadius=""3"" Opacity=""0.25""/>
@@ -124,7 +184,7 @@ namespace RvtMcp.Plugin.Views
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName=""AnimatedBorderBrush""
                                                         Storyboard.TargetProperty=""Color""
-                                                        To=""#FF007ACC"" Duration=""0:0:0.25""/>
+                                                        To=""#FF0E7C7B"" Duration=""0:0:0.25""/>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.EnterActions>
@@ -133,7 +193,7 @@ namespace RvtMcp.Plugin.Views
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName=""AnimatedBorderBrush""
                                                         Storyboard.TargetProperty=""Color""
-                                                        To=""#FFE0E0E0"" Duration=""0:0:0.25""/>
+                                                        To=""#FFE5E0D5"" Duration=""0:0:0.25""/>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.ExitActions>
@@ -210,7 +270,7 @@ namespace RvtMcp.Plugin.Views
                                 CornerRadius=""6""
                                 SnapsToDevicePixels=""True"">
                             <Border.BorderBrush>
-                                <SolidColorBrush x:Name=""AnimatedBorderBrush"" Color=""#FF005A9E""/>
+                                <SolidColorBrush x:Name=""AnimatedBorderBrush"" Color=""#FF0A5F5E""/>
                             </Border.BorderBrush>
                             <Border.Effect>
                                 <DropShadowEffect Color=""#18000000"" Direction=""270"" ShadowDepth=""1"" BlurRadius=""3"" Opacity=""0.25""/>
@@ -236,7 +296,7 @@ namespace RvtMcp.Plugin.Views
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName=""AnimatedBorderBrush""
                                                         Storyboard.TargetProperty=""Color""
-                                                        To=""#FF005A9E"" Duration=""0:0:0.25""/>
+                                                        To=""#FF0A5F5E"" Duration=""0:0:0.25""/>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.ExitActions>
@@ -285,7 +345,7 @@ namespace RvtMcp.Plugin.Views
     </Style>
 
     <Style x:Key=""BimScrollBarThumbStyle"" TargetType=""{x:Type Thumb}"">
-        <Setter Property=""Background"" Value=""#CBD5E1""/>
+        <Setter Property=""Background"" Value=""#CFC8B9""/>
         <Setter Property=""Template"">
             <Setter.Value>
                 <ControlTemplate TargetType=""{x:Type Thumb}"">

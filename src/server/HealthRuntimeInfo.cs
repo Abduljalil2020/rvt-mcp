@@ -7,7 +7,7 @@ namespace RvtMcp.Server;
 
 internal static class HealthRuntimeInfo
 {
-    internal const string ClientRuntimeMetadataKey = "bimwright/rvt-mcp/runtime";
+    internal const string ClientRuntimeMetadataKey = "abduljalil2020/rvt-mcp/runtime";
 
     internal static JObject ClientRuntime(JObject gateway) => new()
     {
@@ -32,7 +32,7 @@ internal static class HealthRuntimeInfo
         health["gateway_script_protocol"] = RvtMcp.Scripting.ScriptProtocol.Describe();
         health["mcp"] = new JObject
         {
-            ["name"] = "rvt-mcp",
+            ["name"] = "abduljalil-mcp",
             ["server_version"] = serverVersion,
             ["server_informational_version"] = serverInfo,
             ["plugin_version"] = pluginVersion,
@@ -46,7 +46,7 @@ internal static class HealthRuntimeInfo
         health["client_verification"] = new JObject
         {
             ["status"] = "not_observable_by_server",
-            ["expected_server_info"] = new JObject { ["name"] = "rvt-mcp", ["version"] = serverInfo },
+            ["expected_server_info"] = new JObject { ["name"] = "abduljalil-mcp", ["version"] = serverInfo },
             ["tools_list_metadata_key"] = ClientRuntimeMetadataKey,
             ["expected_runtime"] = ClientRuntime(gateway),
         };
@@ -86,7 +86,7 @@ internal static class HealthRuntimeInfo
             ["mode"] = mode,
             ["automatic_update_supported"] = false,
             ["requires_user_authorization"] = mode == "prepare_update",
-            ["documentation_url"] = "https://github.com/bimwright/rvt-mcp/blob/master/AGENTS.md",
+            ["documentation_url"] = "https://github.com/abduljalil2020/rvt-mcp/blob/master/AGENTS.md",
             ["steps"] = steps,
         };
     }

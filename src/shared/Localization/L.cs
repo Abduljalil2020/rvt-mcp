@@ -36,6 +36,35 @@ namespace RvtMcp.Plugin.Localization
             return t.T(key, args);
         }
 
+        /// <summary>Keeps Latin text such as "312 ms" or "Name (4)" in reading order inside a
+        /// right-to-left interface. Text that contains Arabic or Hebrew, and every
+        /// left-to-right language, is returned unchanged. For display only.</summary>
+        public static string Latin(string text)
+        {
+            if (string.IsNullOrEmpty(text) || !LocaleResolver.IsRightToLeft(Locale)) return text;
+            foreach (var c in text)
+                if (c >= '\u0590' && c <= '\u08FF') return text;
+            // Left-to-right marks: WPF text ignores the embedding characters.
+            return "\u200E" + text + "\u200E";
+        }
+
+        /// <summary>Lays out Arabic text from right to left inside a native Revit TaskDialog, which
+        /// always assumes left-to-right paragraphs. Other text is returned unchanged.</summary>
+        public static string NativeDialog(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return text;
+            var lines = text.Split('\n');
+            for (var i = 0; i < lines.Length; i++)
+                foreach (var c in lines[i])
+                    if (c >= '\u0590' && c <= '\u08FF')
+                    {
+                        // Embedding for the paragraph, mark for the punctuation at its end.
+                        lines[i] = "\u202B" + lines[i].TrimEnd('\r') + "\u200F\u202C";
+                        break;
+                    }
+            return string.Join("\n", lines);
+        }
+
         /// <summary>
         /// Called once by LocalizationHost on the main thread, before toasts/ribbon exist.
         /// <paramref name="mergedUiLanguage"/> is config.UiLanguage (env already overlaid).

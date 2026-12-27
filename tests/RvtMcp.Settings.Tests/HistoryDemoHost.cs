@@ -139,7 +139,7 @@ internal static class HistoryDemoHost
         }
     }
 
-    private static void InitializeLocalization(string language)
+    internal static void InitializeLocalization(string language)
     {
         var locale = string.IsNullOrWhiteSpace(language) ? "en" : language.Trim();
         var assembly = typeof(HistoryDemoHost).Assembly;
@@ -403,7 +403,7 @@ internal static class HistoryDemoHost
                 InputBytes = 74240,
                 OutputBytes = 819200,
                 OutputSpilled = true,
-                ResultJson = "{\"output_mode\":\"file\",\"format\":\"ndjson\",\"path\":\"C:\\\\Users\\\\Demo\\\\AppData\\\\Local\\\\Bimwright\\\\rvt-mcp\\\\spill\\\\batch_execute-demo.ndjson\",\"original_response_byte_count\":819200,\"automatic\":true,\"executed\":20,\"succeeded\":20,\"rolledBack\":false}"
+                ResultJson = "{\"output_mode\":\"file\",\"format\":\"ndjson\",\"path\":\"C:\\\\Users\\\\Demo\\\\AppData\\\\Local\\\\Abduljalil\\\\abduljalil-mcp\\\\spill\\\\batch_execute-demo.ndjson\",\"original_response_byte_count\":819200,\"automatic\":true,\"executed\":20,\"succeeded\":20,\"rolledBack\":false}"
             });
             AddEntry(new McpCallEntry
             {

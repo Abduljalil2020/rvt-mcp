@@ -98,7 +98,7 @@ namespace RvtMcp.Plugin.Reports.Views
         {
             var text = new TextBlock { Margin = new Thickness(0, 0, 14, 4), DataContext = item };
             var id = new Run(item.Id.ToString(System.Globalization.CultureInfo.InvariantCulture))
-                { FontFamily = ReportsStyles.Mono, FontSize = 11.5 };
+                { FontFamily = ReportsStyles.Mono, FontSize = 11.5, FlowDirection = FlowDirection.LeftToRight };
             if (item.IsDeleted)
             {
                 id.Foreground = p.Muted;

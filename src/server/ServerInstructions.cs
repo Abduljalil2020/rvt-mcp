@@ -10,8 +10,8 @@ namespace RvtMcp.Server
         // Product skips keywords the tool index already lists (sheets, families, parameters, materials, rooms).
         // Detail belonging to one tool lives in that tool's description (INSTR-MOVE-TO-TOOL).
         internal const string Product =
-            "rvt-mcp - Autodesk Revit 2022-2027 MCP gateway (revit_*, mm): .rvt, BIM, walls, doors, windows, floors, ceilings, roofs, "
-            + "levels, grids, schedules, views, templates, filters, MEP/HVAC, ducts, pipes, trays, conduits, lighting, plumbing, "
+            "abduljalil-mcp - Revit 2022-2027 gateway (revit_*, mm): .rvt, BIM, walls, doors, windows, floors, ceilings, roofs, "
+            + "levels, grids, schedules, views, templates, filters, MEP/HVAC, ducts, pipes, trays, conduits, lighting, "
             + "columns, beams, foundations, rebar, dimensions, tags, keynotes, worksets, phases, links, coordinates, clash, IFC/DWG/NWC/PDF.";
 
         internal const string Session =
@@ -34,7 +34,7 @@ namespace RvtMcp.Server
 
         // FB-GW-01 (BW-FB-001): one neutral, descriptive pointer to the human feedback page; never an instruction
         // to send data. The server opens no network connection for feedback (FB-INV-01, FB-GW-03).
-        internal const string Feedback = "Problems or feedback: https://bimwright.dev/feedback";
+        internal const string Feedback = "Problems or feedback: https://github.com/abduljalil2020/rvt-mcp/issues";
 
         // INSTR-SAFETY-BLOCK / FC-SRV-06 / BW-PERM-001 R-C: always the last block.
         internal const string SafetyAndPermissions =

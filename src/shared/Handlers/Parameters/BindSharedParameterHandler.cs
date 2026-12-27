@@ -157,7 +157,7 @@ namespace RvtMcp.Plugin.Handlers
             bool rebuiltBinding = false;
             var warnings = new List<string>();
 
-            using (var tx = new Transaction(doc, "RvtMcp: bind shared parameter"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: bind shared parameter"))
             {
                 tx.Start();
 

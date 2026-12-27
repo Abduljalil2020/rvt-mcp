@@ -95,7 +95,7 @@ namespace RvtMcp.Plugin.Handlers
 
             var results = new Dictionary<string, object>();
 
-            using (var tx = new Transaction(doc, "RvtMcp: set titleblock parameters"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: set titleblock parameters"))
             {
                 tx.Start();
                 try

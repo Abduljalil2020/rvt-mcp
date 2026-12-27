@@ -10,7 +10,7 @@ namespace RvtMcp.Plugin.Handlers
     public class CreateCalloutViewHandler : IRevitCommand
     {
         public string Name => "create_callout_view";
-        public string Description => "Create a callout view in a parent view.";
+        public string Description => "Create a callout view in a plan, section, elevation or detail view. Coordinates are mm: model X/Y in a plan, right/up from the view origin elsewhere.";
         public string ParametersSchema => @"{
   ""type"": ""object"",
   ""required"": [""parent_view_id"", ""min_x"", ""min_y"", ""max_x"", ""max_y""],
@@ -71,12 +71,11 @@ namespace RvtMcp.Plugin.Handlers
                 return CommandResult.Fail("Cannot create a callout inside a view template parent.");
 
             var pvt = parentView.ViewType;
-            if (pvt == ViewType.Schedule || pvt == ViewType.ColumnSchedule || pvt == ViewType.ProjectBrowser || pvt == ViewType.SystemBrowser || pvt == ViewType.Legend || pvt == ViewType.DrawingSheet)
-            {
-                return CommandResult.Fail("Parent view type '" + pvt + "' does not support callout creation.");
-            }
+            if (!CalloutViewRules.SupportsCallouts(pvt.ToString()))
+                return CommandResult.Fail("Parent view type '" + pvt + "' does not support callouts. Use a floor, ceiling or structural plan, a section, an elevation or a detail view.");
 
             // Resolve ViewFamilyType
+            var parentType = doc.GetElement(parentView.GetTypeId()) as ViewFamilyType;
             ViewFamilyType calloutType = null;
             if (viewFamilyTypeId.HasValue)
             {
@@ -89,33 +88,35 @@ namespace RvtMcp.Plugin.Handlers
             }
             else
             {
-                // Detail/Callout compatible types: Detail section, section, or plan
-                calloutType = new FilteredElementCollector(doc)
-                    .OfClass(typeof(ViewFamilyType))
-                    .Cast<ViewFamilyType>()
-                    .FirstOrDefault(vt => vt.ViewFamily == ViewFamily.Detail || vt.ViewFamily == ViewFamily.Section || vt.ViewFamily == ViewFamily.FloorPlan);
+                // The parent's own type is always allowed. Picking the first detail, section or plan type in the
+                // project failed on plans, because Revit accepts only the parent's own family or Detail there.
+                calloutType = parentType;
             }
 
             if (calloutType == null)
-                return CommandResult.Fail("No compatible ViewFamilyType (Detail, Section, or Plan) found in the project.");
+                return CommandResult.Fail("The parent view has no view family type. Pass view_family_type_id.");
+            if (parentType != null && !CalloutViewRules.TypeAllowed(parentType.ViewFamily.ToString(), calloutType.ViewFamily.ToString()))
+                return CommandResult.Fail("View family type '" + calloutType.Name + "' (" + calloutType.ViewFamily + ") cannot be used in a " + parentType.ViewFamily
+                    + " view. Use a " + parentType.ViewFamily + " type" + (parentType.ViewFamily == ViewFamily.CeilingPlan ? "." : " or a Detail type."));
 
             View calloutView = null;
-            using (var tx = new Transaction(doc, "RvtMcp: create callout view"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: create callout view"))
             {
                 tx.Start();
                 try
                 {
-                    // Map points to 3D parent view coordinates
+                    // A plan takes model X/Y, as set_view_crop does; other views measure right and up from their origin.
                     XYZ pt1, pt2;
-                    try
+                    if (parentView is ViewPlan)
+                    {
+                        var z = parentView.Origin.Z;
+                        pt1 = new XYZ(minX / 304.8, minY / 304.8, z);
+                        pt2 = new XYZ(maxX / 304.8, maxY / 304.8, z);
+                    }
+                    else
                     {
                         pt1 = parentView.Origin + (parentView.RightDirection * (minX / 304.8)) + (parentView.UpDirection * (minY / 304.8));
                         pt2 = parentView.Origin + (parentView.RightDirection * (maxX / 304.8)) + (parentView.UpDirection * (maxY / 304.8));
-                    }
-                    catch
-                    {
-                        pt1 = new XYZ(minX / 304.8, minY / 304.8, 0);
-                        pt2 = new XYZ(maxX / 304.8, maxY / 304.8, 0);
                     }
 
                     // Create callout
@@ -147,9 +148,11 @@ namespace RvtMcp.Plugin.Handlers
                 ["parent_view_id"] = parentViewId,
                 ["name"] = calloutView.Name,
                 ["view_type"] = calloutView.ViewType.ToString(),
+                ["view_family_type_id"] = RevitCompat.GetId(calloutType.Id),
                 ["crop"] = new JObject
                 {
                     ["unit"] = "mm",
+                    ["frame"] = parentView is ViewPlan ? "model_xy" : "view_right_up_from_origin",
                     ["min"] = new JObject { ["x"] = Math.Round(minX, 1), ["y"] = Math.Round(minY, 1) },
                     ["max"] = new JObject { ["x"] = Math.Round(maxX, 1), ["y"] = Math.Round(maxY, 1) }
                 },

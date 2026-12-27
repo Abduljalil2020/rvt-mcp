@@ -154,7 +154,7 @@ namespace RvtMcp.Tests.Shared.Handlers
         {
             var tempRoot = Path.Combine(Path.GetTempPath(), "rvtmcp-sp-test-" + Guid.NewGuid().ToString("N"));
             var defaultPath = SharedParameterFilePath.DefaultPath(tempRoot);
-            Assert.EndsWith(Path.Combine("Bimwright", "rvt-mcp", "shared-parameters.txt"), defaultPath);
+            Assert.EndsWith(Path.Combine("Abduljalil", "abduljalil-mcp", "shared-parameters.txt"), defaultPath);
 
             Assert.True(SharedParameterFilePath.TryResolveForRead(null, "", defaultPath, out var resolved, out var usedFallback, out var err));
             Assert.Null(err);

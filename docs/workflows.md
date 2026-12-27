@@ -1,10 +1,10 @@
 # Recommended Workflows and MCP Prompts
 
-`rvt-mcp` includes seven built-in MCP prompts and a set of typed workflows for safe auditing, coordination, and modeling in Autodesk Revit 2022-2027.
+`abduljalil-mcp` includes seven built-in MCP prompts and a set of typed workflows for safe auditing, coordination, and modeling in Autodesk Revit 2022-2027.
 
 ## Built-in MCP Prompts
 
-Select `/mcp__rvt-mcp__revit_<name>` in Claude Code or open the prompts menu in your MCP client. If a prompt's required toolsets are not enabled, it responds with the exact `--toolsets` flag needed instead of running half-configured. Prompts are structured instructions for the agent, not server-enforced workflow locks.
+Select `/mcp__abduljalil-mcp__revit_<name>` in Claude Code or open the prompts menu in your MCP client. If a prompt's required toolsets are not enabled, it responds with the exact `--toolsets` flag needed instead of running half-configured. Prompts are structured instructions for the agent, not server-enforced workflow locks.
 
 | Prompt | Required toolsets | What it does |
 |---|---|---|

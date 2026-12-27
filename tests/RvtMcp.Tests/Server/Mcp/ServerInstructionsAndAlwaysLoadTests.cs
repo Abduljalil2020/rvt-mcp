@@ -84,6 +84,9 @@ public sealed class ServerInstructionsAndAlwaysLoadTests
         "revit_apply_schedule_filter_sort",
         "revit_update_schedule_field",
         "revit_align_viewports",
+        "revit_move_viewport",
+        "revit_move_tags",
+        "revit_set_grid_bubble_elbow",
         "revit_assign_revision_to_sheet",
         "revit_renumber_sheets",
         "revit_set_titleblock_parameters",
@@ -105,7 +108,7 @@ public sealed class ServerInstructionsAndAlwaysLoadTests
     };
 
     // FB-GW-04: the exact feedback line every instructions text must carry (literal, not the production constant).
-    private const string FeedbackLine = "Problems or feedback: https://bimwright.dev/feedback";
+    private const string FeedbackLine = "Problems or feedback: https://github.com/abduljalil2020/rvt-mcp/issues";
 
     private static void AssertFeedbackLine(string text)
     {
@@ -119,7 +122,7 @@ public sealed class ServerInstructionsAndAlwaysLoadTests
     {
         var text = InstructionsText();
         AssertFeedbackLine(text);
-        Assert.Single(Regex.Matches(text, Regex.Escape("bimwright.dev")));
+        Assert.Single(Regex.Matches(text, Regex.Escape("github.com/abduljalil2020/rvt-mcp")));
         Assert.Single(Regex.Matches(text, "https?://"));
         var iFeedback = text.IndexOf(FeedbackLine, StringComparison.Ordinal);
         Assert.True(text.IndexOf(Program.ToolIndex, StringComparison.Ordinal) < iFeedback);
@@ -248,9 +251,9 @@ public sealed class ServerInstructionsAndAlwaysLoadTests
 
     // TOOL-SURVEY-HINT (BW-MCP-UPGRADE-001)
     [Fact]
-    public void Survey_hint_is_present_on_all_67_modifying_and_dispatch_tools()
+    public void Survey_hint_is_present_on_all_70_modifying_and_dispatch_tools()
     {
-        Assert.Equal(67, SurveyHintTools.Length);
+        Assert.Equal(70, SurveyHintTools.Length);
         var byName = AllProtocolTools().ToDictionary(t => t.Name, StringComparer.Ordinal);
 
         foreach (var name in SurveyHintTools)

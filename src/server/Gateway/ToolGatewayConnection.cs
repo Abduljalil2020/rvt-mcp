@@ -761,10 +761,10 @@ namespace RvtMcp.Server
                                     rejection = ScriptErrorCodes.RequestTooLarge + ": Serialized script request exceeds the wire UTF-8 budget.";
                             }
                             if (rejection == null && string.Equals(command, "report_task_result", StringComparison.OrdinalIgnoreCase) && !conn.AgentReports)
-                                rejection = "AGENT_REPORTS_CAPABILITY_REQUIRED: The pinned Revit add-in does not support agent reports. Update the gateway and Revit add-in together from the same rvt-mcp Setup release, restart Revit, and reconnect/restart the MCP client.";
+                                rejection = "AGENT_REPORTS_CAPABILITY_REQUIRED: The pinned Revit add-in does not support agent reports. Update the gateway and Revit add-in together from the same abduljalil-mcp Setup release, restart Revit, and reconnect/restart the MCP client.";
                             // An older add-in treats describe_api as a write it does not know; refuse it here with a clear reason.
                             if (rejection == null && string.Equals(command, "describe_api", StringComparison.Ordinal) && !conn.DescribeApi)
-                                rejection = "CAPABILITY_REQUIRED: the pinned Revit add-in predates revit_describe_api. Update the gateway and Revit add-in together from the same rvt-mcp Setup release, then restart Revit.";
+                                rejection = "CAPABILITY_REQUIRED: the pinned Revit add-in predates revit_describe_api. Update the gateway and Revit add-in together from the same abduljalil-mcp Setup release, then restart Revit.";
                             if (rejection == null && command == "report_task_result" && parameters != null
                                 && JObject.FromObject(parameters)["call_ids"]?.Type == JTokenType.String && !conn.ReportProvenance)
                                 rejection = "AGENT_REPORT_PROVENANCE_REQUIRED: Explicit call selection requires a matching gateway and Revit add-in with provenance support.";

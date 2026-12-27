@@ -353,7 +353,7 @@ namespace RvtMcp.Tests
         [Fact]
         public void Output_formatters_detect_spill_receipts_tabular_metadata_and_json_highlighting()
         {
-            var spillRoot = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "rvt-mcp-spill-test-" + Guid.NewGuid().ToString("N"));
+            var spillRoot = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "abduljalil-mcp-spill-test-" + Guid.NewGuid().ToString("N"));
             System.IO.Directory.CreateDirectory(spillRoot);
             var safeFile = System.IO.Path.Combine(spillRoot, "out.ndjson");
             System.IO.File.WriteAllText(safeFile, "{}");

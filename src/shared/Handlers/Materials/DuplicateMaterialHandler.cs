@@ -84,7 +84,7 @@ namespace RvtMcp.Plugin.Handlers
                 return CommandResult.Fail("Either source_material_id or source_material_name must be supplied.");
             }
 
-            using (var tx = new Transaction(doc, "RvtMcp: duplicate material"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: duplicate material"))
             {
                 tx.Start();
                 try

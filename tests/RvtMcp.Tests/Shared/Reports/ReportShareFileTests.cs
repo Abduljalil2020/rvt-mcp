@@ -65,9 +65,9 @@ namespace RvtMcp.Tests.Shared.Reports
         public void Export_removes_session_data_and_keeps_links_and_chosen_changes()
         {
             var json = Package();
-            Assert.Equal("bimwright-report", json.Value<string>("format"));
+            Assert.Equal("abduljalil-report", json.Value<string>("format"));
             Assert.Equal(1, json.Value<int>("format_version"));
-            Assert.Equal("rvt-mcp", json.Value<string>("product"));
+            Assert.Equal("abduljalil-mcp", json.Value<string>("product"));
             Assert.Equal("Nguyen Van A", json.Value<string>("shared_by"));
             var report = (JObject)json["report"];
             Assert.Equal(new JObject { ["host_year"] = 2026 }.ToString(), report["source"].ToString());
@@ -214,7 +214,7 @@ namespace RvtMcp.Tests.Shared.Reports
             Assert.Null(report.Documents[0].ModelKey);
             Assert.Equal("2026-12-14T14:10:00.0000000Z", report.CreatedUtc);
             Assert.Equal(2026, report.Source.HostYear);
-            Assert.Equal("rvt-mcp", report.Share.SourceProduct);
+            Assert.Equal("abduljalil-mcp", report.Share.SourceProduct);
             Assert.Equal("0123456789abcdef0123456789abcdef", report.Share.SourceReportId);
             Assert.Equal("Nguyen Van A", report.Share.SharedBy);
             Assert.Equal("Check level 3", report.Share.SharedNote);
@@ -268,8 +268,8 @@ namespace RvtMcp.Tests.Shared.Reports
         [Theory]
         [InlineData("{ broken")]
         [InlineData("[1, 2]")]
-        [InlineData("{\"format\":\"bimwright-report\"} {}")]
-        [InlineData("{\"format\":\"other\",\"format_version\":1,\"product\":\"rvt-mcp\",\"report\":{}}")]
+        [InlineData("{\"format\":\"abduljalil-report\"} {}")]
+        [InlineData("{\"format\":\"other\",\"format_version\":1,\"product\":\"abduljalil-mcp\",\"report\":{}}")]
         public void Import_refuses_malformed_json(string text)
         {
             Assert.Equal(ReportShareError.InvalidFormat, ReportShareFile.Parse(Encoding.UTF8.GetBytes(text), Now).Error);

@@ -12,13 +12,13 @@ public class LegacyDataMigrationTests
         Directory.CreateDirectory(tempLocal);
         try
         {
-            var sibling = Path.Combine(tempLocal, "Bimwright", "ipt-mcp", "baked");
+            var sibling = Path.Combine(tempLocal, "Abduljalil", "ipt-mcp", "baked");
             Directory.CreateDirectory(sibling);
             File.WriteAllText(Path.Combine(sibling, "tool.json"), "{}");
 
             LegacyDataMigration.MigrateOnce(tempLocal);
 
-            Assert.False(Directory.Exists(Path.Combine(tempLocal, "Bimwright", "rvt-mcp")));
+            Assert.False(Directory.Exists(Path.Combine(tempLocal, "Abduljalil", "abduljalil-mcp")));
             Assert.Equal("{}", File.ReadAllText(Path.Combine(sibling, "tool.json")));
         }
         finally
@@ -35,7 +35,7 @@ public class LegacyDataMigrationTests
         Directory.CreateDirectory(tempLocal);
         try
         {
-            var legacyBaked = Path.Combine(tempLocal, "Bimwright", "baked");
+            var legacyBaked = Path.Combine(tempLocal, "Abduljalil", "baked");
             Directory.CreateDirectory(legacyBaked);
             File.WriteAllText(Path.Combine(legacyBaked, "tool1.json"), "{}");
 
@@ -43,9 +43,9 @@ public class LegacyDataMigrationTests
             LegacyDataMigration.MigrateOnce(tempLocal);
 
             // Assert
-            var newBaked = Path.Combine(tempLocal, "Bimwright", "rvt-mcp", "baked", "tool1.json");
+            var newBaked = Path.Combine(tempLocal, "Abduljalil", "abduljalil-mcp", "baked", "tool1.json");
             Assert.True(File.Exists(newBaked));
-            var marker = Path.Combine(tempLocal, "Bimwright", "rvt-mcp", ".migrated-from-bimwright-v2");
+            var marker = Path.Combine(tempLocal, "Abduljalil", "abduljalil-mcp", ".migrated-from-abduljalil-v2");
             Assert.True(File.Exists(marker));
         }
         finally
@@ -61,14 +61,14 @@ public class LegacyDataMigrationTests
         Directory.CreateDirectory(tempLocal);
         try
         {
-            Directory.CreateDirectory(Path.Combine(tempLocal, "Bimwright", "baked"));
-            File.WriteAllText(Path.Combine(tempLocal, "Bimwright", "baked", "tool1.json"), "{}");
+            Directory.CreateDirectory(Path.Combine(tempLocal, "Abduljalil", "baked"));
+            File.WriteAllText(Path.Combine(tempLocal, "Abduljalil", "baked", "tool1.json"), "{}");
 
             LegacyDataMigration.MigrateOnce(tempLocal);
-            var firstMtime = File.GetLastWriteTimeUtc(Path.Combine(tempLocal, "Bimwright", "rvt-mcp", "baked", "tool1.json"));
+            var firstMtime = File.GetLastWriteTimeUtc(Path.Combine(tempLocal, "Abduljalil", "abduljalil-mcp", "baked", "tool1.json"));
 
             LegacyDataMigration.MigrateOnce(tempLocal);   // second call — should be no-op
-            var secondMtime = File.GetLastWriteTimeUtc(Path.Combine(tempLocal, "Bimwright", "rvt-mcp", "baked", "tool1.json"));
+            var secondMtime = File.GetLastWriteTimeUtc(Path.Combine(tempLocal, "Abduljalil", "abduljalil-mcp", "baked", "tool1.json"));
 
             Assert.Equal(firstMtime, secondMtime);
         }

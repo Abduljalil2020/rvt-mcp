@@ -12,24 +12,24 @@ namespace RvtMcp.Tests.Shared.Documents
         [Theory]
         [InlineData("unsaved")]
         [InlineData("template")]
-        public void Documents_without_a_project_file_may_save_as(string mode)
+        [InlineData("local_file")]
+        public void New_documents_and_local_projects_may_save_as(string mode)
         {
             Assert.Null(SaveAsPathPolicy.CheckMode(mode));
         }
 
         [Theory]
-        [InlineData("local_file")]
         [InlineData("family")]
         [InlineData("workshared_local")]
         [InlineData("workshared_central")]
         [InlineData("cloud")]
         [InlineData(null)]
-        public void Saved_or_unsupported_documents_may_not_save_as(string mode)
+        public void Families_workshared_and_cloud_documents_may_not_save_as(string mode)
         {
             var error = SaveAsPathPolicy.CheckMode(mode);
             Assert.Equal(SaveAsPathPolicy.SaveAsNotAllowed, error);
             Assert.StartsWith("SAVE_AS_NOT_ALLOWED: ", error);
-            Assert.Contains("without save_as_path", error);
+            Assert.Contains("Save As in Revit", error);
         }
 
         [Theory]
@@ -70,8 +70,8 @@ namespace RvtMcp.Tests.Shared.Documents
         public void Protected_directories_are_refused_for_save_as()
         {
             var localAppData = System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData);
-            var bimwrightRvt = System.IO.Path.Combine(localAppData, "Bimwright", "rvt-mcp", "evil.rvt");
-            var reason = SaveAsPathPolicy.CheckPath(bimwrightRvt);
+            var abduljalilRvt = System.IO.Path.Combine(localAppData, "Abduljalil", "abduljalil-mcp", "evil.rvt");
+            var reason = SaveAsPathPolicy.CheckPath(abduljalilRvt);
             Assert.NotNull(reason);
             Assert.Contains("protected", reason, System.StringComparison.OrdinalIgnoreCase);
             Assert.Equal(reason, BakeRedactor.RedactForBake(reason));

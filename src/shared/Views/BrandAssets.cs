@@ -1,4 +1,6 @@
 // ----------------------------------------------------------------------------
+// Modified for Abduljalil MCP: product name and wordmark changed.
+//
 // A note from the original author (bimwright):
 //
 //   This project is Apache-2.0. Fork it, rebrand it, make it yours — the name
@@ -16,21 +18,21 @@
 namespace RvtMcp.Plugin.Views
 {
     /// <summary>
-    /// Single source of truth for the BIMwright wordmark shown in the UI
+    /// Single source of truth for the product wordmark shown in the UI
     /// (toast footer, window titles, tooltips). Rebranding a fork means
     /// editing this file only.
     /// </summary>
     internal static class BrandAssets
     {
         /// <summary>Left run of the wordmark (navy).</summary>
-        public const string WordmarkLeft = "BIM";
+        public const string WordmarkLeft = "Abduljalil";
         /// <summary>Right run of the wordmark (green).</summary>
-        public const string WordmarkRight = "wright";
+        public const string WordmarkRight = " MCP";
         /// <summary>Full wordmark for titles.</summary>
-        public const string Wordmark = "BIMwright";
+        public const string Wordmark = "Abduljalil MCP";
         /// <summary>Lowercase product tag used in tooltips.</summary>
-        public const string ProductTag = "bimwright rvt-mcp";
+        public const string ProductTag = "abduljalil-mcp";
         /// <summary>Gateway name in the toast title, followed by the Revit year.</summary>
-        public const string ProductName = "rvt-mcp";
+        public const string ProductName = "Abduljalil MCP";
     }
 }

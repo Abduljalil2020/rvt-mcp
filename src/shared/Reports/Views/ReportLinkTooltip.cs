@@ -7,6 +7,7 @@ using System.Windows.Data;
 using RvtMcp.Plugin.Localization;
 using RvtMcp.Plugin.Reports.Model;
 using RvtMcp.Plugin.Reports.Presentation;
+using RvtMcp.Plugin.Views;
 
 namespace RvtMcp.Plugin.Reports.Views
 {
@@ -25,7 +26,7 @@ namespace RvtMcp.Plugin.Reports.Views
         public static ToolTip Create(ReportLinkViewModel link, ReportsPalette palette = null)
         {
             var p = palette ?? ReportsPalette.Light;
-            var tip = new ToolTip { Style = (Style)ReportsStyles.DictionaryFor(p)[typeof(ToolTip)] };
+            var tip = new ToolTip { Style = (Style)ReportsStyles.DictionaryFor(p)[typeof(ToolTip)], FlowDirection = UiDirection.Current };
             tip.Opened += (s, e) => { if (tip.Content == null) tip.Content = BuildContent(link, p); };
             return tip;
         }

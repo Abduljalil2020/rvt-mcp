@@ -86,7 +86,7 @@ namespace RvtMcp.Tests
             Assert.Null(spec1);
             Assert.Contains("send_code_to_revit", err1);
 
-            var presetPadded = "// BIMWRIGHT_BAKED_RUNTIME_SPEC {\"kind\":\"preset\",\"tool\":\"  SEND_CODE_TO_REVIT  \",\"fixed_args\":{}}";
+            var presetPadded = "// ABDULJALIL_BAKED_RUNTIME_SPEC {\"kind\":\"preset\",\"tool\":\"  SEND_CODE_TO_REVIT  \",\"fixed_args\":{}}";
             Assert.False(BakedToolRuntimeSource.TryValidateSpec(presetPadded, null, out _, out var err2));
             Assert.Contains("SEND_CODE_TO_REVIT", err2);
 
@@ -95,7 +95,7 @@ namespace RvtMcp.Tests
             Assert.Null(spec3);
             Assert.Contains("send_code_to_revit", err3);
 
-            var macroPadded = "// BIMWRIGHT_BAKED_RUNTIME_SPEC {\"kind\":\"macro\",\"sequence\":[\"create_level\",\"  SEND_CODE_TO_REVIT  \"]}";
+            var macroPadded = "// ABDULJALIL_BAKED_RUNTIME_SPEC {\"kind\":\"macro\",\"sequence\":[\"create_level\",\"  SEND_CODE_TO_REVIT  \"]}";
             Assert.False(BakedToolRuntimeSource.TryValidateSpec(macroPadded, null, out _, out var err3b));
             Assert.Contains("SEND_CODE_TO_REVIT", err3b);
 
@@ -123,16 +123,16 @@ namespace RvtMcp.Tests
             Assert.Equal("create_level", okSpec.Tool);
 
             // Backward compatibility: null entries inside macro sequence are skipped rather than rejecting the spec.
-            var macroWithNullSlot = "// BIMWRIGHT_BAKED_RUNTIME_SPEC {\"kind\":\"macro\",\"sequence\":[\"create_level\",null,\"  get_current_view_info  \"]}";
+            var macroWithNullSlot = "// ABDULJALIL_BAKED_RUNTIME_SPEC {\"kind\":\"macro\",\"sequence\":[\"create_level\",null,\"  get_current_view_info  \"]}";
             Assert.True(BakedToolRuntimeSource.TryValidateSpec(macroWithNullSlot, _ => false, out var nullSlotSpec, out var nullSlotErr), nullSlotErr);
             Assert.Equal(new[] { "create_level", "get_current_view_info" }, nullSlotSpec.Sequence);
 
             // Malformed non-string tool / sequence elements, wrong-typed fixed_args/sequence, and duplicate keys must return false without throwing.
-            Assert.False(BakedToolRuntimeSource.TryValidateSpec("// BIMWRIGHT_BAKED_RUNTIME_SPEC {\"kind\":\"preset\",\"tool\":[\"send_code_to_revit\"]}", null, out _, out _));
-            Assert.False(BakedToolRuntimeSource.TryValidateSpec("// BIMWRIGHT_BAKED_RUNTIME_SPEC {\"kind\":\"macro\",\"sequence\":[\"create_level\",123]}", null, out _, out _));
-            Assert.False(BakedToolRuntimeSource.TryValidateSpec("// BIMWRIGHT_BAKED_RUNTIME_SPEC {\"kind\":\"preset\",\"tool\":\"create_level\",\"fixed_args\":[1,2]}", null, out _, out _));
-            Assert.False(BakedToolRuntimeSource.TryValidateSpec("// BIMWRIGHT_BAKED_RUNTIME_SPEC {\"kind\":\"preset\",\"tool\":\"create_level\",\"sequence\":\"bad\"}", null, out _, out _));
-            Assert.False(BakedToolRuntimeSource.TryValidateSpec("// BIMWRIGHT_BAKED_RUNTIME_SPEC {\"kind\":\"preset\",\"tool\":\"create_level\",\"tool\":\"send_code_to_revit\"}", null, out _, out _));
+            Assert.False(BakedToolRuntimeSource.TryValidateSpec("// ABDULJALIL_BAKED_RUNTIME_SPEC {\"kind\":\"preset\",\"tool\":[\"send_code_to_revit\"]}", null, out _, out _));
+            Assert.False(BakedToolRuntimeSource.TryValidateSpec("// ABDULJALIL_BAKED_RUNTIME_SPEC {\"kind\":\"macro\",\"sequence\":[\"create_level\",123]}", null, out _, out _));
+            Assert.False(BakedToolRuntimeSource.TryValidateSpec("// ABDULJALIL_BAKED_RUNTIME_SPEC {\"kind\":\"preset\",\"tool\":\"create_level\",\"fixed_args\":[1,2]}", null, out _, out _));
+            Assert.False(BakedToolRuntimeSource.TryValidateSpec("// ABDULJALIL_BAKED_RUNTIME_SPEC {\"kind\":\"preset\",\"tool\":\"create_level\",\"sequence\":\"bad\"}", null, out _, out _));
+            Assert.False(BakedToolRuntimeSource.TryValidateSpec("// ABDULJALIL_BAKED_RUNTIME_SPEC {\"kind\":\"preset\",\"tool\":\"create_level\",\"tool\":\"send_code_to_revit\"}", null, out _, out _));
         }
 
         [Fact]
@@ -712,15 +712,15 @@ namespace RvtMcp.Tests
 
             if (Path.DirectorySeparatorChar == '\\')
             {
-                Assert.StartsWith(@"Local\RvtMcp.Discovery.", discoveryName, StringComparison.Ordinal);
-                Assert.StartsWith(@"Local\RvtMcp.Log.", logMutexName, StringComparison.Ordinal);
+                Assert.StartsWith(@"Local\AbduljalilMcp.Discovery.", discoveryName, StringComparison.Ordinal);
+                Assert.StartsWith(@"Local\AbduljalilMcp.Log.", logMutexName, StringComparison.Ordinal);
                 Assert.Equal(discoveryName, DiscoveryCoordination.Name(tempDir.ToUpperInvariant(), "2027"));
                 Assert.Equal(logMutexName, BoundedLogFile.MutexName(logPath.ToUpperInvariant()));
             }
             else
             {
-                Assert.StartsWith("RvtMcp.Discovery.", discoveryName, StringComparison.Ordinal);
-                Assert.StartsWith("RvtMcp.Log.", logMutexName, StringComparison.Ordinal);
+                Assert.StartsWith("AbduljalilMcp.Discovery.", discoveryName, StringComparison.Ordinal);
+                Assert.StartsWith("AbduljalilMcp.Log.", logMutexName, StringComparison.Ordinal);
             }
 
             var discoveryRan = false;

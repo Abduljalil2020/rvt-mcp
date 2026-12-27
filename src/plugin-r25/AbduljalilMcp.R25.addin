@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>Abduljalil MCP</Name>
+    <Assembly>AbduljalilMcp\AbduljalilMcp.Plugin.dll</Assembly>
+    <FullClassName>RvtMcp.Plugin.App</FullClassName>
+    <AddInId>{95668339-e450-4fe0-a245-6f36427ff910}</AddInId>
+    <VendorId>abduljalil</VendorId>
+    <VendorDescription>Abduljalil MCP</VendorDescription>
+  </AddIn>
+</RevitAddIns>

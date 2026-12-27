@@ -5,21 +5,20 @@ namespace RvtMcp.Plugin.Documents
 {
     /// <summary>
     /// Rules for revit_save_document(save_as_path): the first save of a document that has no project
-    /// file yet. No Revit types, so they are unit-tested without Revit. Path rules from PR #29.
+    /// file yet, or Save As of a local project that already has one. No Revit types, so they are unit-tested without Revit. Path rules from PR #29.
     /// </summary>
     public static class SaveAsPathPolicy
     {
-        // The bare code gave no hint why a saved model was refused (live Revit 2022, 2026-12-10).
         public const string SaveAsNotAllowed =
-            "SAVE_AS_NOT_ALLOWED: save_as_path is only for a document with no project file yet (unsaved, or a template opened for editing). " +
-            "This document already has its file: save it without save_as_path, or keep a copy with revit_save_checkpoint.";
+            "SAVE_AS_NOT_ALLOWED: save_as_path is for an unsaved document, a template opened for editing, or a local project file. " +
+            "Families, workshared and cloud models are not saved under a new name here: ask the user to use Save As in Revit.";
 
         /// <summary>
-        /// Only a document without its own project file may be saved to a new path. A saved model
-        /// already has a working file; copies of it are checkpoints.
+        /// A document without its own project file, or a local project, may be saved to a new path. Save As of a
+        /// workshared or cloud model would detach it from its central, and a family is not an .rvt.
         /// </summary>
         public static string CheckMode(string mode)
-            => mode == "unsaved" || mode == "template" ? null : SaveAsNotAllowed;
+            => mode == "unsaved" || mode == "template" || mode == "local_file" ? null : SaveAsNotAllowed;
 
         /// <summary>
         /// Null when <paramref name="target"/> is an absolute .rvt path on a local drive; otherwise the

@@ -40,7 +40,7 @@ internal static class ReportsChecks
                 && view.QuickPreviewButton.IsEnabled,
                 "QuickPreview is a toggle button with a tooltip and accessible name");
             Expect(view.Changes.IsExpanded, "actual changes start open");
-            Expect(w.Title == "BIMwright - Agent report" && w.HostDetailsText.Contains(s.Runtime.HostStatus.Display),
+            Expect(w.Title == "Abduljalil MCP - Agent report" && w.HostDetailsText.Contains(s.Runtime.HostStatus.Display),
                 "short caption keeps host details in accessibility help");
             Expect(w.WideButton.IsChecked == true && w.CompactButton.IsChecked == false, "wide mode button is pressed");
         }
@@ -161,9 +161,9 @@ internal static class ReportsChecks
         using (var s = new Scenario(DisplayMode.Wide).Show())
         {
             var w = s.Window;
-            ExpectStatus(w, L.T("reports.status.hint"), 0x64748B, 0x94A3B8, 0xF7F8FA, "hint");
+            ExpectStatus(w, L.T("reports.status.hint"), 0x64748B, 0x94A3B8, 0xF8F6F1, "hint");
             Click(s.Wide.QuickPreviewButton);
-            ExpectStatus(w, L.T("reports.preview.isolated", ("count", 12), ("view", "Level 2 - Mechanical")), 0x00548C, 0x007ACC, 0xF7F8FA, "success");
+            ExpectStatus(w, L.T("reports.preview.isolated", ("count", 12), ("view", "Level 2 - Mechanical")), 0x0B5C5B, 0x0E7C7B, 0xF8F6F1, "success");
             s.Navigation.Next = new ReportNavigationResult { Outcome = ReportNavigationOutcome.ElementsGone };
             Click(BodyLinks(s.Wide.Body).First());
             ExpectStatus(w, L.T("reports.navigation.elementsGone"), 0x92400E, 0xD97706, 0xFFFBEB, "warning");
@@ -172,7 +172,7 @@ internal static class ReportsChecks
             ExpectStatus(w, L.T("reports.preview.failed"), 0xB91C1C, 0xDC2626, 0xFEF2F2, "error");
             s.Navigation.NextPreview = null;
             s.Select("r04");
-            ExpectStatus(w, L.T("reports.status.hint"), 0x64748B, 0x94A3B8, 0xF7F8FA, "hint after a new selection");
+            ExpectStatus(w, L.T("reports.status.hint"), 0x64748B, 0x94A3B8, 0xF8F6F1, "hint after a new selection");
             Expect(w.StatusText.TextTrimming == TextTrimming.CharacterEllipsis && (w.StatusText.ToolTip as string) == w.StatusText.Text,
                 "long status trims with the full text in the tooltip");
             Expect(Near(w.StatusBar.ActualHeight, 26) && Near(w.StatusDot.Width, 7), "status bar is 26 high with a 7 px dot");
@@ -221,7 +221,7 @@ internal static class ReportsChecks
                     Expect(L.Locale == code, "language " + code + " is active");
                     var view = s.Wide;
                     Expect(view != null && s.Window.CurrentMode == DisplayMode.Wide, code + ": mode stays wide");
-                    Expect(s.Window.Title == "BIMwright - " + L.T("reports.window.title")
+                    Expect(s.Window.Title == "Abduljalil MCP - " + L.T("reports.window.title")
                         && s.Window.HostDetailsText.Contains(s.Runtime.HostStatus.Display), code + ": short title localizes and tooltip retains owner identity");
                     Expect((view.ActiveFilterButton.Content as string) == L.T("reports.filter.activeModel")
                         && (view.AllFilterButton.Content as string) == L.T("reports.filter.all") && L.T("reports.filter.all") != "All models",
@@ -384,7 +384,7 @@ internal static class ReportsChecks
             GC.WaitForPendingFinalizers();
             Pump();
             Expect(ViewModelHandlers(vm) == settled, $"mode switches leave no view handlers ({ViewModelHandlers(vm)} vs {settled})");
-            Expect(LanguageHandlers() == languageBaseline + 1, "one language handler while open");
+            Expect(LanguageHandlers() == languageBaseline + 2, "the text and direction language handlers while open");
 
             w.CloseForShutdown();
             Pump();

@@ -130,7 +130,7 @@ namespace RvtMcp.Plugin.Handlers
                     return CommandResult.Fail("height must be greater than zero.");
             }
 
-            using (var tx = new Transaction(doc, "RvtMcp: create cable tray"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: create cable tray"))
             {
                 tx.Start();
                 try

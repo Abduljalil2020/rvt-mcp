@@ -1,6 +1,6 @@
 # MCP Configuration for OpenCode CLI and Kilo Code CLI
 
-> **Audience:** anyone wiring `rvt-mcp.exe` (or any other stdio MCP server) into OpenCode CLI or Kilo Code CLI.
+> **Audience:** anyone wiring `abduljalil-mcp.exe` (or any other stdio MCP server) into OpenCode CLI or Kilo Code CLI.
 > **Last verified:** 2026-09-25 against `opencode.ai/docs` and `kilo.ai/docs`.
 > **Canonical procedure:** [mcp-client-wiring.md](mcp-client-wiring.md) - this file is the deeper per-vendor reference.
 
@@ -50,7 +50,7 @@ Precedence (low → high):
 7. Managed system config
 8. macOS MDM managed preferences (highest)
 
-**Windows reality check:** the official docs list `%ProgramData%\opencode`, but in practice many users (and rvt-mcp's `install.ps1`) wire to `%USERPROFILE%\.config\opencode\opencode.json` (XDG-style). OpenCode reads both - the install script uses the user-level XDG path because it does not require admin rights, while `%ProgramData%` does.
+**Windows reality check:** the official docs list `%ProgramData%\opencode`, but in practice many users (and abduljalil-mcp's `install.ps1`) wire to `%USERPROFILE%\.config\opencode\opencode.json` (XDG-style). OpenCode reads both - the install script uses the user-level XDG path because it does not require admin rights, while `%ProgramData%` does.
 
 For RvtMcp, **prefer user-level XDG path on Windows**: `%USERPROFILE%\.config\opencode\opencode.json`.
 
@@ -60,14 +60,14 @@ For RvtMcp, **prefer user-level XDG path on Windows**: `%USERPROFILE%\.config\op
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "rvt-mcp": {
+    "abduljalil-mcp": {
       "type": "local",
       "command": [
-        "C:\\Users\\<user>\\AppData\\Local\\Bimwright\\rvt-mcp\\server\\current\\rvt-mcp.exe"
+        "C:\\Users\\<user>\\AppData\\Local\\Abduljalil\\abduljalil-mcp\\server\\current\\abduljalil-mcp.exe"
       ],
       "environment": {
-        "BIMWRIGHT_READ_ONLY": "0",
-        "BIMWRIGHT_TOOLSETS": "query,create,view,sheets,families"
+        "ABDULJALIL_READ_ONLY": "0",
+        "ABDULJALIL_TOOLSETS": "query,create,view,sheets,families"
       },
       "enabled": true,
       "timeout": 30000
@@ -112,10 +112,10 @@ OpenCode lets you allow / deny individual tools via glob in the top-level `tools
 
 ```jsonc
 {
-  "mcp": { "rvt-mcp": { /* ... */ } },
+  "mcp": { "abduljalil-mcp": { /* ... */ } },
   "tools": {
-    "rvt-mcp*": true,                // allow everything (default if absent)
-    "rvt-mcp_revit_send_code_to_revit": false   // but deny one specific tool
+    "abduljalil-mcp*": true,                // allow everything (default if absent)
+    "abduljalil-mcp_revit_send_code_to_revit": false   // but deny one specific tool
   }
 }
 ```
@@ -161,21 +161,21 @@ Precedence: **project > global** (project wins on conflicting keys, no merge bey
 ```jsonc
 {
   "mcp": {
-    "rvt-mcp": {
+    "abduljalil-mcp": {
       "type": "local",
       "command": [
-        "C:\\Users\\<user>\\AppData\\Local\\Bimwright\\rvt-mcp\\server\\current\\rvt-mcp.exe"
+        "C:\\Users\\<user>\\AppData\\Local\\Abduljalil\\abduljalil-mcp\\server\\current\\abduljalil-mcp.exe"
       ],
       "environment": {
-        "BIMWRIGHT_READ_ONLY": "0"
+        "ABDULJALIL_READ_ONLY": "0"
       },
       "enabled": true,
       "timeout": 30000
     }
   },
   "permissions": {
-    "rvt-mcp_revit_send_code_to_revit": "ask",     // prompt before running
-    "rvt-mcp_*": "allow"                     // allow everything else from this server
+    "abduljalil-mcp_revit_send_code_to_revit": "ask",     // prompt before running
+    "abduljalil-mcp_*": "allow"                     // allow everything else from this server
   }
 }
 ```
@@ -226,9 +226,9 @@ Example for RvtMcp's locked-down read-only mode:
 ```jsonc
 {
   "permissions": {
-    "rvt-mcp_revit_send_code_to_revit": "deny",
-    "rvt-mcp_revit_batch_execute": "ask",
-    "rvt-mcp_*": "allow"
+    "abduljalil-mcp_revit_send_code_to_revit": "deny",
+    "abduljalil-mcp_revit_batch_execute": "ask",
+    "abduljalil-mcp_*": "allow"
   }
 }
 ```
@@ -255,8 +255,8 @@ Kilo's official docs include this caution prominently:
 
 For RvtMcp (installed machines default to the full 263 via the seeded `toolsets=all`; a bare server defaults to 66), this is **the** issue. Two mitigations:
 
-1. Use `enabled_tools` filter via permissions (`"rvt-mcp_*": "deny"` then enable specific ones with `"rvt-mcp_revit_create_grid": "allow"`).
-2. Run RvtMcp with a narrower toolset via env var: `"environment": { "BIMWRIGHT_TOOLSETS": "query,view" }`.
+1. Use `enabled_tools` filter via permissions (`"abduljalil-mcp_*": "deny"` then enable specific ones with `"abduljalil-mcp_revit_create_grid": "allow"`).
+2. Run RvtMcp with a narrower toolset via env var: `"environment": { "ABDULJALIL_TOOLSETS": "query,view" }`.
 
 ---
 
@@ -281,9 +281,9 @@ A fourth subtle one for **Kilo specifically**: tool permissions use `<server>_<t
 The installer **no longer edits client configs** - wire both clients by editing their config files directly (see [mcp-client-wiring.md](mcp-client-wiring.md)). Both take the same JSONC shape:
 
 ```jsonc
-"rvt-mcp": {
+"abduljalil-mcp": {
   "type": "local",
-  "command": ["C:\\Users\\<user>\\AppData\\Local\\Bimwright\\rvt-mcp\\server\\current\\rvt-mcp.exe"],
+  "command": ["C:\\Users\\<user>\\AppData\\Local\\Abduljalil\\abduljalil-mcp\\server\\current\\abduljalil-mcp.exe"],
   "enabled": true
 }
 ```
@@ -296,7 +296,7 @@ Differences:
 | Extra fields | none | `timeout = 30000` recommended (Kilo's default 5000 ms is too short for Revit cold-start) |
 | CLI alternative | `opencode` reads this file; no documented local-server `mcp add` flag | `kilo mcp add` accepts no local-command flag - file edit is the path |
 
-Optional per-server env knobs (`BIMWRIGHT_TOOLSETS`, `BIMWRIGHT_READ_ONLY`) go in an `"environment"` block on the entry.
+Optional per-server env knobs (`ABDULJALIL_TOOLSETS`, `ABDULJALIL_READ_ONLY`) go in an `"environment"` block on the entry.
 
 ---
 

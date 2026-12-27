@@ -51,6 +51,7 @@ namespace RvtMcp.Plugin.Handlers
             internal bool RaisedNow;
             internal bool SavedAs;
             internal string SourceMode;
+            internal string SourcePath;
             internal List<string> Warnings = new List<string>();
 
             internal object ToDto() => new
@@ -61,10 +62,12 @@ namespace RvtMcp.Plugin.Handlers
                 mode = Mode,
                 saved_as = SavedAs,
                 source_mode = SourceMode,
+                source_path = SourcePath,
                 number_of_saves = NumberOfSaves,
                 backups = new { count_on_disk = BackupCount, min_backups_ensured = MinBackupsEnsured, ensured_by = EnsuredBy, raised_now = RaisedNow },
                 warnings = Warnings,
-                note = Mode == "workshared_local" ? "Saved locally; changes have not been synchronized to central." : null
+                note = SavedAs && SourceMode == "local_file" ? "Save As: the open project is now the new file. The original file keeps its last saved state; changes made since then are only in the new file."
+                    : Mode == "workshared_local" ? "Saved locally; changes have not been synchronized to central." : null
             };
         }
 
@@ -255,7 +258,7 @@ namespace RvtMcp.Plugin.Handlers
 
             var result = new SaveOutcome
             {
-                Saved = true, SavedAs = true, SourceMode = context.Mode, Path = doc.PathName, Mode = Capture(doc).Mode,
+                Saved = true, SavedAs = true, SourceMode = context.Mode, SourcePath = string.IsNullOrWhiteSpace(context.Path) ? null : context.Path, Path = doc.PathName, Mode = Capture(doc).Mode,
                 MinBackupsEnsured = BackupLimitRegistry.MinimumBackups, EnsuredBy = "raised", RaisedNow = true
             };
             try

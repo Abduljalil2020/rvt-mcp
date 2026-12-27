@@ -26,6 +26,7 @@ namespace RvtMcp.Tests
             "revit_list_revisions",
             "revit_list_sheets",
             "revit_list_titleblocks",
+            "revit_move_viewport",
             "revit_place_schedule_on_sheet",
             "revit_renumber_sheets",
             "revit_set_titleblock_parameters"
@@ -235,6 +236,20 @@ namespace RvtMcp.Tests
             Assert.Equal(11, json.Value<long>("reference_viewport_id"));
             Assert.Equal(new long[] { 12 }, json["viewport_ids"]!.Select(t => t.Value<long>()).ToArray());
             Assert.True(json.Value<bool>("dry_run"));
+        }
+
+        [Fact]
+        public async Task Move_viewport_sends_the_sheet_point_and_applies_by_default()
+        {
+            var sent = await Capture.Send(() => SheetsTools.MoveViewport(12, 60.5, 560, "top_left"));
+
+            Assert.Equal("move_viewport", sent.Command);
+            var json = sent.Json();
+            Assert.Equal(12, json.Value<long>("viewport_id"));
+            Assert.Equal(60.5, json.Value<double>("x_mm"));
+            Assert.Equal(560, json.Value<double>("y_mm"));
+            Assert.Equal("top_left", json.Value<string>("anchor"));
+            Assert.False(json.Value<bool>("dry_run"));
         }
     }
 }

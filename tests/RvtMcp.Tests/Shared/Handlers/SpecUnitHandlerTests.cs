@@ -506,6 +506,13 @@ namespace RvtMcp.Plugin.Handlers {
   public static bool TryResolveCategory(Document d, string name, out Category cat, out string err) { cat = new Category(); err = null; return true; }
  }
 }
+namespace RvtMcp.Plugin.Handlers {
+ // The number format has its own tests (DrawingEditHandlerTests).
+ internal static class ScheduleFieldFormat {
+  internal static string Apply(Autodesk.Revit.DB.ScheduleField field, Newtonsoft.Json.Linq.JToken value) => "not in this seam";
+  internal static object Read(Autodesk.Revit.DB.ScheduleField field) => null;
+ }
+}
 public static class Probe {
  public static string Run(string scenario) {
   var flags = BindingFlags.NonPublic | BindingFlags.Static;

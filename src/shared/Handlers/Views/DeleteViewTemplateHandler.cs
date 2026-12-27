@@ -84,7 +84,7 @@ namespace RvtMcp.Plugin.Handlers
 
             if (!dryRun && wouldDelete)
             {
-                using (var tx = new Transaction(doc, "RvtMcp: delete view template"))
+                using (var tx = new Transaction(doc, "Abduljalil MCP: delete view template"))
                 {
                     tx.Start();
                     try

@@ -161,7 +161,7 @@ namespace RvtMcp.Plugin.Handlers
             var results = new List<object>();
             var duplicatedTypes = new Dictionary<long, HostObjAttributes>();
 
-            using (var tx = new Transaction(doc, "RvtMcp: assign material"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: assign material"))
             {
                 tx.Start();
                 try

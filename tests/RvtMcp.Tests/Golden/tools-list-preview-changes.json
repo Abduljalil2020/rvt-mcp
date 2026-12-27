@@ -1,6 +1,6 @@
 {
   "generated_by": "ToolsListSnapshotTests",
-  "tool_count": 267,
+  "tool_count": 271,
   "tools": [
     {
       "name": "revit_accept_bake_suggestion",
@@ -846,7 +846,7 @@
     },
     {
       "name": "revit_capture_view_image",
-      "description_hash": "sha256:b0528aa3c8124550566d3c72afad4c6d84e2036de3524ad9df8829040502ace1",
+      "description_hash": "sha256:aa06a39c528d82020a5d380854e51b1a3c5b7663fa21f3323c0090cc76b0bc36",
       "inputSchema": {
         "properties": {
           "hide_markers_outside_crop": {
@@ -1297,7 +1297,7 @@
     },
     {
       "name": "revit_create_callout_view",
-      "description_hash": "sha256:93ee2d0aa652d86855307d84e45fe17f477536b229e38e0a93a67d27f6f8c360",
+      "description_hash": "sha256:55d29ecf5a42df39b95ebc8c79bd9fb8cfa1c58ce4454337b04478e2eb85de39",
       "inputSchema": {
         "properties": {
           "maxX": {
@@ -3196,7 +3196,7 @@
     },
     {
       "name": "revit_delete_skill",
-      "description_hash": "sha256:07889cf33715060924f839f47bcc8d69b79be73b4a69cca0769f2825a106b959",
+      "description_hash": "sha256:d0062a80b8aa1d815acc3ebf62b184fd68c6a63fe15db795273e6b3083364abc",
       "inputSchema": {
         "properties": {
           "name": {
@@ -3450,6 +3450,38 @@
         "required": [
           "newSheetNumber"
         ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "revit_duplicate_view",
+      "description_hash": "sha256:af0b21c275ed1f10cb82b87b10186bd46311942bdc7946e912e6de82f4dd0750",
+      "inputSchema": {
+        "properties": {
+          "mode": {
+            "description": "",
+            "type": "String"
+          },
+          "new_name": {
+            "description": "",
+            "type": "String"
+          },
+          "view_id": {
+            "description": "",
+            "type": "Nullable`1"
+          },
+          "view_name": {
+            "description": "",
+            "type": "String"
+          }
+        },
+        "required": [],
         "type": "object"
       },
       "annotations": {
@@ -6502,6 +6534,72 @@
       }
     },
     {
+      "name": "revit_move_tags",
+      "description_hash": "sha256:1fee77dde2e9a2a5e008f481077bd0096752989249ab9cd1f4a221d464795c81",
+      "inputSchema": {
+        "properties": {
+          "dryRun": {
+            "description": "",
+            "type": "Boolean"
+          },
+          "moves": {
+            "description": "JSON array, one object per tag: tag_id with dx_mm/dy_mm (model mm along the view's right and up) or x_mm/y_mm/z_mm (model position), and optionally leader (true/false), elbow and leader_end ({\"x_mm\",\"y_mm\",\"z_mm\"}). Example: [{\"tag_id\":123,\"dx_mm\":600,\"dy_mm\":300,\"leader\":true}].",
+            "type": "String"
+          }
+        },
+        "required": [
+          "moves"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "revit_move_viewport",
+      "description_hash": "sha256:04f4302e9afa971d72d5885f5a83cab6aa7cd925715039451d4d47090471a2bf",
+      "inputSchema": {
+        "properties": {
+          "anchor": {
+            "description": "",
+            "type": "String"
+          },
+          "dryRun": {
+            "description": "",
+            "type": "Boolean"
+          },
+          "viewportId": {
+            "description": "",
+            "type": "Int64"
+          },
+          "xMm": {
+            "description": "",
+            "type": "Double"
+          },
+          "yMm": {
+            "description": "",
+            "type": "Double"
+          }
+        },
+        "required": [
+          "viewportId",
+          "xMm",
+          "yMm"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
       "name": "revit_open_model",
       "description_hash": "sha256:947d8f59c1978795cc932c624adf451404cecf6f30e81de546aa60e66b588ef7",
       "inputSchema": {
@@ -7399,7 +7497,7 @@
     },
     {
       "name": "revit_save_document",
-      "description_hash": "sha256:980e6e54c1a3c201ec5af8c75fdf6f29294712713dc27f1e9c980acdc480276a",
+      "description_hash": "sha256:3696d38e7550d28b76e89396b0ba5743535696f04d20c75bfb52abc7b0a6d927",
       "inputSchema": {
         "properties": {
           "allow_format_upgrade": {
@@ -7407,7 +7505,7 @@
             "type": "Boolean"
           },
           "save_as_path": {
-            "description": "First save only: absolute local .rvt path the user gave, for an unsaved document or an opened .rte template. Omit for a normal save.",
+            "description": "Save As: absolute local path of a new .rvt that the user gave. Omit for a normal save.",
             "type": "String"
           },
           "timeout_seconds": {
@@ -7469,7 +7567,7 @@
     },
     {
       "name": "revit_save_skill",
-      "description_hash": "sha256:abcc6fe3ba9cf403fc40cedef6359123598e6208c0e919734a61067979445472",
+      "description_hash": "sha256:e4298ce85e35f769c9bcd0c809c44a600c07fe1afc9a83ac22cfb742df474043",
       "inputSchema": {
         "properties": {
           "content": {
@@ -7754,6 +7852,44 @@
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "revit_set_grid_bubble_elbow",
+      "description_hash": "sha256:c4bcb8187c80d95e42d7a6f6f3a70c9a55007b97fdc2edbde8766ccde315dac6",
+      "inputSchema": {
+        "properties": {
+          "end": {
+            "description": "",
+            "type": "String"
+          },
+          "gridId": {
+            "description": "",
+            "type": "Nullable`1"
+          },
+          "gridName": {
+            "description": "",
+            "type": "String"
+          },
+          "offsetMm": {
+            "description": "",
+            "type": "Double"
+          },
+          "viewId": {
+            "description": "",
+            "type": "Nullable`1"
+          }
+        },
+        "required": [
+          "offsetMm"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": false
       }
@@ -9005,11 +9141,11 @@
     },
     {
       "name": "revit_update_schedule_field",
-      "description_hash": "sha256:b3de807f602a620b671c10d439b2278bdf273740c9f3df6c8115fa823c8ac732",
+      "description_hash": "sha256:47585fcabf478825deb32b9708bdfc2b23361568fe85fee63696658781a0911e",
       "inputSchema": {
         "properties": {
           "changes": {
-            "description": "JSON object of changes, e.g. {\"hidden\":true}.",
+            "description": "JSON object of changes, e.g. {\"hidden\":true}. Number format: {\"format\":{\"unit\":\"cubicMeters\",\"decimals\":2,\"symbol\":\"none\",\"suppressTrailingZeros\":false,\"digitGrouping\":true}}; give only the parts to change, accuracy instead of decimals for a rounding step, or {\"useDefault\":true} for project units.",
             "type": "String"
           },
           "fieldRef": {

@@ -92,14 +92,15 @@ namespace RvtMcp.Plugin
             DebugLog("OnStartup: Dispatcher + EventHandler + ExternalEvent OK");
 
             var otherMcps = McpAddinDiscovery.FindOtherMcpAddins(AuthToken.RevitVersion, DebugLog);
-            if (Config.AutoStartTransportOrDefault && otherMcps.Count == 0)
+            // Beside another MCP add-in, start only when the user has turned MCP on here before.
+            if (Config.AutoStartTransport ?? (Config.AutoStartTransportOrDefault && otherMcps.Count == 0))
             {
                 try { CreateAndStartTransport(); DebugLog("OnStartup: Transport OK"); }
                 catch (Exception ex) { DebugLog("OnStartup: MCP remains OFF: " + ex.Message); }
             }
             else
             {
-                DebugLog(otherMcps.Count > 0 ? "OnStartup: MCP remains OFF because another third-party MCP add-in is installed" : "OnStartup: Transport stopped by startup preference");
+                DebugLog(Config.AutoStartTransport == null && otherMcps.Count > 0 ? "OnStartup: MCP remains OFF because another third-party MCP add-in is installed" : "OnStartup: Transport stopped by startup preference");
             }
 
             _ribbonApplication = application;

@@ -487,5 +487,12 @@ public static class Probe {
  }
  private static TableCellCombinedParameterData Seg(ElementId id) { var s = TableCellCombinedParameterData.Create(); s.ParamId = id; return s; }
 }
+namespace RvtMcp.Plugin.Handlers {
+ // The number format has its own tests (DrawingEditHandlerTests).
+ internal static class ScheduleFieldFormat {
+  internal static string Apply(Autodesk.Revit.DB.ScheduleField field, Newtonsoft.Json.Linq.JToken value) => "not in this seam";
+  internal static object Read(Autodesk.Revit.DB.ScheduleField field) => null;
+ }
+}
 """;
 }

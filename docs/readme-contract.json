@@ -1,6 +1,6 @@
 {
   "contractVersion": "BW-DOC-001",
-  "repo": "rvt-mcp",
+  "repo": "abduljalil-mcp",
   "profile": "mcp-gateway",
   "appName": "Revit",
   "maxLines": 250,
@@ -34,7 +34,6 @@
     "Safety and Permissions",
     "Documentation",
     "Feedback",
-    "The bimwright Family",
     "License"
   ],
   "optionalHeadings": [
@@ -46,16 +45,10 @@
     "README.zh-CN.md",
     "README.ja.md"
   ],
-  "familyRepos": [
-    "rvt-mcp",
-    "dwg-mcp",
-    "nwd-mcp",
-    "ipt-mcp",
-    "bim-wiki"
-  ],
-  "expectedTotalTools": 267,
-  "expectedStandardAllTools": 266,
-  "expectedDefaultTools": 68,
+  "familyRepos": [],
+  "expectedTotalTools": 271,
+  "expectedStandardAllTools": 270,
+  "expectedDefaultTools": 69,
   "expectedReadOnlyAllTools": 107,
   "serverCsproj": "src/server/RvtMcp.Server.csproj",
   "serverJson": "server.json",

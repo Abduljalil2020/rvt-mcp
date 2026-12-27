@@ -1390,7 +1390,7 @@
       "calls": [
         {
           "command": "create_shared_parameter",
-          "params": "{\"name\":\"probe\",\"dataTypeId\":\"probe\",\"groupName\":\"RvtMcp\",\"guid\":\"\",\"sharedParameterFilePath\":\"\",\"createFileIfMissing\":true,\"description\":\"\",\"visible\":true,\"userModifiable\":true,\"hideWhenNoValue\":false}",
+          "params": "{\"name\":\"probe\",\"dataTypeId\":\"probe\",\"groupName\":\"AbduljalilMcp\",\"guid\":\"\",\"sharedParameterFilePath\":\"\",\"createFileIfMissing\":true,\"description\":\"\",\"visible\":true,\"userModifiable\":true,\"hideWhenNoValue\":false}",
           "timeout": null
         }
       ],
@@ -1400,7 +1400,7 @@
       "calls": [
         {
           "command": "create_shared_parameter",
-          "params": "{\"name\":\"probe\",\"dataTypeId\":\"probe\",\"groupName\":\"RvtMcp\",\"guid\":\"\",\"sharedParameterFilePath\":\"\",\"createFileIfMissing\":true,\"description\":\"\",\"visible\":true,\"userModifiable\":true,\"hideWhenNoValue\":false}",
+          "params": "{\"name\":\"probe\",\"dataTypeId\":\"probe\",\"groupName\":\"AbduljalilMcp\",\"guid\":\"\",\"sharedParameterFilePath\":\"\",\"createFileIfMissing\":true,\"description\":\"\",\"visible\":true,\"userModifiable\":true,\"hideWhenNoValue\":false}",
           "timeout": null
         }
       ],
@@ -1841,6 +1841,28 @@
         {
           "command": "duplicate_sheet",
           "params": "{\"source_sheet_id\":null,\"source_sheet_number\":\"\",\"new_sheet_number\":\"probe\",\"new_sheet_name\":\"\",\"duplicate_view_option\":\"with_detailing\",\"include_schedules\":true,\"include_revisions\":true,\"reuse_views_when_allowed\":true}",
+          "timeout": null
+        }
+      ],
+      "result": "Error: golden probe failure"
+    }
+  },
+  "revit_duplicate_view": {
+    "success": {
+      "calls": [
+        {
+          "command": "duplicate_view",
+          "params": "{\"view_id\":null,\"view_name\":null,\"mode\":\"duplicate\",\"new_name\":null}",
+          "timeout": null
+        }
+      ],
+      "result": "{\r\n  \"golden_probe\": true,\r\n  \"items\": [\r\n    1,\r\n    2\r\n  ]\r\n}"
+    },
+    "failure": {
+      "calls": [
+        {
+          "command": "duplicate_view",
+          "params": "{\"view_id\":null,\"view_name\":null,\"mode\":\"duplicate\",\"new_name\":null}",
           "timeout": null
         }
       ],
@@ -3827,6 +3849,50 @@
       "result": "Error: golden probe failure"
     }
   },
+  "revit_move_tags": {
+    "success": {
+      "calls": [
+        {
+          "command": "move_tags",
+          "params": "{\"moves\":[{\"tag_id\":1,\"dx_mm\":100}],\"dry_run\":false}",
+          "timeout": null
+        }
+      ],
+      "result": "{\r\n  \"golden_probe\": true,\r\n  \"items\": [\r\n    1,\r\n    2\r\n  ]\r\n}"
+    },
+    "failure": {
+      "calls": [
+        {
+          "command": "move_tags",
+          "params": "{\"moves\":[{\"tag_id\":1,\"dx_mm\":100}],\"dry_run\":false}",
+          "timeout": null
+        }
+      ],
+      "result": "Error: golden probe failure"
+    }
+  },
+  "revit_move_viewport": {
+    "success": {
+      "calls": [
+        {
+          "command": "move_viewport",
+          "params": "{\"viewport_id\":1,\"x_mm\":1.0,\"y_mm\":1.0,\"anchor\":\"center\",\"dry_run\":false}",
+          "timeout": null
+        }
+      ],
+      "result": "{\r\n  \"golden_probe\": true,\r\n  \"items\": [\r\n    1,\r\n    2\r\n  ]\r\n}"
+    },
+    "failure": {
+      "calls": [
+        {
+          "command": "move_viewport",
+          "params": "{\"viewport_id\":1,\"x_mm\":1.0,\"y_mm\":1.0,\"anchor\":\"center\",\"dry_run\":false}",
+          "timeout": null
+        }
+      ],
+      "result": "Error: golden probe failure"
+    }
+  },
   "revit_open_model": {
     "success": {
       "calls": [
@@ -4437,6 +4503,28 @@
         {
           "command": "set_filter_overrides",
           "params": "{\"filter_id\":1,\"view_id\":null,\"projection_line_color\":null,\"surface_foreground_color\":null,\"cut_line_color\":null,\"transparency\":null,\"halftone\":null,\"projection_line_weight\":null}",
+          "timeout": null
+        }
+      ],
+      "result": "Error: golden probe failure"
+    }
+  },
+  "revit_set_grid_bubble_elbow": {
+    "success": {
+      "calls": [
+        {
+          "command": "set_grid_bubble_elbow",
+          "params": "{\"grid_id\":null,\"grid_name\":\"\",\"view_id\":null,\"end\":\"visible\",\"offset_mm\":1.0}",
+          "timeout": null
+        }
+      ],
+      "result": "{\r\n  \"golden_probe\": true,\r\n  \"items\": [\r\n    1,\r\n    2\r\n  ]\r\n}"
+    },
+    "failure": {
+      "calls": [
+        {
+          "command": "set_grid_bubble_elbow",
+          "params": "{\"grid_id\":null,\"grid_name\":\"\",\"view_id\":null,\"end\":\"visible\",\"offset_mm\":1.0}",
           "timeout": null
         }
       ],

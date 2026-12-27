@@ -134,7 +134,7 @@ namespace RvtMcp.Plugin.Handlers
 
             if (!dryRun && emptyTags.Count > 0)
             {
-                using (var tx = new Transaction(doc, "RvtMcp: wipe empty tags"))
+                using (var tx = new Transaction(doc, "Abduljalil MCP: wipe empty tags"))
                 {
                     tx.Start();
                     try

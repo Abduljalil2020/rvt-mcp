@@ -54,8 +54,8 @@ foreach ($s in $shells) {
     $tfm = $s.Tfm
     $pluginDir = Join-Path $RepoRoot ("src\plugin-r{0}" -f $year)
     $binDir = Join-Path $pluginDir ("bin\{0}\{1}" -f $Config, $tfm)
-    $pluginDll = Join-Path $binDir 'RvtMcp.Plugin.dll'
-    $addinFile = Join-Path $pluginDir ("RvtMcp.R{0}.addin" -f $year)
+    $pluginDll = Join-Path $binDir 'AbduljalilMcp.Plugin.dll'
+    $addinFile = Join-Path $pluginDir ("AbduljalilMcp.R{0}.addin" -f $year)
 
     if (-not (Test-Path $pluginDll)) {
         Write-Warning "R$year not staged — missing $pluginDll (build first with: dotnet build $pluginDir -c $Config)"
@@ -71,10 +71,10 @@ foreach ($s in $shells) {
     $destDir = Join-Path $stageRoot ("R{0}" -f $year)
     New-Item -ItemType Directory -Path $destDir -Force | Out-Null
 
-    # Runtime deps that ship alongside RvtMcp.Plugin.dll.
+    # Runtime deps that ship alongside AbduljalilMcp.Plugin.dll.
     # Glob matches the Deploy target in src/plugin-r*/*.csproj — keep in sync.
     $patterns = @(
-        'RvtMcp.*.dll',
+        'AbduljalilMcp.*.dll',
         'Newtonsoft.Json.dll',
         'Microsoft.Data.Sqlite.dll',
         'SQLitePCLRaw*.dll',
@@ -103,7 +103,7 @@ foreach ($s in $shells) {
 
     # Revit add-ins are not launched by dotnet.exe, so native assets under
     # runtimes/win-x64/native are not always resolved by the host. Keep a
-    # root copy beside RvtMcp.Plugin.dll for Microsoft.Data.Sqlite.
+    # root copy beside AbduljalilMcp.Plugin.dll for Microsoft.Data.Sqlite.
     Copy-Item -Path $nativeSqlite -Destination $destDir -Force
 
     # Addin manifest at plugin root.

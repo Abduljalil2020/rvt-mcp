@@ -34,13 +34,13 @@ namespace RvtMcp.Plugin.Documents
 
         public static string DefaultPath => Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "Bimwright", "rvt-mcp", "documents", "backup-limits.json");
+            "Abduljalil", "abduljalil-mcp", "documents", "backup-limits.json");
 
         public BackupLimitRegistry(string path = null)
         {
             _path = Path.GetFullPath(path ?? DefaultPath);
             using (var sha = SHA256.Create())
-                _mutexName = "Local\\RvtMcp.BackupLimits." + BitConverter.ToString(
+                _mutexName = "Local\\AbduljalilMcp.BackupLimits." + BitConverter.ToString(
                     sha.ComputeHash(Encoding.UTF8.GetBytes(_path.ToUpperInvariant()))).Replace("-", "");
         }
 

@@ -201,7 +201,7 @@ namespace RvtMcp.Tests
         [Fact]
         public async Task Optional_only_tool_with_misnamed_keys_runs_and_names_the_intended_parameters()
         {
-            // rvt-mcp#21 symptom shape: defaults are used, but the response now says which keys were ignored.
+            // abduljalil-mcp#21 symptom shape: defaults are used, but the response now says which keys were ignored.
             await using var h = await Harness.StartAsync();
             var r = await h.CallAsync("revit_get_model_warnings_summary", "{\"MaxExamplesPerType\":1,\"IncludeExamples\":false}");
             Assert.False(r.IsError);

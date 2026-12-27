@@ -2,31 +2,31 @@
 <#
 .SYNOPSIS
   Remove RvtMcp from this machine: Revit add-ins, server, discovery files,
-  spill cache and the rvt-mcp entry in every MCP client that has one.
-  Personal data under %LOCALAPPDATA%\Bimwright\rvt-mcp is kept unless -Purge.
-  A leftover legacy %LOCALAPPDATA%\RvtMcp folder gets the same treatment.
+  spill cache and the abduljalil-mcp entry in every MCP client that has one.
+  Personal data under %LOCALAPPDATA%\Abduljalil\abduljalil-mcp is kept unless -Purge.
+  A leftover legacy %LOCALAPPDATA%\AbduljalilMcp folder gets the same treatment.
 
 .DESCRIPTION
   Runs this sweep:
     1. RvtMcp add-ins for every Revit year 2022-2027, including other manifests
-       that carry RvtMcp's AddInId such as Bimwright-era copies (delegates to
+       that carry RvtMcp's AddInId such as Abduljalil-era copies (delegates to
        install.ps1 -Uninstall).
     2. Legacy .NET global tool RvtMcp.Server, if present.
-    3. The 'rvt-mcp' entry in each MCP client that has one (every supported
+    3. The 'abduljalil-mcp' entry in each MCP client that has one (every supported
        client, Claude Desktop included; delegates to install.ps1 -Uninstall
        -Client all); other entries stay as they are. An entry that cannot be
        removed is reported (exit 40).
     4. Server copies, discovery files (revit-YYYY.json and revit-YYYY-PID.json)
        and the spill cache in
-       %LOCALAPPDATA%\Bimwright\rvt-mcp\ (and a leftover legacy
-       %LOCALAPPDATA%\RvtMcp\, if one still exists). A server copy that an MCP
+       %LOCALAPPDATA%\Abduljalil\abduljalil-mcp\ (and a leftover legacy
+       %LOCALAPPDATA%\AbduljalilMcp\, if one still exists). A server copy that an MCP
        client is still running is kept whole and reported; close that client
        and run again. Everything else - settings, locales\, ToolBaker
        data (bake.db + sidecars, baked\), firm-profiles\, shared-parameters.txt,
-       the .migrated-from-bimwright and .migrated-from-rvtmcp-v2 markers, logs,
+       the .migrated-from-abduljalil and .migrated-from-rvtmcp-v2 markers, logs,
        journals, captures and anything unrecognized - is kept. -Purge deletes
        the whole folder; -Purge -KeepLogs keeps logs. The shared
-       %LOCALAPPDATA%\Bimwright\ parent and other bimwright product folders are
+       %LOCALAPPDATA%\Abduljalil\ parent and other abduljalil product folders are
        never removed.
     5. The setup\ folder and the Installed apps entry of the Windows Setup
        (.exe), only when every step above is complete, so that an incomplete
@@ -46,7 +46,7 @@
   nothing.
 
 .PARAMETER ResultPath
-  Write the result as JSON (schema bimwright.install/v1) to this file, outside
+  Write the result as JSON (schema abduljalil.install/v1) to this file, outside
   the setup folder.
 
 .PARAMETER KeepLogs
@@ -55,8 +55,8 @@
   - any loose `*.log` / `*.jsonl` files at the root of the product folder
 
 .PARAMETER Purge
-  Delete the whole %LOCALAPPDATA%\Bimwright\rvt-mcp\ tree during step 4 (and a
-  leftover %LOCALAPPDATA%\RvtMcp\ tree), including settings, locales\,
+  Delete the whole %LOCALAPPDATA%\Abduljalil\abduljalil-mcp\ tree during step 4 (and a
+  leftover %LOCALAPPDATA%\AbduljalilMcp\ tree), including settings, locales\,
   ToolBaker data (bake.db + sidecars, baked\), firm-profiles\,
   shared-parameters.txt, migration markers, journals, captures and logs.
   Combine with -KeepLogs to still keep logs.
@@ -82,7 +82,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'install-contract.ps1')
-$script:bwResult = New-BwInstallResult 'rvt-mcp' 'uninstall-all'
+$script:bwResult = New-BwInstallResult 'abduljalil-mcp' 'uninstall-all'
 trap { Complete-BwInstallFailure $_ $ResultPath }
 Assert-BwResultPathOutside $PSScriptRoot
 
@@ -94,7 +94,7 @@ $script:failed  = @()
 # A running server's exe cannot be deleted. Probe it first so a copy that an
 # MCP client still runs is kept whole instead of half-deleted.
 function Remove-ServerCopy([string]$Dir) {
-    foreach ($name in 'rvt-mcp.exe', 'RvtMcp.Server.exe') {
+    foreach ($name in 'abduljalil-mcp.exe', 'RvtMcp.Server.exe') {
         $exe = Join-Path $Dir $name
         if (Test-Path -LiteralPath $exe) {
             try { Remove-Item -LiteralPath $exe -Force -ErrorAction Stop } catch { return $false }
@@ -136,7 +136,7 @@ function Confirm-Sweep {
 }
 
 # Steps 1 and 3: install.ps1 -Uninstall removes the add-ins and, with -Client
-# all, the rvt-mcp entry from every client that has one. Its result file
+# all, the abduljalil-mcp entry from every client that has one. Its result file
 # carries the per-plug-in and per-client outcome into this script's result.
 function Invoke-Step1-Plugin {
     $installScript = Join-Path $PSScriptRoot 'install.ps1'
@@ -233,13 +233,13 @@ function Invoke-Step4-Discovery {
         }
     }
     if ($inUse.Count) {
-        Write-Warning ("[step4] server copies still used by an MCP client were kept: {0}. Close MCP clients that use rvt-mcp, then run again." -f ($inUse -join ', '))
+        Write-Warning ("[step4] server copies still used by an MCP client were kept: {0}. Close MCP clients that use abduljalil-mcp, then run again." -f ($inUse -join ', '))
         $script:failed += 'step4-discovery'
         $script:serverInUse += $inUse
     }
 
     # The Windows Setup's folder is not user data and is left to Remove-WindowsSetup.
-    $windowsSetup = Join-Path $env:LOCALAPPDATA 'Bimwright\rvt-mcp\setup'
+    $windowsSetup = Join-Path $env:LOCALAPPDATA 'Abduljalil\abduljalil-mcp\setup'
     $holdsWindowsSetup = $Root -eq (Split-Path -Parent $windowsSetup) -and (Test-Path -LiteralPath $windowsSetup)
     if ($Purge -and -not $KeepLogs -and $inUse.Count -eq 0 -and -not $holdsWindowsSetup) {
         if ($PSCmdlet.ShouldProcess($Root, 'Remove-Item -Recurse')) {
@@ -353,23 +353,23 @@ function Remove-WindowsSetup {
 }
 
 # --- Main ---
-$step4Plan = 'Step4: %LOCALAPPDATA%\Bimwright\rvt-mcp\ server copies (kept while an MCP client still runs them), discovery files (revit-YYYY.json and revit-YYYY-PID.json) and spill cache (settings, translations, ToolBaker data, logs and captures are kept); a leftover %LOCALAPPDATA%\RvtMcp\ gets the same sweep'
+$step4Plan = 'Step4: %LOCALAPPDATA%\Abduljalil\abduljalil-mcp\ server copies (kept while an MCP client still runs them), discovery files (revit-YYYY.json and revit-YYYY-PID.json) and spill cache (settings, translations, ToolBaker data, logs and captures are kept); a leftover %LOCALAPPDATA%\AbduljalilMcp\ gets the same sweep'
 if ($Purge) {
-    $step4Plan = 'Step4 (-Purge): PERMANENTLY delete %LOCALAPPDATA%\Bimwright\rvt-mcp\ (and a leftover %LOCALAPPDATA%\RvtMcp\) including settings, translations, ToolBaker data, firm profiles, shared parameters, captures and logs; the Bimwright parent and sibling products are never touched'
+    $step4Plan = 'Step4 (-Purge): PERMANENTLY delete %LOCALAPPDATA%\Abduljalil\abduljalil-mcp\ (and a leftover %LOCALAPPDATA%\AbduljalilMcp\) including settings, translations, ToolBaker data, firm profiles, shared parameters, captures and logs; the Abduljalil parent and sibling products are never touched'
     if ($KeepLogs) { $step4Plan += ' (logs kept)' }
 }
 $planned = @(
     'Step1: RvtMcp add-ins for Revit 2022-2027, including legacy manifests with the same AddInId (via install.ps1 -Uninstall)'
     'Step2: global tool RvtMcp.Server, if present'
-    'Step3: the rvt-mcp entry in every MCP client that has one (via install.ps1 -Uninstall -Client all); other entries are kept'
+    'Step3: the abduljalil-mcp entry in every MCP client that has one (via install.ps1 -Uninstall -Client all); other entries are kept'
     $step4Plan
     if (-not $KeepWindowsSetup) { 'Last: the setup\ folder and Installed apps entry of the Windows Setup (.exe), if present, once everything above is removed' }
 )
 
 $script:serverInUse = @()
 $script:dataKept = @()
-$dataRoot = Join-Path $env:LOCALAPPDATA 'Bimwright\rvt-mcp'
-$serverExe = Join-Path $dataRoot 'server\current\rvt-mcp.exe'
+$dataRoot = Join-Path $env:LOCALAPPDATA 'Abduljalil\abduljalil-mcp'
+$serverExe = Join-Path $dataRoot 'server\current\abduljalil-mcp.exe'
 $serverExistedBefore = Test-Path -LiteralPath $serverExe
 Set-BwResultField 'mcp_entry' ([ordered]@{ command = $serverExe; args = @() })
 # Without -Yes the sweep runs as -WhatIf, so the result file carries the plan
@@ -389,9 +389,9 @@ if ($hostRunning) {
 try {
     Invoke-Step1-Plugin
     Invoke-Step2-DotnetTool
-    Invoke-Step4-Discovery -Root (Join-Path $env:LOCALAPPDATA 'Bimwright\rvt-mcp')
-    # A leftover pre-rename %LOCALAPPDATA%\RvtMcp\ gets the same Keep/Purge sweep.
-    Invoke-Step4-Discovery -Root (Join-Path $env:LOCALAPPDATA 'RvtMcp')
+    Invoke-Step4-Discovery -Root (Join-Path $env:LOCALAPPDATA 'Abduljalil\abduljalil-mcp')
+    # A leftover pre-rename %LOCALAPPDATA%\AbduljalilMcp\ gets the same Keep/Purge sweep.
+    Invoke-Step4-Discovery -Root (Join-Path $env:LOCALAPPDATA 'AbduljalilMcp')
     if (-not $KeepWindowsSetup) { Remove-WindowsSetup -Root $dataRoot }
 } catch {
     if ((Get-BwErrorOutcome $_.Exception) -eq 'host_running') { throw }
@@ -416,10 +416,10 @@ Set-BwResultField 'server' ([ordered]@{ path = $serverExe
 Set-BwResultField 'data' ([ordered]@{ root = $dataRoot
     action = $(if (-not $Purge) { 'kept' } elseif ($script:dataKept.Count -or $script:failed.Count) { 'partially_purged' } else { 'purged' })
     remaining = @($script:dataKept) })
-if ($script:serverInUse.Count) { Add-BwNextStep 'RESTART_CLIENT' 'Close the MCP clients that still run rvt-mcp, then run uninstall-all.ps1 again.' }
-if (-not $WhatIfPreference) { Add-BwNextStep 'RESTART_HOST' 'Restart Revit so it stops loading rvt-mcp.' }
+if ($script:serverInUse.Count) { Add-BwNextStep 'RESTART_CLIENT' 'Close the MCP clients that still run abduljalil-mcp, then run uninstall-all.ps1 again.' }
+if (-not $WhatIfPreference) { Add-BwNextStep 'RESTART_HOST' 'Restart Revit so it stops loading abduljalil-mcp.' }
 if ($planOnly) {
-    Add-BwResultItem 'errors' ([ordered]@{ code = 'CONFIRMATION_REQUIRED'; message = 'Run uninstall-all.ps1 with -Yes to remove rvt-mcp; nothing was removed. The planned actions are listed in this result.' })
+    Add-BwResultItem 'errors' ([ordered]@{ code = 'CONFIRMATION_REQUIRED'; message = 'Run uninstall-all.ps1 with -Yes to remove abduljalil-mcp; nothing was removed. The planned actions are listed in this result.' })
     Complete-BwInstall 'invalid_arguments' $ResultPath
 }
 Complete-BwInstall $(if ($script:failed.Count -gt 0) { 'partial' } else { 'ok' }) $ResultPath

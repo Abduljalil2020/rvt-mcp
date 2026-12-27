@@ -183,11 +183,11 @@ foreach ($langFile in $contract.requiredLanguages) {
         Add-Violation 'DOC-I18N-01' $langFile "Heading count ($($headings.Count)) does not match README.md ($enHeadingCount)"
     }
 
-    # DOC-FAM-01 (all 5 family repos present)
+    # DOC-FAM-01 (every family repo listed in the contract)
     foreach ($fam in $contract.familyRepos) {
-        $expectedUrl = "https://github.com/bimwright/$fam"
+        $expectedUrl = "https://github.com/abduljalil2020/$fam"
         if ($rawText -notlike "*$expectedUrl*") {
-            Add-Violation 'DOC-FAM-01' $langFile "Missing bimwright family link: $expectedUrl"
+            Add-Violation 'DOC-FAM-01' $langFile "Missing abduljalil family link: $expectedUrl"
         }
     }
 }

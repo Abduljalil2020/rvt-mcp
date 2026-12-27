@@ -261,7 +261,7 @@ namespace RvtMcp.Plugin.Handlers
             }
 
             // 4. Executing changes using a safe two-pass rename strategy (handles swaps cleanly)
-            using (var tx = new Transaction(doc, "RvtMcp: renumber sheets"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: renumber sheets"))
             {
                 tx.Start();
                 try

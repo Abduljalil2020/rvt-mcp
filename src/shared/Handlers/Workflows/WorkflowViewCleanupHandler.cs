@@ -143,7 +143,7 @@ namespace RvtMcp.Plugin.Handlers
                     WorkflowSupport.Rollback("Transaction", false, dryRun ? "Dry-run; no transaction opened." : "No delete candidates selected.")));
             }
 
-            using (var tx = new Transaction(doc, "RvtMcp: workflow view cleanup"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: workflow view cleanup"))
             {
                 tx.Start();
                 try

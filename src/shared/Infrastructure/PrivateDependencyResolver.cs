@@ -17,7 +17,7 @@ namespace RvtMcp.Plugin
     /// </summary>
     internal static class PrivateDependencyResolver
     {
-        // Roslyn and Microsoft.Data.Sqlite net48 runtime dependency set shipped beside RvtMcp.Plugin.dll.
+        // Roslyn and Microsoft.Data.Sqlite net48 runtime dependency set shipped beside AbduljalilMcp.Plugin.dll.
         private static readonly HashSet<string> Names = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "System.Buffers", "System.Collections.Immutable", "System.Memory", "System.Numerics.Vectors",

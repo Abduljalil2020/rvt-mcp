@@ -128,7 +128,7 @@ namespace RvtMcp.Plugin.Views.Toast
         private bool ResolveDarkTheme() => PreferenceValues.ResolveToastDark(_toastTheme);
 
         /// <summary>
-        /// Card title naming this instance (e.g. "rvt-mcp 2027"). Read when each
+        /// Card title naming this instance (e.g. "Abduljalil MCP 2027"). Read when each
         /// card is created, so a late or changed value applies to the next card.
         /// </summary>
         public void SetInstanceIdentity(string identity)
@@ -145,7 +145,7 @@ namespace RvtMcp.Plugin.Views.Toast
             _agentName = string.IsNullOrWhiteSpace(agent) ? null : agent;
         }
 
-        /// <summary>"rvt-mcp 2027 · Claude"; null leaves the card's own product-name fallback.</summary>
+        /// <summary>"Abduljalil MCP 2027 · Claude"; null leaves the card's own product-name fallback.</summary>
         private string IdentityTitle()
         {
             var identity = _instanceIdentity;

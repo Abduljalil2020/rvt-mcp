@@ -133,7 +133,7 @@ namespace RvtMcp.Plugin.Handlers
             var createdTagIds = new List<long>();
             var itemsList = new List<object>();
 
-            using (var tx = new Transaction(doc, "RvtMcp: Tag All Areas"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: Tag All Areas"))
             {
                 tx.Start();
                 try

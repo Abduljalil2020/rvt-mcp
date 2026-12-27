@@ -247,7 +247,7 @@ namespace RvtMcp.Plugin.Handlers
                 }
             }
 
-            var baseName = string.IsNullOrWhiteSpace(requestedBase) ? "RvtMcp Workflow" : requestedBase.Trim();
+            var baseName = string.IsNullOrWhiteSpace(requestedBase) ? "Abduljalil MCP Workflow" : requestedBase.Trim();
             var candidate = baseName;
             var index = 1;
             while (existing.Contains(candidate))

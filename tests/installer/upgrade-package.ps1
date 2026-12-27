@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 # Upgrade a sandboxed installation from a real release package to a new one:
 # real payloads, the real installer control flow and the real server smoke
-# check (rvt-mcp.exe --help). Profile env vars (USERPROFILE, APPDATA,
+# check (abduljalil-mcp.exe --help). Profile env vars (USERPROFILE, APPDATA,
 # LOCALAPPDATA) are redirected to a sandbox under $Sandbox\profile for the whole
 # run, so a function that ignores its fixture path cannot reach real user data.
 [CmdletBinding(SupportsShouldProcess=$true)]
@@ -55,7 +55,7 @@ $oldManifest=Get-Content (Join-Path $OldPackage 'manifest.json') -Raw | ConvertF
 Assert-SetupManifest -Root $OldPackage -Manifest $oldManifest
 # Seed the pre-migration layout, including a retained version and the current
 # server used by recent releases. All files are inside the sandbox profile.
-$oldRoot=if ($OldLayout -eq 'Legacy') { Join-Path $sandboxLocalAppData 'RvtMcp' } else { Join-Path $sandboxLocalAppData 'Bimwright/rvt-mcp' }
+$oldRoot=if ($OldLayout -eq 'Legacy') { Join-Path $sandboxLocalAppData 'AbduljalilMcp' } else { Join-Path $sandboxLocalAppData 'Abduljalil/abduljalil-mcp' }
 $oldServerFolder=if ($OldLayout -eq 'Legacy') { 'rvt/server' } else { 'server' }
 $oldServer=Join-Path $oldRoot "$oldServerFolder/$($oldManifest.version)"
 New-Item -ItemType Directory -Path (Split-Path -Parent $oldServer) | Out-Null
@@ -76,24 +76,24 @@ $dataHashes=@(Get-ChildItem -LiteralPath $oldRoot -File -Recurse | Where-Object 
 })
 $clientConfig=Join-Path $sandboxUserProfile '.cursor/mcp.json'
 New-Item -ItemType Directory -Path (Split-Path -Parent $clientConfig) | Out-Null
-@{mcpServers=@{'rvt-mcp'=@{command=(Join-Path $oldServer 'rvt-mcp.exe');args=@('--read-only','--toolsets','query');env=@{BIMWRIGHT_TARGET='2024'}};other=@{command='other.exe'}}} |
+@{mcpServers=@{'abduljalil-mcp'=@{command=(Join-Path $oldServer 'abduljalil-mcp.exe');args=@('--read-only','--toolsets','query');env=@{ABDULJALIL_TARGET='2024'}};other=@{command='other.exe'}}} |
     ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $clientConfig
 $clientHash=(Get-FileHash -LiteralPath $clientConfig).Hash
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 foreach ($year in 2022..2027) {
     $root=Get-AddinsRoot $year
-    [IO.Compression.ZipFile]::ExtractToDirectory([IO.Path]::GetFullPath((Join-Path $OldPackage "plugins/RvtMcp.Plugin.R$($year-2000).zip")), [IO.Path]::GetFullPath("$root/RvtMcp"))
-    Move-Item -LiteralPath "$root/RvtMcp/RvtMcp.R$($year-2000).addin" -Destination $root
+    [IO.Compression.ZipFile]::ExtractToDirectory([IO.Path]::GetFullPath((Join-Path $OldPackage "plugins/RvtMcp.Plugin.R$($year-2000).zip")), [IO.Path]::GetFullPath("$root/AbduljalilMcp"))
+    Move-Item -LiteralPath "$root/AbduljalilMcp/AbduljalilMcp.R$($year-2000).addin" -Destination $root
 }
-$oldServerHash=(Get-FileHash (Join-Path $oldServer 'rvt-mcp.exe')).Hash
+$oldServerHash=(Get-FileHash (Join-Path $oldServer 'abduljalil-mcp.exe')).Hash
 
 $SourceDir=$NewPackage; $pluginSourceDir=Join-Path $NewPackage 'plugins'; $serverSourceDir=Join-Path $NewPackage 'server'
 $manifest=Get-Content (Join-Path $NewPackage 'manifest.json') -Raw | ConvertFrom-Json
 $setupVersion=[string]$manifest.version
-$newRoot=Join-Path $sandboxLocalAppData 'Bimwright\rvt-mcp'
+$newRoot=Join-Path $sandboxLocalAppData 'Abduljalil\abduljalil-mcp'
 $ServerInstallRoot=Join-Path $newRoot 'server\current'
 $Years=@(2022..2027); $Client='cursor'; $Uninstall=$false; $WireClient=$null; $Inspect=$false; $ResultPath=$null
-$script:bwResult=New-BwInstallResult 'rvt-mcp' 'install'
+$script:bwResult=New-BwInstallResult 'abduljalil-mcp' 'install'
 & $main
 
 $pluginResults=@()
@@ -104,22 +104,22 @@ foreach ($year in $Years) {
     $files=@(Get-ChildItem $reference -File -Recurse)
     foreach ($file in $files) {
         $relative=$file.FullName.Substring($reference.Length+1)
-        $target=if ($relative.EndsWith('.addin')) { Join-Path $root $relative } else { Join-Path "$root/RvtMcp" $relative }
+        $target=if ($relative.EndsWith('.addin')) { Join-Path $root $relative } else { Join-Path "$root/AbduljalilMcp" $relative }
         if ((Get-FileHash -LiteralPath $target).Hash -ne (Get-FileHash -LiteralPath $file.FullName).Hash) { throw "Installed payload differs: $target" }
     }
     $pluginResults += @{year=$year;filesVerified=$files.Count;passed=$true}
 }
-$relocatedServer=Join-Path $newRoot "server/$($oldManifest.version)/rvt-mcp.exe"
+$relocatedServer=Join-Path $newRoot "server/$($oldManifest.version)/abduljalil-mcp.exe"
 if ((Get-FileHash -LiteralPath $relocatedServer).Hash -ne $oldServerHash) { throw 'Legacy server version changed' }
 if ($OldLayout -eq 'Legacy' -and (Test-Path -LiteralPath $oldRoot)) { throw 'Old product root survived relocation' }
 foreach ($file in $dataHashes) {
     if ((Get-FileHash -LiteralPath (Join-Path $newRoot $file.path)).Hash -ne $file.sha256) { throw "Personal data changed: $($file.path)" }
 }
-if ((Get-FileHash (Join-Path $ServerInstallRoot 'rvt-mcp.exe')).Hash -ne (Get-FileHash (Join-Path $NewPackage 'server/rvt-mcp.exe')).Hash) { throw 'New server mismatch' }
+if ((Get-FileHash (Join-Path $ServerInstallRoot 'abduljalil-mcp.exe')).Hash -ne (Get-FileHash (Join-Path $NewPackage 'server/abduljalil-mcp.exe')).Hash) { throw 'New server mismatch' }
 $client=Get-Content -LiteralPath $clientConfig -Raw | ConvertFrom-Json
-$entry=$client.mcpServers.'rvt-mcp'
-if ([IO.Path]::GetFullPath($entry.command) -ne [IO.Path]::GetFullPath((Join-Path $ServerInstallRoot 'rvt-mcp.exe'))) { throw 'Client was not repointed to current server' }
-if (($entry.args -join ',') -ne '--read-only,--toolsets,query' -or $entry.env.BIMWRIGHT_TARGET -ne '2024') { throw 'Client args/env changed' }
+$entry=$client.mcpServers.'abduljalil-mcp'
+if ([IO.Path]::GetFullPath($entry.command) -ne [IO.Path]::GetFullPath((Join-Path $ServerInstallRoot 'abduljalil-mcp.exe'))) { throw 'Client was not repointed to current server' }
+if (($entry.args -join ',') -ne '--read-only,--toolsets,query' -or $entry.env.ABDULJALIL_TARGET -ne '2024') { throw 'Client args/env changed' }
 if ($client.mcpServers.other.command -ne 'other.exe') { throw 'Unrelated client entry changed' }
 if ((Get-FileHash -LiteralPath "$clientConfig.bak").Hash -ne $clientHash) { throw 'Client config backup differs' }
 $report=[ordered]@{testedAtUtc=(Get-Date).ToUniversalTime().ToString('o');fromVersion=$oldManifest.version;toVersion=$manifest.version;

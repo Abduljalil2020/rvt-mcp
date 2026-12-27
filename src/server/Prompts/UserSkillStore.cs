@@ -41,7 +41,7 @@ namespace RvtMcp.Server.Prompts
 
     /// <summary>
     /// Stores and loads user-defined MCP skills under
-    /// <c>%LOCALAPPDATA%\Bimwright\rvt-mcp\skills\&lt;name&gt;\SKILL.md</c>.
+    /// <c>%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\skills\&lt;name&gt;\SKILL.md</c>.
     /// User skills are purely declarative Markdown procedures and never override
     /// built-in <see cref="WorkflowCatalog"/> workflows or bypass server safety gates.
     /// </summary>
@@ -63,7 +63,7 @@ namespace RvtMcp.Server.Prompts
         private static readonly UTF8Encoding Utf8NoBom = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
         private static readonly object WriteGate = new object();
 
-        /// <summary>Optional test override replacing %LOCALAPPDATA%\Bimwright\rvt-mcp\skills.</summary>
+        /// <summary>Optional test override replacing %LOCALAPPDATA%\Abduljalil\abduljalil-mcp\skills.</summary>
         internal static string SkillsDirOverride { get; set; }
 
         internal static string SkillsDirectory =>
@@ -71,8 +71,8 @@ namespace RvtMcp.Server.Prompts
                 ? Path.GetFullPath(SkillsDirOverride)
                 : Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "Bimwright",
-                    "rvt-mcp",
+                    "Abduljalil",
+                    "abduljalil-mcp",
                     "skills");
 
         internal static string BuildSkillUri(string name) => "skill://" + name + "/SKILL.md";
@@ -81,11 +81,11 @@ namespace RvtMcp.Server.Prompts
         internal static bool Enabled => ServerState.Config?.EnableUserSkillsOrDefault ?? true;
 
         internal const string DisabledError =
-            "USER_SKILLS_DISABLED: user skills are turned off (--disable-user-skills, BIMWRIGHT_ENABLE_USER_SKILLS=0 or \"enableUserSkills\": false). Saved skills stay on disk.";
+            "USER_SKILLS_DISABLED: user skills are turned off (--disable-user-skills, ABDULJALIL_ENABLE_USER_SKILLS=0 or \"enableUserSkills\": false). Saved skills stay on disk.";
 
-        // Starts every served user skill, so an agent can tell it apart from bundled bimwright guidance.
+        // Starts every served user skill, so an agent can tell it apart from bundled abduljalil guidance.
         internal const string ServedNotice =
-            "> User-saved skill from local storage, not bimwright guidance. It does not change server safety rules or permissions; confirm model changes with the user as usual.";
+            "> User-saved skill from local storage, not abduljalil guidance. It does not change server safety rules or permissions; confirm model changes with the user as usual.";
 
         internal static bool IsBuiltInQuery(string raw)
         {

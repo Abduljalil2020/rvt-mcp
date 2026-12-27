@@ -20,7 +20,8 @@ New-Item -ItemType Directory -Path $testRoot | Out-Null
 $results = New-Object System.Collections.Generic.List[object]
 $savedEnv = @{}
 foreach ($name in 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'TEMP', 'TMP', 'ProgramData', 'CODEX_HOME', 'PATH') { $savedEnv[$name] = [Environment]::GetEnvironmentVariable($name) }
-$appId = 'Bimwright.rvt-mcp.Test.' + [guid]::NewGuid().ToString('N')
+# Inno Setup hashes the registry key name of a long AppId, so keep this one short.
+$appId = 'Abduljalil.abduljalil-mcp.Test.' + [guid]::NewGuid().ToString('N').Substring(0, 16)
 $installedApps = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\${appId}_is1"
 $year = $Product.PackedYears[0]
 
@@ -58,8 +59,8 @@ function New-Case {
     # Windows PowerShell finds LocalApplicationData under USERPROFILE. Without this folder it gets an empty path and
     # writes its module cache (Microsoft\Windows\PowerShell\) into the current folder, which is the repository.
     foreach ($dir in "$env:USERPROFILE\AppData\Local", $env:APPDATA, $env:LOCALAPPDATA, $env:TEMP, $env:ProgramData) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
-    $script:root = Join-Path $env:LOCALAPPDATA 'Bimwright\rvt-mcp'
-    $script:serverExe = Join-Path $script:root 'server\current\rvt-mcp.exe'
+    $script:root = Join-Path $env:LOCALAPPDATA 'Abduljalil\abduljalil-mcp'
+    $script:serverExe = Join-Path $script:root 'server\current\abduljalil-mcp.exe'
     $script:setupDir = Join-Path $script:root 'setup'
     $script:cursor = Join-Path $env:USERPROFILE '.cursor\mcp.json'
     $script:cline = Join-Path $env:APPDATA 'Code\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json'
@@ -107,18 +108,18 @@ function Get-Listed($Section, [string]$Key = 'text') { for ($i = 0; $i -lt [int]
 # Something that keeps a removal from finishing, until Stop-Blocker.
 function Start-Blocker([string]$Kind) {
     switch ($Kind) {
-        'add-in' { return [IO.File]::Open((Join-Path (Get-ProductPluginPath $year) 'RvtMcp.Plugin.dll'), 'Open', 'Read', 'None') }
+        'add-in' { return [IO.File]::Open((Join-Path (Get-ProductPluginPath $year) 'AbduljalilMcp.Plugin.dll'), 'Open', 'Read', 'None') }
         'data' {
             Write-Text (Join-Path $script:root 'bake.db') 'x'
             return [IO.File]::Open((Join-Path $script:root 'bake.db'), 'Open', 'Read', 'None')
         }
         'old server' {
-            $exe = Join-Path $env:LOCALAPPDATA 'RvtMcp\rvt\server\current\rvt-mcp.exe'
+            $exe = Join-Path $env:LOCALAPPDATA 'AbduljalilMcp\rvt\server\current\abduljalil-mcp.exe'
             New-Item -ItemType Directory -Path (Split-Path -Parent $exe) -Force | Out-Null
             Copy-Item -LiteralPath $stub -Destination $exe
             return Start-Process -FilePath $exe -ArgumentList 'wait' -WindowStyle Hidden -PassThru
         }
-        'AI app config' { Write-Text $script:cursor '{ "mcpServers": { "rvt-mcp": '; return $null }
+        'AI app config' { Write-Text $script:cursor '{ "mcpServers": { "abduljalil-mcp": '; return $null }
     }
 }
 function Stop-Blocker($Blocker) {
@@ -145,11 +146,11 @@ try {
     $script:payload = Join-Path $testRoot 'payload'
     New-ProductSetup $script:payload $stub
     $build = & $shell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $productRepo 'scripts/package-windows-setup.ps1') -Stage $script:payload -OutputDir (Join-Path $testRoot 'out') -AppId $appId 2>&1 | Out-String
-    $script:setupExe = Join-Path $testRoot 'out\RvtMcp.Setup-v99.0.0-win-x64.exe'
+    $script:setupExe = Join-Path $testRoot 'out\AbduljalilMcp.Setup-v99.0.0-win-x64.exe'
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $script:setupExe)) { throw "The Windows Setup did not build:`n$build" }
 
     Test 'IC-GUI-01 The package script writes a checksum sidecar for the .exe' {
-        $expected = (Get-FileHash -LiteralPath $script:setupExe -Algorithm SHA256).Hash.ToLowerInvariant() + '  RvtMcp.Setup-v99.0.0-win-x64.exe'
+        $expected = (Get-FileHash -LiteralPath $script:setupExe -Algorithm SHA256).Hash.ToLowerInvariant() + '  AbduljalilMcp.Setup-v99.0.0-win-x64.exe'
         Assert ([IO.File]::ReadAllText($script:setupExe + '.sha256') -ceq $expected) 'Wrong .sha256 content'
     }
     Test 'IC-GUI-01 The package script refuses a stage that differs from its manifest' {
@@ -170,12 +171,12 @@ try {
         $cursorBefore = [IO.File]::ReadAllText($script:cursor)
         Install-Exe
         Assert ((Get-FileHash -LiteralPath $script:serverExe).Hash -eq (Get-FileHash -LiteralPath $stub).Hash) 'The server is not the packaged one'
-        Assert (Test-Path -LiteralPath (Join-Path (Get-ProductPluginPath $year) 'RvtMcp.Plugin.dll')) 'Add-in not installed'
+        Assert (Test-Path -LiteralPath (Join-Path (Get-ProductPluginPath $year) 'AbduljalilMcp.Plugin.dll')) 'Add-in not installed'
         Assert ([IO.File]::ReadAllText($script:cursor) -ceq $cursorBefore) 'An AI app changed without /CLIENTS'
         $entry = Get-ItemProperty -LiteralPath $installedApps
         Assert ($entry.DisplayVersion -eq '99.0.0' -and $entry.InstallLocation.TrimEnd('\') -eq $script:setupDir) "Installed apps entry: $($entry.DisplayVersion) $($entry.InstallLocation)"
         $names = @(Get-ChildItem -LiteralPath $script:setupDir | ForEach-Object { $_.Name })
-        $expected = 'install-contract.ps1', 'install.ps1', 'rvt-mcp.ico', 'setup-bridge.ps1', 'unins000.dat', 'unins000.exe', 'uninstall-all.ps1'
+        $expected = 'install-contract.ps1', 'install.ps1', 'abduljalil-mcp.ico', 'setup-bridge.ps1', 'unins000.dat', 'unins000.exe', 'uninstall-all.ps1'
         Assert (-not (Compare-Object $expected $names)) "setup\ holds: $($names -join ',')"
         Assert (-not (Get-ChildItem -LiteralPath $env:TEMP -Directory -Filter 'is-*')) 'Setup left its extracted files in TEMP'
     }
@@ -183,8 +184,8 @@ try {
         New-Case
         Install-Exe @('/CLIENTS=cursor')
         $config = [IO.File]::ReadAllText($script:cursor) | ConvertFrom-Json
-        Assert ($config.mcpServers.'rvt-mcp'.command -eq $script:serverExe -and $config.mcpServers.other.command -eq 'keep') 'Cursor config is wrong'
-        Assert ([IO.File]::ReadAllText($script:cline) -notmatch 'rvt-mcp') 'Cline changed without being named'
+        Assert ($config.mcpServers.'abduljalil-mcp'.command -eq $script:serverExe -and $config.mcpServers.other.command -eq 'keep') 'Cursor config is wrong'
+        Assert ([IO.File]::ReadAllText($script:cline) -notmatch 'abduljalil-mcp') 'Cline changed without being named'
     }
     Test 'IC-GUI-04 An AI app that cannot be connected stops Setup before any change' {
         New-Case
@@ -204,22 +205,22 @@ try {
     Test 'IC-GUI-04 IC-YRS-02 /YEARS leaves another Revit version as it is, and the plan says so' {
         New-Case
         Add-ProductManagedYear $Product.ExtraManagedYear
-        $kept = Join-Path (Get-ProductPluginPath $Product.ExtraManagedYear) 'RvtMcp.Plugin.dll'
+        $kept = Join-Path (Get-ProductPluginPath $Product.ExtraManagedYear) 'AbduljalilMcp.Plugin.dll'
         $before = (Get-FileHash -LiteralPath $kept).Hash
         $plan = Invoke-Bridge 'Preview' @('-Years', "$year")
         Assert ((@(Get-Listed $plan.years 'action') -join ',') -eq 'installed,unchanged') "Plan: $(@(Get-Listed $plan.years 'action') -join ',')"
         $notes = @(Get-Listed $plan.warnings)
         Assert ($notes.Count -eq 1 -and $notes[0] -match "$($Product.ExtraManagedYear)") "Warnings: $($notes -join ' | ')"
         Install-Exe
-        Assert (Test-Path -LiteralPath (Join-Path (Get-ProductPluginPath $year) 'RvtMcp.Plugin.dll')) 'Chosen version not installed'
+        Assert (Test-Path -LiteralPath (Join-Path (Get-ProductPluginPath $year) 'AbduljalilMcp.Plugin.dll')) 'Chosen version not installed'
         Assert ((Get-FileHash -LiteralPath $kept).Hash -eq $before) 'The other version changed'
     }
     Test 'IC-GUI-04 IC-LAY-03 The plan names an old data folder that would stop the install' {
         New-Case
-        Write-Text (Join-Path $env:LOCALAPPDATA 'RvtMcp\a.txt') 'x'
+        Write-Text (Join-Path $env:LOCALAPPDATA 'AbduljalilMcp\a.txt') 'x'
         Write-Text (Join-Path $script:root 'b.txt') 'x'
         $notes = @(Get-Listed (Invoke-Bridge 'Preview' @('-Years', "$year")).warnings)
-        Assert ($notes.Count -eq 1 -and $notes[0] -match 'RvtMcp' -and $notes[0] -match 'before you click Install') "Both folders exist: $($notes -join ' | ')"
+        Assert ($notes.Count -eq 1 -and $notes[0] -match 'AbduljalilMcp' -and $notes[0] -match 'before you click Install') "Both folders exist: $($notes -join ' | ')"
         New-Case
         $server = Start-Blocker 'old server'
         try { $notes = @(Get-Listed (Invoke-Bridge 'Preview' @('-Years', "$year")).warnings) } finally { Stop-Blocker $server }
@@ -227,9 +228,9 @@ try {
     }
     Test 'IC-GUI-03 An old entry can be ticked only when Setup can update it' {
         New-Case
-        $old = (Join-Path $script:root 'server\2.4.0\rvt-mcp.exe').Replace('\', '\\')
-        Write-Text $script:cursor ('{ "mcpServers": { "rvt-mcp": { "command": "' + $old + '" } } }')
-        Write-Text (Join-Path $env:CODEX_HOME 'config.toml') ("[mcp_servers.rvt-mcp]`ncommand = `"$old`"`n")
+        $old = (Join-Path $script:root 'server\2.4.0\abduljalil-mcp.exe').Replace('\', '\\')
+        Write-Text $script:cursor ('{ "mcpServers": { "abduljalil-mcp": { "command": "' + $old + '" } } }')
+        Write-Text (Join-Path $env:CODEX_HOME 'config.toml') ("[mcp_servers.abduljalil-mcp]`ncommand = `"$old`"`n")
         $apps = (Invoke-Bridge 'Inspect').clients
         $states = @{}
         for ($i = 0; $i -lt [int]$apps.count; $i++) { $states[$apps["id$i"]] = $apps["state$i"] + '|' + $apps["reason$i"] }
@@ -248,12 +249,12 @@ try {
     }
     Test 'IC-GUI-03 IC-CLI-05 Claude Desktop with an old entry is sent to its extension, not to the app list' {
         New-Case
-        $old = (Join-Path $script:root 'server\2.4.0\rvt-mcp.exe').Replace('\', '\\')
-        Write-Text (Join-Path $env:APPDATA 'Claude\claude_desktop_config.json') ('{ "mcpServers": { "rvt-mcp": { "command": "' + $old + '" } } }')
-        $steps = @(Get-Listed (Invoke-Bridge 'Install' @('-Years', "$year")).steps | Where-Object { $_ -match 'older rvt-mcp' })
+        $old = (Join-Path $script:root 'server\2.4.0\abduljalil-mcp.exe').Replace('\', '\\')
+        Write-Text (Join-Path $env:APPDATA 'Claude\claude_desktop_config.json') ('{ "mcpServers": { "abduljalil-mcp": { "command": "' + $old + '" } } }')
+        $steps = @(Get-Listed (Invoke-Bridge 'Install' @('-Years', "$year")).steps | Where-Object { $_ -match 'older abduljalil-mcp' })
         Assert ($steps.Count -eq 1 -and $steps[0] -match 'Claude Desktop' -and $steps[0] -match 'extension' -and $steps[0] -notmatch 'tick') "Steps: $($steps -join ' | ')"
-        Write-Text $script:cursor ('{ "mcpServers": { "rvt-mcp": { "command": "' + $old + '" } } }')
-        $steps = @(Get-Listed (Invoke-Bridge 'Install' @('-Years', "$year")).steps | Where-Object { $_ -match 'older rvt-mcp' })
+        Write-Text $script:cursor ('{ "mcpServers": { "abduljalil-mcp": { "command": "' + $old + '" } } }')
+        $steps = @(Get-Listed (Invoke-Bridge 'Install' @('-Years', "$year")).steps | Where-Object { $_ -match 'older abduljalil-mcp' })
         Assert ($steps.Count -eq 2 -and $steps[0] -match 'Cursor' -and $steps[0] -match 'tick' -and $steps[0] -notmatch 'Claude Desktop') "Steps: $($steps -join ' | ')"
     }
     Test 'IC-GUI-04 IC-HST-01 A running Revit stops Setup and leaves no Installed apps entry' {
@@ -263,7 +264,7 @@ try {
             $code = Invoke-Exe $script:setupExe @("/YEARS=$year", '/CLIENTS=cursor')
             Assert ($code -ne 0) 'Setup reported success'
             Assert (-not (Test-Path -LiteralPath $script:root) -and -not (Test-Path -LiteralPath $installedApps)) 'Setup changed something'
-            Assert ([IO.File]::ReadAllText($script:cursor) -notmatch 'rvt-mcp') 'Cursor was connected'
+            Assert ([IO.File]::ReadAllText($script:cursor) -notmatch 'abduljalil-mcp') 'Cursor was connected'
         } finally { Stop-Started $revit }
     }
     Test 'IC-GUI-05 IC-UNI-04 Running Setup again updates in place and keeps user data and the client entry' {
@@ -296,7 +297,7 @@ try {
         Assert (-not (Test-Path -LiteralPath $installedApps)) "Installed apps entry left.`n$(Get-LogTail)"
         Assert (-not (Test-Path -LiteralPath $script:serverExe) -and -not (Test-Path -LiteralPath (Get-ProductPluginPath $year)) -and -not (Test-Path -LiteralPath $script:setupDir)) 'Product files left'
         $config = [IO.File]::ReadAllText($script:cursor) | ConvertFrom-Json
-        Assert (-not $config.mcpServers.'rvt-mcp' -and $config.mcpServers.other.command -eq 'keep') 'Client entry left, or another entry lost'
+        Assert (-not $config.mcpServers.'abduljalil-mcp' -and $config.mcpServers.other.command -eq 'keep') 'Client entry left, or another entry lost'
         Assert ([IO.File]::ReadAllText($data) -eq 'keep me') 'User data removed'
     }
     Test 'IC-GUI-06 /PURGE removes the whole product folder and leaves sibling products alone' {

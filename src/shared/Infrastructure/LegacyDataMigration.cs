@@ -27,9 +27,9 @@ namespace RvtMcp.Plugin
         public static void MigrateOnce(string localAppDataPath = null)
         {
             var local = localAppDataPath ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            var family = Path.Combine(local, "Bimwright");
-            var current = Path.Combine(family, "rvt-mcp");
-            var old = Path.Combine(local, "RvtMcp");
+            var family = Path.Combine(local, "Abduljalil");
+            var current = Path.Combine(family, "abduljalil-mcp");
+            var old = Path.Combine(local, "AbduljalilMcp");
             bool oldExists = Directory.Exists(old);
             // A sibling product or a lone shared bake.db does not prove this is legacy RVT data.
             bool familyHasRvt = File.Exists(Path.Combine(family, "rvtmcp.config.json"))
@@ -39,7 +39,7 @@ namespace RvtMcp.Plugin
             string key;
             using (var hash = SHA256.Create())
                 key = BitConverter.ToString(hash.ComputeHash(Encoding.UTF8.GetBytes(Path.GetFullPath(current).ToUpperInvariant()))).Replace("-", "");
-            using (var gate = new Mutex(false, @"Local\RvtMcp.Migration." + key))
+            using (var gate = new Mutex(false, @"Local\AbduljalilMcp.Migration." + key))
             {
                 bool acquired = false;
                 try
@@ -48,7 +48,7 @@ namespace RvtMcp.Plugin
                     catch (AbandonedMutexException) { acquired = true; }
                     if (!acquired) throw new IOException("Data migration is in use by another process.");
                     if (oldExists) CopyRoot(old, current, ".migrated-from-rvtmcp-v2", false);
-                    if (familyHasRvt) CopyRoot(family, current, ".migrated-from-bimwright-v2", true);
+                    if (familyHasRvt) CopyRoot(family, current, ".migrated-from-abduljalil-v2", true);
                 }
                 finally { if (acquired) gate.ReleaseMutex(); }
             }

@@ -22,7 +22,7 @@ namespace RvtMcp.Plugin.Commands
                 {
                     var notice = new TaskDialog(Localization.L.T("mcp.coexistence.title"))
                     {
-                        MainInstruction = Localization.L.T("mcp.coexistence.notice", ("count", otherMcps.Count + 1)),
+                        MainInstruction = Localization.L.NativeDialog(Localization.L.T("mcp.coexistence.notice", ("count", otherMcps.Count + 1))),
                         MainIcon = TaskDialogIcon.TaskDialogIconWarning,
                         CommonButtons = TaskDialogCommonButtons.Ok
                     };

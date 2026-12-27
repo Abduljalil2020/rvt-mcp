@@ -107,7 +107,7 @@ namespace RvtMcp.Plugin.Handlers
             var resultsList = new List<object>();
 
             // 2. Perform the assignment inside a transaction
-            using (var tx = new Transaction(doc, "RvtMcp: apply view template"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: apply view template"))
             {
                 tx.Start();
                 try

@@ -1,4 +1,4 @@
-﻿# rvt-mcp
+﻿# abduljalil-mcp
 
 Open-source (Apache-2.0) MCP gateway that lets Claude Code (and any MCP-capable client) drive Autodesk Revit 2022–2027.
 
@@ -12,9 +12,9 @@ MCP client (Claude Code / Cursor / Cline / …) → stdio → C# MCP Server (.NE
 
 Two processes:
 - **RvtMcp.Server.exe** — MCP Server, runs as separate process, stdio transport (ModelContextProtocol NuGet)
-- **RvtMcp.Plugin.dll** — Revit addin, loads inside Revit.exe, TCP listener (Revit 2022–2024) or Named Pipe (Revit 2025–2027) + ExternalEvent marshalling. Each Revit version gets its own shell DLL compiled from the same `src/shared/` source glob.
+- **AbduljalilMcp.Plugin.dll** — Revit addin, loads inside Revit.exe, TCP listener (Revit 2022–2024) or Named Pipe (Revit 2025–2027) + ExternalEvent marshalling. Each Revit version gets its own shell DLL compiled from the same `src/shared/` source glob.
 
-Communication: newline-delimited JSON (NDJSON). Discovery files written per Revit instance in `%LOCALAPPDATA%\Bimwright\rvt-mcp\`:
+Communication: newline-delimited JSON (NDJSON). Discovery files written per Revit instance in `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\`:
 - `revit-<year>-<pid>.json` — per-instance descriptor (schema 3) for every instance, plus the legacy `revit-<year>.json` for older servers
 - `revit-2022.json` / `revit-2023.json` / `revit-2024.json` — legacy per-year files: TCP transport (port OS-assigned) + auth token + PID
 - `revit-2025.json` / `revit-2026.json` / `revit-2027.json` — legacy per-year files: Named Pipe transport + auth token + PID
@@ -94,7 +94,7 @@ src/
 ```bash
 # Build everything (Server + all 6 plugin shells).
 # Revit MUST be closed first — the build auto-deploys plugin DLLs into
-# %APPDATA%\Autodesk\Revit\Addins\20XX\RvtMcp\ which Revit would otherwise lock.
+# %APPDATA%\Autodesk\Revit\Addins\20XX\AbduljalilMcp\ which Revit would otherwise lock.
 dotnet build src/RvtMcp.sln -c Debug
 
 # If RvtMcp.Server.exe is locked by an active MCP client session,
@@ -104,7 +104,7 @@ dotnet build src/RvtMcp.sln -c Debug
 dotnet build src/plugin-r24/RvtMcp.Plugin.R24.csproj -c Release -p:RvtMcpSkipDeploy=true
 ```
 
-Each shell auto-deploys to `%APPDATA%\Autodesk\Revit\Addins\<year>\RvtMcp\` for its target year, plus a matching `RvtMcp.R<nn>.addin` manifest at the parent level.
+Each shell auto-deploys to `%APPDATA%\Autodesk\Revit\Addins\<year>\AbduljalilMcp\` for its target year, plus a matching `AbduljalilMcp.R<nn>.addin` manifest at the parent level.
 MCP Server runs from `src/server/bin/Debug/net10.0/RvtMcp.Server.exe`.
 
 ## Key Patterns
@@ -114,7 +114,7 @@ MCP Server runs from `src/server/bin/Debug/net10.0/RvtMcp.Server.exe`.
 - ConcurrentQueue<PendingRequest> with per-request TaskCompletionSource
 - ExternalEvent.Raise() marshals to Revit UI thread
 - One live command per ExternalEvent (re-Raise if the queue still has work); skip completed TCS (timeout/cancel)
-- Wire responses: agent-visible warning from 64 KiB, strong warning above 256 KiB; past the ~700 KiB enforcement budget (compact bytes; headroom below the 1 MiB delivered ceiling) reads reject with command-specific scope hints and completed mutations return compact `success=true` summaries. Eight approved bulk tools support `output=inline|file` to `%LOCALAPPDATA%\Bimwright\rvt-mcp\spill\`; `send_code` and oversized `run_baked_tool` output auto-spill. Spill files are local same-machine artifacts, kept 36h by default (`--spill-retention-hours`, `BIMWRIGHT_SPILL_RETENTION_HOURS`, `spillRetentionHours`; an invalid value uses 36). Age is the only reason to delete one: no file-count cap removes a file younger than the retention time.
+- Wire responses: agent-visible warning from 64 KiB, strong warning above 256 KiB; past the ~700 KiB enforcement budget (compact bytes; headroom below the 1 MiB delivered ceiling) reads reject with command-specific scope hints and completed mutations return compact `success=true` summaries. Eight approved bulk tools support `output=inline|file` to `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\spill\`; `send_code` and oversized `run_baked_tool` output auto-spill. Spill files are local same-machine artifacts, kept 36h by default (`--spill-retention-hours`, `ABDULJALIL_SPILL_RETENTION_HOURS`, `spillRetentionHours`; an invalid value uses 36). Age is the only reason to delete one: no file-count cap removes a file younger than the retention time.
 - Shutdown: cancel all pending TCS, stop transport, dispose ExternalEvent
 
 ### Commands

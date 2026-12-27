@@ -6,7 +6,7 @@ namespace RvtMcp.Plugin.Handlers
     public sealed class SaveDocumentHandler : IRevitCommand
     {
         public string Name => "save_document";
-        public string Description => "Save the active local document with its file-version and backup safety checks, or save an unsaved document or opened template to a new .rvt.";
+        public string Description => "Save the active local document with its file-version and backup safety checks, or save it to a new .rvt (Save As).";
         public string ParametersSchema => @"{""type"":""object"",""properties"":{""allow_format_upgrade"":{""type"":""boolean""},""save_as_path"":{""type"":""string""}}}";
 
         public CommandResult Execute(UIApplication app, string paramsJson)

@@ -1,11 +1,11 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-  Remove legacy Bimwright.Rvt v0.3.0-and-earlier plugin installation before upgrading to RvtMcp v0.4.0+.
+  Remove legacy Abduljalil.Rvt v0.3.0-and-earlier plugin installation before upgrading to RvtMcp v0.4.0+.
 
 .DESCRIPTION
-  Cleans up addin folders and manifests installed by the legacy `Bimwright` plugin layout.
-  Preserves user data (baked tools, journal, firm profiles, debug logs) in `%LOCALAPPDATA%\Bimwright\`
+  Cleans up addin folders and manifests installed by the legacy `Abduljalil` plugin layout.
+  Preserves user data (baked tools, journal, firm profiles, debug logs) in `%LOCALAPPDATA%\Abduljalil\`
   for migration on next launch of v0.4.0+.
 
   Run this BEFORE installing v0.4.0 to avoid Revit loading both legacy + new plugins simultaneously.
@@ -50,8 +50,8 @@ $skipped = @()
 foreach ($year in $Years) {
     $yearTwo = "{0:D2}" -f ($year - 2000)
     $addinsRoot = Join-Path $env:APPDATA ("Autodesk\Revit\Addins\{0}" -f $year)
-    $pluginDir = Join-Path $addinsRoot 'Bimwright'
-    $addinPath = Join-Path $addinsRoot "Bimwright.R$yearTwo.addin"
+    $pluginDir = Join-Path $addinsRoot 'Abduljalil'
+    $addinPath = Join-Path $addinsRoot "Abduljalil.R$yearTwo.addin"
 
     if (Test-Path $pluginDir) {
         if ($PSCmdlet.ShouldProcess($pluginDir, 'Remove legacy plugin folder')) {
@@ -73,7 +73,7 @@ foreach ($year in $Years) {
 }
 
 # Server install root (separate from per-Revit-year plugin folders)
-$legacyServerRoot = Join-Path $env:LOCALAPPDATA 'Bimwright\rvt\server'
+$legacyServerRoot = Join-Path $env:LOCALAPPDATA 'Abduljalil\rvt\server'
 if (Test-Path $legacyServerRoot) {
     if ($PSCmdlet.ShouldProcess($legacyServerRoot, 'Remove legacy server install root')) {
         Remove-Item $legacyServerRoot -Recurse -Force
@@ -84,14 +84,14 @@ if (Test-Path $legacyServerRoot) {
 # Legacy global .NET tool — try to uninstall (best-effort).
 try {
     $toolList = & dotnet tool list -g 2>&1
-    if ($LASTEXITCODE -eq 0 -and $toolList -match 'bimwright\.rvt\.server') {
-        if ($PSCmdlet.ShouldProcess('Bimwright.Rvt.Server', 'Uninstall legacy .NET global tool')) {
-            & dotnet tool uninstall -g Bimwright.Rvt.Server
-            if ($LASTEXITCODE -eq 0) { $removed += 'Bimwright.Rvt.Server (.NET tool)' }
+    if ($LASTEXITCODE -eq 0 -and $toolList -match 'abduljalil\.rvt\.server') {
+        if ($PSCmdlet.ShouldProcess('Abduljalil.Rvt.Server', 'Uninstall legacy .NET global tool')) {
+            & dotnet tool uninstall -g Abduljalil.Rvt.Server
+            if ($LASTEXITCODE -eq 0) { $removed += 'Abduljalil.Rvt.Server (.NET tool)' }
         }
     }
 } catch {
-    Write-Warning "Could not uninstall .NET global tool Bimwright.Rvt.Server: $($_.Exception.Message)"
+    Write-Warning "Could not uninstall .NET global tool Abduljalil.Rvt.Server: $($_.Exception.Message)"
 }
 
 Write-Host ""
@@ -102,7 +102,7 @@ if ($skipped.Count -gt 0) {
 }
 Write-Host ""
 Write-Host "PRESERVED user data (will migrate on next RvtMcp launch):"
-Write-Host "  %LOCALAPPDATA%\Bimwright\baked\        (custom baked tools)"
-Write-Host "  %LOCALAPPDATA%\Bimwright\journal\      (session history)"
-Write-Host "  %LOCALAPPDATA%\Bimwright\firm-profiles\ (firm settings)"
-Write-Host "  %LOCALAPPDATA%\Bimwright\*.log         (debug logs)"
+Write-Host "  %LOCALAPPDATA%\Abduljalil\baked\        (custom baked tools)"
+Write-Host "  %LOCALAPPDATA%\Abduljalil\journal\      (session history)"
+Write-Host "  %LOCALAPPDATA%\Abduljalil\firm-profiles\ (firm settings)"
+Write-Host "  %LOCALAPPDATA%\Abduljalil\*.log         (debug logs)"

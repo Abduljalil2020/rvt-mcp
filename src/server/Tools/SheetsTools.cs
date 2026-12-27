@@ -212,5 +212,9 @@ namespace RvtMcp.Server
                 viewport_ids = viewportIds,
                 dry_run = dryRun
             });
+
+        [McpServerTool(Name = "revit_move_viewport", ReadOnly = false, Destructive = true, Idempotent = true, OpenWorld = false), System.ComponentModel.Description("Replace one viewport's position on its sheet; restore it with Revit Undo. Puts the chosen anchor of the viewport's visible crop rectangle exactly at xMm, yMm in sheet paper millimetres (the frame of revit_get_viewport_geometry). anchor: center, top_left, top_right, bottom_left, bottom_right. dryRun=true returns the planned move only. To line viewports up with each other use revit_align_viewports. Example: viewportId=1234, xMm=60, yMm=560, anchor='top_left'. Call revit_survey_change_impact first and read back the result.")]
+        public static async Task<string> MoveViewport(long viewportId, double xMm, double yMm, string anchor = "center", bool dryRun = false)
+            => await ToolGateway.CallAsync("move_viewport", new { viewport_id = viewportId, x_mm = xMm, y_mm = yMm, anchor, dry_run = dryRun });
     }
 }

@@ -146,7 +146,7 @@ namespace RvtMcp.Plugin.Views
             BimwrightStyles.KeepSelectionHighlight(_grid);
             var batchChildRowStyle = new Style(typeof(DataGridRow), _grid.RowStyle);
             var batchChildTrigger = new DataTrigger { Binding = new Binding(nameof(McpCallEntry.IsBatchChild)), Value = true };
-            batchChildTrigger.Setters.Add(new Setter(Control.BackgroundProperty, FrozenBrush(0xF8, 0xFA, 0xFC)));
+            batchChildTrigger.Setters.Add(new Setter(Control.BackgroundProperty, FrozenBrush(0xFB, 0xFA, 0xF6)));
             batchChildRowStyle.Triggers.Add(batchChildTrigger);
             _grid.RowStyle = batchChildRowStyle;
             _grid.LoadingRow += OnLoadingRow;
@@ -161,8 +161,13 @@ namespace RvtMcp.Plugin.Views
                 if (viewer != null) HistoryChrome.Wheel(viewer, e, 0.5);
             };
             var headerStyle = new Style(typeof(DataGridColumnHeader));
-            headerStyle.Setters.Add(new Setter(Control.FontWeightProperty, FontWeights.Bold));
+            headerStyle.Setters.Add(new Setter(Control.FontWeightProperty, FontWeights.SemiBold));
             headerStyle.Setters.Add(new Setter(Control.HorizontalContentAlignmentProperty, HorizontalAlignment.Center));
+            headerStyle.Setters.Add(new Setter(Control.BackgroundProperty, FrozenBrush(0xF8, 0xF6, 0xF1)));
+            headerStyle.Setters.Add(new Setter(Control.ForegroundProperty, FrozenBrush(0x64, 0x74, 0x8B)));
+            headerStyle.Setters.Add(new Setter(Control.BorderBrushProperty, FrozenBrush(0xE5, 0xE0, 0xD5)));
+            headerStyle.Setters.Add(new Setter(Control.BorderThicknessProperty, new Thickness(0, 0, 0, 1)));
+            headerStyle.Setters.Add(new Setter(Control.PaddingProperty, new Thickness(4, 6, 4, 6)));
             _grid.ColumnHeaderStyle = headerStyle;
 
             var centerCell = new Style(typeof(TextBlock));
@@ -240,7 +245,7 @@ namespace RvtMcp.Plugin.Views
             _grid.Columns.Add(_colStatus);
 
             // Same inset and 5:6 split as FailureIssuesView, so the grid and detail match the Issues tab.
-            var body = new Grid { Margin = new Thickness(8, 0, 8, 0) };
+            var body = new Grid { Margin = new Thickness(12, 0, 12, 8) };
             body.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(5, GridUnitType.Star), MinWidth = 360 });
             body.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(6, GridUnitType.Star), MinWidth = 420 });
             _activityGroup = new GroupBox { Margin = new Thickness(0, 0, 4, 4), Padding = new Thickness(8), Content = _grid };
@@ -253,8 +258,8 @@ namespace RvtMcp.Plugin.Views
                     return;
                 HistoryChrome.Wheel(detailScroll, e, 0.26);
             };
-            var sectionHeader = FrozenBrush(0xF6, 0xF8, 0xFA);
-            var sectionRule = FrozenBrush(0xD0, 0xD7, 0xDE);
+            var sectionHeader = FrozenBrush(0xFA, 0xF8, 0xF4);
+            var sectionRule = FrozenBrush(0xDD, 0xD7, 0xCA);
             var sectionLabel = FrozenBrush(0x1E, 0x29, 0x3B);
             var sectionMetaBrush = FrozenBrush(0x64, 0x74, 0x8B);
             CollapsibleSection SectionCard(TextBlock label, Button copy, UIElement sectionBody, Thickness margin, Brush accentBrush)
@@ -313,13 +318,13 @@ namespace RvtMcp.Plugin.Views
                 stack.Children.Add(header);
                 stack.Children.Add(content);
 
-                // Bold top + left colored accent with clean rounded top-left corner inside a crisp neutral frame.
+                // One coloured bar on the leading edge inside a neutral rounded frame.
                 var accentFrame = new Border
                 {
                     Background = Brushes.White,
                     BorderBrush = accentBrush,
-                    BorderThickness = new Thickness(3, 2.5, 0, 0),
-                    CornerRadius = new CornerRadius(5, 4, 0, 4),
+                    BorderThickness = new Thickness(4, 0, 0, 0),
+                    CornerRadius = new CornerRadius(8),
                     SnapsToDevicePixels = true,
                     ClipToBounds = true,
                     Child = stack
@@ -329,8 +334,8 @@ namespace RvtMcp.Plugin.Views
                 {
                     Background = Brushes.White,
                     BorderBrush = sectionRule,
-                    BorderThickness = new Thickness(0, 0, 1, 1),
-                    CornerRadius = new CornerRadius(5, 4, 4, 4),
+                    BorderThickness = new Thickness(0, 1, 1, 1),
+                    CornerRadius = new CornerRadius(8),
                     SnapsToDevicePixels = true,
                     ClipToBounds = true,
                     Margin = margin,
@@ -391,7 +396,7 @@ namespace RvtMcp.Plugin.Views
             {
                 FontSize = 10.5,
                 FontWeight = FontWeights.SemiBold,
-                Foreground = FrozenBrush(0x00, 0x5A, 0x9E),
+                Foreground = FrozenBrush(0x0A, 0x5F, 0x5E),
                 VerticalAlignment = VerticalAlignment.Center
             };
             _serverBadge = new Border
@@ -445,7 +450,7 @@ namespace RvtMcp.Plugin.Views
             whatBody.Children.Add(_warningLabel);
             _whatSection = new TextBlock();
             _copyWhat = CreateCopyButton(() => _whatText);
-            _whatCardSection = SectionCard(_whatSection, _copyWhat, whatBody, new Thickness(0, 0, 0, 10), FrozenBrush(0x00, 0x78, 0xD4));
+            _whatCardSection = SectionCard(_whatSection, _copyWhat, whatBody, new Thickness(0, 0, 0, 10), FrozenBrush(0x0E, 0x7C, 0x7B));
             sections.Children.Add(_whatCardSection.Card);
 
             _inputContent = new ContentControl();
@@ -453,7 +458,6 @@ namespace RvtMcp.Plugin.Views
             _copyInput = CreateCopyButton(() => _inputText);
             _inputCardSection = SectionCard(_inputSection, _copyInput, _inputContent, new Thickness(0, 0, 0, 10), FrozenBrush(0x4F, 0x46, 0xE5));
             _inputCard = _inputCardSection.Card;
-            sections.Children.Add(_inputCard);
 
             _runGrid = new Grid();
             _runGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto, MinWidth = 76 });
@@ -464,7 +468,9 @@ namespace RvtMcp.Plugin.Views
             _copyRun = CreateCopyButton(() => _runText);
             _runCardSection = SectionCard(_runSection, _copyRun, _runGrid, new Thickness(0, 0, 0, 10), FrozenBrush(0x47, 0x55, 0x69));
             _runCard = _runCardSection.Card;
+            // Outcome first, then what was sent and what came back.
             sections.Children.Add(_runCard);
+            sections.Children.Add(_inputCard);
 
             _outputContainer = new StackPanel();
             _outputSection = new TextBlock();
@@ -561,7 +567,7 @@ namespace RvtMcp.Plugin.Views
 
         private DockPanel CreateToolbar()
         {
-            var panel = new DockPanel { LastChildFill = false, Margin = new Thickness(8, 6, 8, 6) };
+            var panel = new DockPanel { LastChildFill = false, Margin = new Thickness(12, 10, 12, 10) };
             var toolbarStyle = (Style)FindResource(BimwrightStyles.ToolbarButtonKey);
             var sessionActions = new StackPanel { Orientation = Orientation.Horizontal };
 
@@ -583,6 +589,7 @@ namespace RvtMcp.Plugin.Views
             var searchHost = new Grid { Width = 220, Margin = new Thickness(0, 0, 8, 0) };
             _searchBox = new TextBox
             {
+                Style = (Style)BimwrightStyles.Dictionary[BimwrightStyles.FieldKey],
                 Height = 28,
                 VerticalContentAlignment = VerticalAlignment.Center,
                 Padding = new Thickness(6, 0, 6, 0)
@@ -602,13 +609,13 @@ namespace RvtMcp.Plugin.Views
 
             // Items carry a stable Tag — display text is localized, filter
             // logic compares the tag, never the translated string.
-            _kindCombo = new ComboBox { MinWidth = 110, Height = 28, Margin = new Thickness(0, 0, 8, 0) };
+            _kindCombo = new ComboBox { Style = Settings.SettingsStyles.ComboBox, MinWidth = 110, Height = 28, Margin = new Thickness(0, 0, 8, 0) };
             foreach (var tag in new[] { "all", "read", "write" })
                 _kindCombo.Items.Add(new ComboBoxItem { Tag = tag });
             _kindCombo.SelectedIndex = 0;
             filters.Children.Add(_kindCombo);
 
-            _filterCombo = new ComboBox { MinWidth = 120, Height = 28, Margin = new Thickness(0, 0, 8, 0) };
+            _filterCombo = new ComboBox { Style = Settings.SettingsStyles.ComboBox, MinWidth = 120, Height = 28, Margin = new Thickness(0, 0, 8, 0) };
             foreach (var tag in new[] { "all", "success", "failed" })
                 _filterCombo.Items.Add(new ComboBoxItem { Tag = tag });
             _filterCombo.SelectedIndex = 0;
@@ -736,6 +743,7 @@ namespace RvtMcp.Plugin.Views
                 _serverDescRow.Visibility = Visibility.Collapsed;
                 _serverDescBox.Text = "";
                 _whatDesc.Text = L.T("history.detail.selectPrompt");
+                _whatDesc.FlowDirection = UiDirection.Current;
                 _whatDesc.Visibility = Visibility.Visible;
                 UpdateCopyButtons();
                 return;
@@ -743,6 +751,7 @@ namespace RvtMcp.Plugin.Views
 
             var pluginDesc = entry.ToolDescription ?? "";
             _whatDesc.Text = pluginDesc;
+            _whatDesc.FlowDirection = UiDirection.ForText(pluginDesc);
             _whatDesc.Visibility = string.IsNullOrEmpty(pluginDesc) && _vm.ShowServerDescription
                 ? Visibility.Collapsed
                 : Visibility.Visible;
@@ -756,10 +765,12 @@ namespace RvtMcp.Plugin.Views
                 {
                     serverCopy = serverDesc;
                     _serverDescBox.Text = serverDesc;
+                    _serverDescBox.FlowDirection = UiDirection.ForText(serverDesc);
                 }
                 else
                 {
                     _serverDescBox.Text = L.T("history.what.serverUnavailable");
+                    _serverDescBox.FlowDirection = UiDirection.Current;
                 }
             }
             else
@@ -1131,7 +1142,7 @@ namespace RvtMcp.Plugin.Views
                 btnContent.Children.Add(new TextBlock
                 {
                     Text = $"{parentRowNum}.{child.BatchChildIndex} ",
-                    FontFamily = new FontFamily("Consolas"),
+                    FontFamily = new FontFamily("Consolas"), FlowDirection = FlowDirection.LeftToRight,
                     FontSize = 10.5,
                     FontWeight = FontWeights.SemiBold,
                     Foreground = FrozenBrush(0x4F, 0x46, 0xE5),
@@ -1140,7 +1151,7 @@ namespace RvtMcp.Plugin.Views
                 btnContent.Children.Add(new TextBlock
                 {
                     Text = child.ToolName + " ",
-                    FontFamily = new FontFamily("Consolas"),
+                    FontFamily = new FontFamily("Consolas"), FlowDirection = FlowDirection.LeftToRight,
                     FontSize = 10.5,
                     Foreground = FrozenBrush(0x1E, 0x29, 0x3B),
                     VerticalAlignment = VerticalAlignment.Center
@@ -1160,8 +1171,8 @@ namespace RvtMcp.Plugin.Views
                     Style = CreateFlatChipButtonStyle(),
                     Padding = new Thickness(7, 3, 7, 3),
                     Margin = new Thickness(0, 0, 5, 5),
-                    Background = FrozenBrush(0xF8, 0xFA, 0xFC),
-                    BorderBrush = FrozenBrush(0xCB, 0xD5, 0xE1),
+                    Background = FrozenBrush(0xFB, 0xFA, 0xF6),
+                    BorderBrush = FrozenBrush(0xCF, 0xC8, 0xB9),
                     BorderThickness = new Thickness(1),
                     Cursor = Cursors.Hand
                 };
@@ -1200,7 +1211,7 @@ namespace RvtMcp.Plugin.Views
 
             var flow = new FlowDocument
             {
-                FontFamily = mono,
+                FontFamily = mono, FlowDirection = FlowDirection.LeftToRight,
                 FontSize = fontSize,
                 PagePadding = new Thickness(0),
                 LineHeight = lineHeight
@@ -1257,7 +1268,7 @@ namespace RvtMcp.Plugin.Views
                 Margin = new Thickness(0),
                 VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-                FontFamily = mono,
+                FontFamily = mono, FlowDirection = FlowDirection.LeftToRight,
                 FontSize = fontSize
             };
 
@@ -1272,14 +1283,14 @@ namespace RvtMcp.Plugin.Views
                 }
                 var gutter = new Border
                 {
-                    Background = FrozenBrush(0xF1, 0xF5, 0xF9),
-                    BorderBrush = FrozenBrush(0xE2, 0xE8, 0xF0),
+                    Background = FrozenBrush(0xF2, 0xEF, 0xE8),
+                    BorderBrush = FrozenBrush(0xE5, 0xE0, 0xD5),
                     BorderThickness = new Thickness(0, 0, 1, 0),
                     Padding = new Thickness(8, 6, 8, 6),
                     Child = new TextBlock
                     {
                         Text = gutterSb.ToString(),
-                        FontFamily = mono,
+                        FontFamily = mono, FlowDirection = FlowDirection.LeftToRight,
                         FontSize = fontSize,
                         LineHeight = lineHeight,
                         LineStackingStrategy = LineStackingStrategy.BlockLineHeight,
@@ -1314,7 +1325,7 @@ namespace RvtMcp.Plugin.Views
             return new Border
             {
                 Background = background ?? FrozenBrush(0xFA, 0xFB, 0xFC),
-                BorderBrush = borderBrush ?? FrozenBrush(0xD0, 0xD7, 0xDE),
+                BorderBrush = borderBrush ?? FrozenBrush(0xDD, 0xD7, 0xCA),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(3),
                 SnapsToDevicePixels = true,
@@ -1484,7 +1495,7 @@ namespace RvtMcp.Plugin.Views
                     Margin = new Thickness(6, 0, 0, 0),
                     FontSize = 10.5,
                     Background = Brushes.White,
-                    BorderBrush = FrozenBrush(0xCB, 0xD5, 0xE1),
+                    BorderBrush = FrozenBrush(0xCF, 0xC8, 0xB9),
                     BorderThickness = new Thickness(1),
                     Foreground = FrozenBrush(0x1E, 0x29, 0x3B),
                     Cursor = Cursors.Hand
@@ -1523,7 +1534,7 @@ namespace RvtMcp.Plugin.Views
                 Text = spill.DisplayPath,
                 IsReadOnly = true,
                 IsTabStop = false,
-                FontFamily = new FontFamily("Consolas"),
+                FontFamily = new FontFamily("Consolas"), FlowDirection = FlowDirection.LeftToRight,
                 FontSize = 11,
                 Foreground = FrozenBrush(0x78, 0x35, 0x0F),
                 Background = Brushes.Transparent,
@@ -1571,11 +1582,11 @@ namespace RvtMcp.Plugin.Views
 
             void SyncToggleVisuals()
             {
-                var activeBg = FrozenBrush(0xEF, 0xF6, 0xFF);
-                var activeBorder = FrozenBrush(0x3B, 0x82, 0xF6);
+                var activeBg = FrozenBrush(0xEA, 0xF5, 0xF3);
+                var activeBorder = FrozenBrush(0x0E, 0x7C, 0x7B);
                 var activeFg = FrozenBrush(0x1D, 0x4E, 0xD8);
-                var idleBg = FrozenBrush(0xF8, 0xFA, 0xFC);
-                var idleBorder = FrozenBrush(0xCB, 0xD5, 0xE1);
+                var idleBg = FrozenBrush(0xFB, 0xFA, 0xF6);
+                var idleBorder = FrozenBrush(0xCF, 0xC8, 0xB9);
                 var idleFg = FrozenBrush(0x47, 0x55, 0x69);
 
                 tableBtn.Background = showingTable ? activeBg : idleBg;
@@ -1622,15 +1633,15 @@ namespace RvtMcp.Plugin.Views
                 var item = tabular.Metadata[i];
                 var chip = new Border
                 {
-                    Background = FrozenBrush(0xF8, 0xFA, 0xFC),
-                    BorderBrush = FrozenBrush(0xE2, 0xE8, 0xF0),
+                    Background = FrozenBrush(0xFB, 0xFA, 0xF6),
+                    BorderBrush = FrozenBrush(0xE5, 0xE0, 0xD5),
                     BorderThickness = new Thickness(1),
                     CornerRadius = new CornerRadius(4),
                     Padding = new Thickness(6, 1, 6, 2),
                     Margin = new Thickness(0, 0, 5, 3),
                     Child = new TextBlock
                     {
-                        FontFamily = new FontFamily("Consolas"),
+                        FontFamily = new FontFamily("Consolas"), FlowDirection = FlowDirection.LeftToRight,
                         FontSize = 10.5,
                         Inlines =
                         {
@@ -1646,7 +1657,7 @@ namespace RvtMcp.Plugin.Views
                 metaWrap.Children.Add(new TextBlock
                 {
                     Text = $"{tabular.ArrayKey} ({tabular.Rows.Count})",
-                    FontFamily = new FontFamily("Consolas"),
+                    FontFamily = new FontFamily("Consolas"), FlowDirection = FlowDirection.LeftToRight,
                     FontSize = 10.5,
                     Foreground = keyBrush,
                     VerticalAlignment = VerticalAlignment.Center
@@ -1673,8 +1684,8 @@ namespace RvtMcp.Plugin.Views
                 FontSize = 11,
                 HeadersVisibility = DataGridHeadersVisibility.Column,
                 GridLinesVisibility = DataGridGridLinesVisibility.Horizontal,
-                HorizontalGridLinesBrush = FrozenBrush(0xE2, 0xE8, 0xF0),
-                BorderBrush = FrozenBrush(0xD0, 0xD7, 0xDE),
+                HorizontalGridLinesBrush = FrozenBrush(0xE5, 0xE0, 0xD5),
+                BorderBrush = FrozenBrush(0xDD, 0xD7, 0xCA),
                 BorderThickness = new Thickness(1),
                 Background = Brushes.White,
                 RowBackground = Brushes.White,
@@ -1684,12 +1695,12 @@ namespace RvtMcp.Plugin.Views
             };
 
             var colHeaderStyle = new Style(typeof(DataGridColumnHeader));
-            colHeaderStyle.Setters.Add(new Setter(Control.BackgroundProperty, FrozenBrush(0xF6, 0xF8, 0xFA)));
+            colHeaderStyle.Setters.Add(new Setter(Control.BackgroundProperty, FrozenBrush(0xFA, 0xF8, 0xF4)));
             colHeaderStyle.Setters.Add(new Setter(Control.ForegroundProperty, FrozenBrush(0x47, 0x55, 0x69)));
             colHeaderStyle.Setters.Add(new Setter(Control.FontWeightProperty, FontWeights.SemiBold));
             colHeaderStyle.Setters.Add(new Setter(Control.FontSizeProperty, 11.0));
             colHeaderStyle.Setters.Add(new Setter(Control.PaddingProperty, new Thickness(6, 4, 6, 4)));
-            colHeaderStyle.Setters.Add(new Setter(Control.BorderBrushProperty, FrozenBrush(0xE2, 0xE8, 0xF0)));
+            colHeaderStyle.Setters.Add(new Setter(Control.BorderBrushProperty, FrozenBrush(0xE5, 0xE0, 0xD5)));
             colHeaderStyle.Setters.Add(new Setter(Control.BorderThicknessProperty, new Thickness(0, 0, 1, 1)));
             tableGrid.ColumnHeaderStyle = colHeaderStyle;
 
@@ -1719,6 +1730,7 @@ namespace RvtMcp.Plugin.Views
                 };
                 var cellStyle = new Style(typeof(TextBlock));
                 cellStyle.Setters.Add(new Setter(TextBlock.FontFamilyProperty, new FontFamily("Consolas")));
+                cellStyle.Setters.Add(new Setter(FrameworkElement.FlowDirectionProperty, FlowDirection.LeftToRight));
                 cellStyle.Setters.Add(new Setter(TextBlock.FontSizeProperty, 11.0));
                 cellStyle.Setters.Add(new Setter(TextBlock.ForegroundProperty, FrozenBrush(0x1E, 0x29, 0x3B)));
                 cellStyle.Setters.Add(new Setter(TextBlock.PaddingProperty, new Thickness(4, 2, 4, 2)));
@@ -1811,8 +1823,8 @@ namespace RvtMcp.Plugin.Views
                                 var sign = delta > 0 ? "+" : "";
                                 headerBar.Children.Add(new Border
                                 {
-                                    Background = FrozenBrush(0xE0, 0xF2, 0xFE),
-                                    BorderBrush = FrozenBrush(0x7D, 0xD3, 0xFC),
+                                    Background = FrozenBrush(0xD3, 0xED, 0xE9),
+                                    BorderBrush = FrozenBrush(0x8C, 0xE5, 0xDB),
                                     BorderThickness = new Thickness(1),
                                     CornerRadius = new CornerRadius(4),
                                     Padding = new Thickness(6, 2, 6, 2),
@@ -1823,7 +1835,7 @@ namespace RvtMcp.Plugin.Views
                                             ("name", prop.Name), ("value", newVal),
                                             ("old", oldVal), ("delta", sign + delta.ToString()))),
                                         Foreground = FrozenBrush(0x03, 0x69, 0xA1),
-                                        FontFamily = new FontFamily("Consolas"),
+                                        FontFamily = new FontFamily("Consolas"), FlowDirection = FlowDirection.LeftToRight,
                                         FontSize = 10.5
                                     }
                                 });
@@ -2283,7 +2295,7 @@ namespace RvtMcp.Plugin.Views
                 <Setter.Value>
                     <ControlTemplate TargetType=""{x:Type GroupItem}"">
                         <StackPanel>
-                            <Border Background=""#FFF8FAFC"" BorderBrush=""#FFE2E8F0"" BorderThickness=""0,1,0,1""
+                            <Border Background=""#FFFBFAF6"" BorderBrush=""#FFE5E0D5"" BorderThickness=""0,1,0,1""
                                     Margin=""0,4,0,2"" Padding=""8,3,8,3"" SnapsToDevicePixels=""True"">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
@@ -2293,7 +2305,7 @@ namespace RvtMcp.Plugin.Views
                                     <TextBlock Grid.Column=""0"" Text=""{Binding Name.HeaderLabel}""
                                                FontFamily=""Segoe UI"" FontSize=""10.5"" FontWeight=""SemiBold""
                                                Foreground=""#FF64748B"" VerticalAlignment=""Center""/>
-                                    <Border Grid.Column=""1"" Height=""1"" Background=""#FFE2E8F0""
+                                    <Border Grid.Column=""1"" Height=""1"" Background=""#FFE5E0D5""
                                             Margin=""8,1,0,0"" VerticalAlignment=""Center"" SnapsToDevicePixels=""True""/>
                                 </Grid>
                             </Border>
@@ -2401,11 +2413,11 @@ namespace RvtMcp.Plugin.Views
                 </Border>
                 <ControlTemplate.Triggers>
                     <Trigger Property=""IsMouseOver"" Value=""True"">
-                        <Setter TargetName=""ChipBorder"" Property=""Background"" Value=""#FFEFF6FF""/>
-                        <Setter TargetName=""ChipBorder"" Property=""BorderBrush"" Value=""#FF3B82F6""/>
+                        <Setter TargetName=""ChipBorder"" Property=""Background"" Value=""#FFEAF5F3""/>
+                        <Setter TargetName=""ChipBorder"" Property=""BorderBrush"" Value=""#FF0E7C7B""/>
                     </Trigger>
                     <Trigger Property=""IsPressed"" Value=""True"">
-                        <Setter TargetName=""ChipBorder"" Property=""Background"" Value=""#FFDBEAFE""/>
+                        <Setter TargetName=""ChipBorder"" Property=""Background"" Value=""#FFCFE8E4""/>
                     </Trigger>
                 </ControlTemplate.Triggers>
             </ControlTemplate>
@@ -2560,7 +2572,7 @@ namespace RvtMcp.Plugin.Views
                 if (!(value is McpCallEntry e)) return string.Empty;
                 if (e.IsBatchChild) return e.ToolName;
                 var batch = _owner.GetBatchSummary(e);
-                return batch != null ? $"{e.ToolName} ({batch.TotalCommands})" : e.ToolName;
+                return batch != null ? L.Latin($"{e.ToolName} ({batch.TotalCommands})") : e.ToolName;
             }
             public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
                 => throw new NotImplementedException();

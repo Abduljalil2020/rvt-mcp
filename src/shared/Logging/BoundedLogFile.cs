@@ -25,7 +25,7 @@ namespace RvtMcp.Plugin
             var full = Path.GetFullPath(path);
             var windows = Path.DirectorySeparatorChar == '\\';
             if (windows) full = full.ToUpperInvariant();
-            return (windows ? @"Local\" : "") + "RvtMcp.Log." + BakeRedactor.HashBody(full);
+            return (windows ? @"Local\" : "") + "AbduljalilMcp.Log." + BakeRedactor.HashBody(full);
         }
 
         public static T WithLock<T>(string path, Func<T> action, int timeoutMilliseconds = 2000)

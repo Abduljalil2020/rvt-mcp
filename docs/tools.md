@@ -1,14 +1,14 @@
 # Tool Catalog
 
-Complete reference for all **266** built-in MCP tools registered by `rvt-mcp` across **24** toolsets, plus the experimental `revit_preview_changes`, which is off by default.
+Complete reference for all **270** built-in MCP tools registered by `abduljalil-mcp` across **24** toolsets, plus the experimental `revit_preview_changes`, which is off by default.
 
 ## Surface Modes
 
 | Mode | Tools | Read-only | Notes |
 |---|---:|---:|---|
-| Bare `rvt-mcp.exe` | **68** | 39 | Default toolsets: `query`, `create`, `view`, `meta` |
-| `--toolsets all` | **266** | 107 | Full standard catalog, including the 3 bake suggestion tools; seeded by `install.ps1` in `rvtmcp.config.json` |
-| `all` + adaptive bake | **266** | 107 | Same tools; `--enable-adaptive-bake` only turns on the local usage recording that produces suggestions |
+| Bare `abduljalil-mcp.exe` | **69** | 39 | Default toolsets: `query`, `create`, `view`, `meta` |
+| `--toolsets all` | **270** | 107 | Full standard catalog, including the 3 bake suggestion tools; seeded by `install.ps1` in `rvtmcp.config.json` |
+| `all` + adaptive bake | **270** | 107 | Same tools; `--enable-adaptive-bake` only turns on the local usage recording that produces suggestions |
 | `--toolsets all --read-only` | **107** | 107 | Strips all write, file-export, and code-execution tools |
 
 Personal baked tools created with ToolBaker are additional to these built-in counts. Lengths are millimetres at the tool boundary. Pass `--toolsets <csv>` or configure `toolsets` in `rvtmcp.config.json` to narrow or expand the exposed surface. See [configuration.md](configuration.md) and [safety.md](safety.md).
@@ -52,7 +52,7 @@ Create grids, levels, reference planes, rooms, line/point/surface-based elements
 | `revit_create_room` | No |  |
 | `revit_create_surface_based_element` | No |  |
 
-## view (Default) - 11 tools (3 read-only)
+## view (Default) - 12 tools (3 read-only)
 
 Create, crop, scale, style, orient, activate, and capture views and camera views.
 
@@ -63,6 +63,7 @@ Create, crop, scale, style, orient, activate, and capture views and camera views
 | `revit_capture_view_image` | No |  |
 | `revit_create_camera_view` | No |  |
 | `revit_create_view` | No |  |
+| `revit_duplicate_view` | No | Copy a view: plain, with detailing, or dependent. |
 | `revit_place_view_on_sheet` | No |  |
 | `revit_set_view_crop` | No |  |
 | `revit_set_view_orientation` | No |  |
@@ -136,7 +137,7 @@ Move, rotate, color, set parameters, change types, assign worksets, and set wall
 | `revit_set_wall_top` | No |  |
 | `revit_preview_changes` | No | Experimental, off by default (see below) |
 
-Experimental and not counted in the section total: `revit_preview_changes` shows before, after and diff images of a `move_elements` batch, then rolls it back. It is listed only when you turn it on with `--enable-preview-changes`, `BIMWRIGHT_ENABLE_PREVIEW_CHANGES=1`, `"enablePreviewChanges": true` or Settings -> General -> Experimental, and restart the MCP client. Use it for small moves in one view; it does not preview new elements or design options and is not meant for large workshared models yet.
+Experimental and not counted in the section total: `revit_preview_changes` shows before, after and diff images of a `move_elements` batch, then rolls it back. It is listed only when you turn it on with `--enable-preview-changes`, `ABDULJALIL_ENABLE_PREVIEW_CHANGES=1`, `"enablePreviewChanges": true` or Settings -> General -> Experimental, and restart the MCP client. Use it for small moves in one view; it does not preview new elements or design options and is not meant for large workshared models yet.
 
 ## delete (Optional) - 1 tools (0 read-only)
 
@@ -223,7 +224,7 @@ Export PDF, DWG, DGN, DWF, IFC, NWC, FBX, gbXML, images, schedules, and sheet ba
 | `revit_get_print_settings` | Yes |  |
 | `revit_list_export_settings` | Yes |  |
 
-## annotation (Optional) - 14 tools (3 read-only)
+## annotation (Optional) - 16 tools (3 read-only)
 
 Tags, text notes, dimensions, filled regions, detail lines, callouts, keynotes, and annotation audits.
 
@@ -238,6 +239,8 @@ Tags, text notes, dimensions, filled regions, detail lines, callouts, keynotes, 
 | `revit_find_undimensioned_elements` | Yes |  |
 | `revit_find_untagged_elements` | Yes |  |
 | `revit_list_keynotes` | Yes |  |
+| `revit_move_tags` | No | Move existing tags; set leader, elbow and leader end. |
+| `revit_set_grid_bubble_elbow` | No | Shift a grid or level bubble sideways in one view. |
 | `revit_tag_all_by_category` | No |  |
 | `revit_tag_all_rooms` | No |  |
 | `revit_tag_all_walls` | No |  |
@@ -267,7 +270,7 @@ Ducts, pipes, cable trays, conduits, terminals, lighting, connectors, fittings, 
 | `revit_list_mep_systems` | Yes |  |
 | `revit_set_system_classification` | No |  |
 
-## sheets (Optional) - 14 tools (5 read-only)
+## sheets (Optional) - 15 tools (5 read-only)
 
 Create, duplicate, renumber, and manage sheets, titleblocks, revisions, schedules, and viewport alignment.
 
@@ -284,6 +287,7 @@ Create, duplicate, renumber, and manage sheets, titleblocks, revisions, schedule
 | `revit_list_revisions` | Yes |  |
 | `revit_list_sheets` | Yes |  |
 | `revit_list_titleblocks` | Yes |  |
+| `revit_move_viewport` | No | Put a viewport's centre or corner on an exact sheet point (mm). |
 | `revit_place_schedule_on_sheet` | No |  |
 | `revit_renumber_sheets` | No |  |
 | `revit_set_titleblock_parameters` | No |  |

@@ -171,7 +171,7 @@ namespace RvtMcp.Plugin.Handlers
             }
 
             if (!alreadyConnected)
-            using (var tx = new Transaction(doc, "RvtMcp: connect MEP elements"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: connect MEP elements"))
             {
                 tx.Start();
                 try

@@ -103,7 +103,7 @@ namespace RvtMcp.Tests
                     },
                     cancellationToken: deadline.Token);
                 Assert.Equal(protocolVersion, client.NegotiatedProtocolVersion);
-                Assert.Equal("rvt-mcp", client.ServerInfo?.Name);
+                Assert.Equal("abduljalil-mcp", client.ServerInfo?.Name);
                 Assert.Equal(Program.ServerInformationalVersion, client.ServerInfo?.Version);
                 Assert.False(string.IsNullOrEmpty(client.ServerInstructions));
                 Assert.True(Encoding.UTF8.GetByteCount(client.ServerInstructions) <= 2048);

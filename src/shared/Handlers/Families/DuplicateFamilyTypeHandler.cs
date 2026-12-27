@@ -109,7 +109,7 @@ namespace RvtMcp.Plugin.Handlers
             var parametersSet = new JObject();
             string txError = null;
 
-            using (var tx = new Transaction(doc, "RvtMcp: duplicate type"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: duplicate type"))
             {
                 try
                 {

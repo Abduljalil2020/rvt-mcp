@@ -45,7 +45,7 @@ namespace RvtMcp.Tests
             var previousOverride = McpLogger.LocalAppDataOverride;
             try
             {
-                var logDir = Path.Combine(root, "Bimwright", "rvt-mcp");
+                var logDir = Path.Combine(root, "Abduljalil", "abduljalil-mcp");
                 ScriptBaselineFixture.CopyHistory(logDir);
                 var archive = Directory.GetFiles(logDir, "mcp-calls-*.jsonl").Single();
                 var archiveBytes = File.ReadAllBytes(archive);

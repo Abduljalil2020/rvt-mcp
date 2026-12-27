@@ -101,7 +101,7 @@ namespace RvtMcp.Plugin.Handlers
 
             var rulesToken = request["rules"] as JArray;
 
-            using (var tx = new Transaction(doc, "RvtMcp: create view filter"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: create view filter"))
             {
                 tx.Start();
                 try

@@ -102,7 +102,7 @@ namespace RvtMcp.Plugin.Handlers
             FamilyInstance titleBlockInstance = null;
 
             // Atomic rollback via TransactionGroup
-            using (var txGroup = new TransactionGroup(doc, "RvtMcp: duplicate sheet"))
+            using (var txGroup = new TransactionGroup(doc, "Abduljalil MCP: duplicate sheet"))
             {
                 txGroup.Start();
                 using (var tx = new Transaction(doc, "Duplicate Sheet Internal"))

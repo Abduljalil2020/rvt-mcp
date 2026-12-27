@@ -161,7 +161,7 @@ namespace RvtMcp.Plugin.Handlers
             }
 
             // Perform mutation inside transaction
-            using (var tx = new Transaction(doc, "RvtMcp: Set Project Base Point"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: Set Project Base Point"))
             {
                 tx.Start();
                 try

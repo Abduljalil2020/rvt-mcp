@@ -5,13 +5,44 @@ using System.Windows.Media.Imaging;
 
 namespace RvtMcp.Plugin.Views
 {
-    /// <summary>Original BIMwright vector artwork shared by Reports chrome and ribbon commands.</summary>
+    /// <summary>Original Abduljalil vector artwork shared by Reports chrome and ribbon commands.</summary>
     internal static class ReportAssets
     {
-        public static readonly SolidColorBrush Navy = Brush("#0C3F76");
-        public static readonly SolidColorBrush Green = Brush("#589039");
+        public static readonly SolidColorBrush Navy = Brush("#12343B");
+        public static readonly SolidColorBrush Green = Brush("#C27C0E");
         public static readonly DrawingImage Report = CreateReport();
         public static readonly DrawingImage Settings = CreateSettings();
+        public static readonly DrawingImage History = CreateHistory();
+        /// <summary>Product mark; the dot at its top carries the connection state on the ribbon.</summary>
+        public static readonly DrawingImage Mark = CreateMark(Brush("#F2A93B"));
+        public static readonly DrawingImage MarkOn = CreateMark(Brush("#3DDC84"));
+        public static readonly DrawingImage MarkOff = CreateMark(Brush("#9AA8AB"));
+
+        private static DrawingImage CreateMark(Brush dot)
+        {
+            var drawing = new DrawingGroup();
+            using (var dc = drawing.Open())
+            {
+                var ink = Brush("#12343B");
+                dc.DrawRoundedRectangle(ink, null, new Rect(0, 0, 32, 32), 7, 7);
+                var stroke = new Pen(Brushes.White, 3.6) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round };
+                dc.DrawGeometry(null, stroke, Geometry.Parse("M7,26 L16,7 L25,26 M10.8,19.5 H21.2"));
+                dc.DrawEllipse(dot, new Pen(ink, 1.4), new Point(16, 7), 4.6, 4.6);
+            }
+            return Freeze(drawing);
+        }
+
+        private static DrawingImage CreateHistory()
+        {
+            var drawing = new DrawingGroup();
+            using (var dc = drawing.Open())
+            {
+                dc.DrawRectangle(Brushes.Transparent, null, new Rect(0, 0, 32, 32));
+                dc.DrawEllipse(Brushes.White, Pen(Navy), new Point(16, 16), 12.5, 12.5);
+                dc.DrawGeometry(null, Pen(Green), Geometry.Parse("M16,8.5 V16 L21,19.5"));
+            }
+            return Freeze(drawing);
+        }
 
         private static DrawingImage CreateReport()
         {

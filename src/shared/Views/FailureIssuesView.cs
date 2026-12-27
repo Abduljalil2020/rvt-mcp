@@ -28,7 +28,7 @@ namespace RvtMcp.Plugin.Views
         private TextBox _modelSearch => _models.SearchBox;
         private TextBlock _modelSearchHint => _models.SearchHint;
         private TextBlock _modelSearchEmpty => _models.EmptyHint;
-        private readonly ComboBox _states = new ComboBox { Height = 28, MinWidth = 130, VerticalContentAlignment = VerticalAlignment.Center };
+        private readonly ComboBox _states = new ComboBox { Style = Settings.SettingsStyles.ComboBox, Height = 28, MinWidth = 130, VerticalContentAlignment = VerticalAlignment.Center };
         private readonly DataGrid _grid;
         private readonly TextBlock _issueHeadline = new TextBlock { FontWeight = FontWeights.Bold, FontSize = 14, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
         private readonly Grid _facts = new Grid { Margin = new Thickness(0, 4, 0, 0) };
@@ -39,7 +39,7 @@ namespace RvtMcp.Plugin.Views
         private readonly StackPanel _rulesPanel = new StackPanel { Margin = new Thickness(0, 6, 0, 0), Visibility = Visibility.Collapsed };
         private readonly TextBlock _rulesEmpty = new TextBlock { Foreground = Brushes.Gray };
         private readonly TextBlock _decisionHint = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 0), Foreground = DecisionHintBrush };
-        private readonly TextBox _reason = new TextBox { Height = 28, MaxLength = 2000, VerticalContentAlignment = VerticalAlignment.Center };
+        private readonly TextBox _reason = new TextBox { Style = (Style)BimwrightStyles.Dictionary[BimwrightStyles.FieldKey], Height = 28, MaxLength = 2000, VerticalContentAlignment = VerticalAlignment.Center };
         private readonly TextBlock _reasonWatermark = new TextBlock {
             Margin = new Thickness(6, 0, 6, 0),
             Style = (Style)BimwrightStyles.Dictionary[BimwrightStyles.PlaceholderTextKey]
@@ -71,9 +71,9 @@ namespace RvtMcp.Plugin.Views
         private static readonly SolidColorBrush WarningBackground = Freeze(0xFF, 0xFB, 0xEB);
         private static readonly SolidColorBrush WarningBorderBrush = Freeze(0xD9, 0x77, 0x06);
         private static readonly SolidColorBrush DialogBrush = Freeze(0x1E, 0x40, 0xAF);
-        private static readonly SolidColorBrush DialogBackground = Freeze(0xEF, 0xF6, 0xFF);
+        private static readonly SolidColorBrush DialogBackground = Freeze(0xEA, 0xF5, 0xF3);
         private static readonly SolidColorBrush DialogBorder = Freeze(0x25, 0x63, 0xEB);
-        private static readonly SolidColorBrush NoticeBackground = Freeze(0xF8, 0xFA, 0xFC);
+        private static readonly SolidColorBrush NoticeBackground = Freeze(0xFB, 0xFA, 0xF6);
         private static readonly SolidColorBrush NoticeBorder = Freeze(0x64, 0x74, 0x8B);
 
         internal FailureIssuesView(IIssuesRuntime runtime = null, IIssuesDialogs dialogs = null)

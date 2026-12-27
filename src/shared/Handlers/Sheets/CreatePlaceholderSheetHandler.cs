@@ -53,7 +53,7 @@ namespace RvtMcp.Plugin.Handlers
             if (sheetNumberExists)
                 return CommandResult.Fail($"Sheet with number '{sheetNumber}' already exists.");
 
-            using (var tx = new Transaction(doc, "RvtMcp: create placeholder sheet"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: create placeholder sheet"))
             {
                 tx.Start();
                 try

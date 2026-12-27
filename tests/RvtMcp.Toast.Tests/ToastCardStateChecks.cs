@@ -13,7 +13,7 @@ internal static class ToastCardStateChecks
         var aggregator = new ActivityAggregator(now: () => TimeSpan.Zero);
         aggregator.RecordResult("Read View", "password=private C:\\Users\\fixture\\model.rvt", true, null, true);
         var snapshot = aggregator.TakeRender().Card;
-        var vm = new ToastCardViewModel(snapshot, "rvt-mcp 2027", id => dismissed = id, id => opened = id);
+        var vm = new ToastCardViewModel(snapshot, "abduljalil-mcp 2027", id => dismissed = id, id => opened = id);
         vm.PropertyChanged += (s, e) => calls++;
         Expect(vm.Succeeded == 1 && vm.Failed == 0 && vm.Title == "Read View" && vm.ShowCounters && vm.ThumbnailPath == null, "initial activity projection");
         Expect(!vm.RecentEntries[0].Body.Contains("private") && !vm.ToolTip.Contains("model.rvt"), "recent activity retains redaction");
@@ -35,7 +35,7 @@ internal static class ToastCardStateChecks
         var resolutions = 0;
         var status = new ActivitySnapshot(91, true, 0, 0, 0, "captured", "fallback", true, false,
             () => { resolutions++; if (fail) throw new Exception("fixture localization"); return new ActivityStatusText(translated, "body " + translated); });
-        using (var state = new ToastCardViewModel(status, "rvt-mcp 2022", null, null))
+        using (var state = new ToastCardViewModel(status, "abduljalil-mcp 2022", null, null))
         {
             Expect(state.IsStatus && !state.ShowCounters && state.Title == "connected" && resolutions == 1, "status resolves once on creation");
             translated = "translated"; state.RefreshLocalization();

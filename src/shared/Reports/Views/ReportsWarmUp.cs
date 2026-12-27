@@ -24,7 +24,7 @@ namespace RvtMcp.Plugin.Reports.Views
                 try { LayOutSample(mode, isDark); }
                 catch (Exception ex) { log?.Invoke("Reports: warm-up failed, the first window opens more slowly: " + ex.Message); }
                 finally { Dispatcher.CurrentDispatcher.InvokeShutdown(); }
-            }) { IsBackground = true, Name = "rvt-mcp Reports warm-up" };
+            }) { IsBackground = true, Name = "abduljalil-mcp Reports warm-up" };
             thread.SetApartmentState(ApartmentState.STA);
             thread.Start();
             return thread;

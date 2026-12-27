@@ -1,6 +1,6 @@
-﻿# Contributing to rvt-mcp
+﻿# Contributing to abduljalil-mcp
 
-Thanks for your interest. rvt-mcp is a solo-maintained bimwright gateway; this guide is the short version. Open an issue before a large PR so we can agree on scope.
+Thanks for your interest. abduljalil-mcp is a solo-maintained abduljalil gateway; this guide is the short version. Open an issue before a large PR so we can agree on scope.
 
 ## Dev setup
 
@@ -17,12 +17,12 @@ The Revit API itself is pulled from [Nice3point.Revit.Api.*](https://www.nuget.o
 ### Clone + build
 
 ```bash
-git clone https://github.com/bimwright/rvt-mcp.git
-cd rvt-mcp
+git clone https://github.com/abduljalil2020/rvt-mcp.git
+cd abduljalil-mcp
 dotnet build src/RvtMcp.sln -c Debug
 ```
 
-**Close every running Revit before building.** Plugin DLLs auto-deploy to `%APPDATA%\Autodesk\Revit\Addins\<year>\RvtMcp\` as part of the build, and Revit holds a file lock on loaded add-ins.
+**Close every running Revit before building.** Plugin DLLs auto-deploy to `%APPDATA%\Autodesk\Revit\Addins\<year>\AbduljalilMcp\` as part of the build, and Revit holds a file lock on loaded add-ins.
 
 Build output lands in `src/plugin-r<nn>/bin/Debug/<tfm>/` and `src/server/bin/Debug/net10.0/`. The deploy target copies plugin DLLs + the `.addin` manifest into the Revit addins folder so the next Revit launch picks them up.
 
@@ -60,9 +60,9 @@ Produces `build/plugin-zip/RvtMcp.Plugin.R{22..27}.zip` from existing Release bu
 
 ```powershell
 pwsh scripts/package-client-setup.ps1 -Config Release
-python tests/installer/verify-package.py build/client-setup/RvtMcp.Setup-v<x.y.z>-win-x64.zip --output <report.json>
+python tests/installer/verify-package.py build/client-setup/AbduljalilMcp.Setup-v<x.y.z>-win-x64.zip --output <report.json>
 pwsh scripts/package-windows-setup.ps1
-pwsh tests/installer/verify-windows-setup.ps1 -Setup build/client-setup/RvtMcp.Setup-v<x.y.z>-win-x64.exe
+pwsh tests/installer/verify-windows-setup.ps1 -Setup build/client-setup/AbduljalilMcp.Setup-v<x.y.z>-win-x64.exe
 pwsh scripts/publish-nupkg.ps1
 ```
 
@@ -127,9 +127,9 @@ Public documentation should describe shipped behavior and reproducible contribut
 Open a GitHub issue with:
 
 - Revit version + year.
-- rvt-mcp server version (MCP `initialize` → `serverInfo.version`) and plugin DLL file/assembly version; identify the selected release. The command is `rvt-mcp`, not `bimwright`.
+- abduljalil-mcp server version (MCP `initialize` → `serverInfo.version`) and plugin DLL file/assembly version; identify the selected release. The command is `abduljalil-mcp`, not `abduljalil`.
 - Reproduction steps — ideally the exact MCP tool call and params.
-- Logs from `%LOCALAPPDATA%\Bimwright\rvt-mcp\` — but **check for paths you don't want to share** (the sanitizer masks absolute paths in errors sent to the model, but local log files are unredacted).
+- Logs from `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp\` — but **check for paths you don't want to share** (the sanitizer masks absolute paths in errors sent to the model, but local log files are unredacted).
 
 ## Testing & drift detection
 
@@ -159,7 +159,7 @@ Tool names and parameter keys use `snake_case`. We do not maintain aliases for t
 
 ## Security
 
-Do **not** open a public issue for anything that looks like a privilege-escalation, auth bypass, or RCE via `revit_send_code_to_revit` / ToolBaker. Report it privately using [GitHub Private Vulnerability Reporting](https://github.com/bimwright/rvt-mcp/security/advisories/new) as described in [`SECURITY.md`](SECURITY.md).
+Do **not** open a public issue for anything that looks like a privilege-escalation, auth bypass, or RCE via `revit_send_code_to_revit` / ToolBaker. Report it privately using [GitHub Private Vulnerability Reporting](https://github.com/abduljalil2020/rvt-mcp/security/advisories/new) as described in [`SECURITY.md`](SECURITY.md).
 
 ## Code of Conduct
 

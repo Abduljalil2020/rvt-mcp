@@ -29,6 +29,23 @@ namespace RvtMcp.Tests
             Assert.Null(await verdict.Task);
         }
 
+        [Fact]
+        public void Starts_while_the_original_add_in_holds_its_pipe_in_the_same_process()
+        {
+            // Both add-ins can be loaded in one Revit, so the names must differ, not only the process id.
+            var folder = Path.Combine(Path.GetTempPath(), "abduljalil-pipe-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(folder);
+            try
+            {
+                using var original = PipeTransportServer.CreatePipe("RvtMcp-" + Environment.ProcessId);
+                using var server = new PipeTransportServer(folder);
+                server.Start((_, reply) => reply.TrySetResult("{}"));
+                Assert.True(server.IsRunning);
+                Assert.Equal("Pipe:AbduljalilMcp-" + Environment.ProcessId, server.ConnectionInfo);
+            }
+            finally { Directory.Delete(folder, true); }
+        }
+
         private async Task RunScenario(TaskCompletionSource<string> verdict)
         {
             try

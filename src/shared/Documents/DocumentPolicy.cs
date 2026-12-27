@@ -22,6 +22,9 @@ namespace RvtMcp.Plugin.Documents
                             "Save overwrites this file; Revit retains the previous version as a backup. The first save through this tool ensures at least 20 backups and preserves a known higher limit.",
                             "Create a checkpoint only before risky work, with user approval, or at handover.",
                             "Do not prune or restore without user approval.",
+                            mode == "local_file"
+                                ? "revit_save_document(save_as_path) is Save As: the open project becomes the new file and the original keeps its last saved state. Use it only for a new local .rvt path the user gave."
+                                : "A family is saved in place only; ask the user to use Save As in Revit for a new file.",
                             "Report unsaved changes when work ends."
                         },
                         Allowed = new[] { "revit_get_document_state", "revit_save_document", "revit_save_checkpoint", "revit_manage_checkpoints" }

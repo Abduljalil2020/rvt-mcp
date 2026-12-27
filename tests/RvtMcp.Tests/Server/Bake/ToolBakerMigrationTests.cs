@@ -19,7 +19,7 @@ namespace RvtMcp.Tests
             var paths = new BakePaths(@"C:\local-appdata-test");
 
             Assert.Equal(
-                Path.Combine(@"C:\local-appdata-test", "Bimwright", "rvt-mcp", "bake-audit.jsonl"),
+                Path.Combine(@"C:\local-appdata-test", "Abduljalil", "abduljalil-mcp", "bake-audit.jsonl"),
                 paths.AuditJsonl);
         }
 
@@ -155,7 +155,7 @@ namespace RvtMcp.Tests
         public void BakedToolRegistry_Save_keeps_runtime_state_without_writing_legacy_json()
         {
             using var sandbox = new TempDir();
-            var legacyDir = Path.Combine(sandbox.Path, "Bimwright", "baked");
+            var legacyDir = Path.Combine(sandbox.Path, "Abduljalil", "baked");
             var registryPath = Path.Combine(legacyDir, "registry.json");
             var registry = new BakedToolRegistry(legacyDir);
 
@@ -276,7 +276,7 @@ namespace RvtMcp.Tests
         {
             public TempDir()
             {
-                Path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "bimwright-migration-test-" + Guid.NewGuid().ToString("N"));
+                Path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "abduljalil-migration-test-" + Guid.NewGuid().ToString("N"));
                 Directory.CreateDirectory(Path);
             }
 

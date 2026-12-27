@@ -8,7 +8,7 @@ using Xunit;
 namespace RvtMcp.Tests;
 
 /// <summary>
-/// BIMWRIGHT_KEEP_ALL_LOGS on: automatic deletion is skipped, rotation still archives.
+/// ABDULJALIL_KEEP_ALL_LOGS on: automatic deletion is skipped, rotation still archives.
 /// The policy is process-wide, so these tests run alone and restore it to off.
 /// </summary>
 [Collection("ServerStateConfig")]
@@ -119,9 +119,9 @@ public sealed class KeepAllLogsTests : IDisposable
     public void Keep_all_archives_the_diagnostic_log_with_a_timestamp_instead_of_overwriting_the_backup()
     {
         DiagnosticLog.LocalAppDataOverride = _root;
-        var dir = Path.Combine(_root, "Bimwright", "rvt-mcp");
+        var dir = Path.Combine(_root, "Abduljalil", "abduljalil-mcp");
         Directory.CreateDirectory(dir);
-        var path = Path.Combine(dir, "rvt-mcp.log");
+        var path = Path.Combine(dir, "abduljalil-mcp.log");
         var oversized = string.Concat(Enumerable.Repeat(new string('x', 1023) + "\n", 11000));
         File.WriteAllText(path, oversized);
         File.WriteAllText(path + ".1", "previous backup\n");
@@ -130,7 +130,7 @@ public sealed class KeepAllLogsTests : IDisposable
         Assert.True(DiagnosticLog.Flush(5000));
 
         Assert.Equal("previous backup\n", File.ReadAllText(path + ".1"));
-        var archive = Assert.Single(Directory.GetFiles(dir, "rvt-mcp-*.log"));
+        var archive = Assert.Single(Directory.GetFiles(dir, "abduljalil-mcp-*.log"));
         Assert.Equal(oversized.Length, new FileInfo(archive).Length); // neither compacted nor overwritten
         Assert.Contains("keep-all rotation check", File.ReadAllText(path));
     }
@@ -139,7 +139,7 @@ public sealed class KeepAllLogsTests : IDisposable
     public void Keep_all_leaves_legacy_logs_untrimmed_and_notes_keep_all_in_the_diagnostic_log_at_startup()
     {
         DiagnosticLog.LocalAppDataOverride = _root;
-        var dir = Path.Combine(_root, "Bimwright", "rvt-mcp");
+        var dir = Path.Combine(_root, "Abduljalil", "abduljalil-mcp");
         Directory.CreateDirectory(dir);
         var legacy = Path.Combine(dir, "debug.log");
         var content = string.Concat(Enumerable.Repeat("legacy line\n", 20000));
@@ -149,13 +149,13 @@ public sealed class KeepAllLogsTests : IDisposable
         Assert.True(DiagnosticLog.Flush(5000));
 
         Assert.Equal(content, File.ReadAllText(legacy));
-        Assert.Contains("[LogRetention] BIMWRIGHT_KEEP_ALL_LOGS is on", File.ReadAllText(Path.Combine(dir, "rvt-mcp.log")));
+        Assert.Contains("[LogRetention] ABDULJALIL_KEEP_ALL_LOGS is on", File.ReadAllText(Path.Combine(dir, "abduljalil-mcp.log")));
     }
 
     [Fact]
     public void Keep_all_archives_a_pre_v5_call_log_instead_of_deleting_it()
     {
-        var dir = Path.Combine(_root, "Bimwright", "rvt-mcp");
+        var dir = Path.Combine(_root, "Abduljalil", "abduljalil-mcp");
         Directory.CreateDirectory(dir);
         File.WriteAllText(Path.Combine(dir, "mcp-calls.version"), "3");
         File.WriteAllText(Path.Combine(dir, "mcp-calls.jsonl"), "active v3 record");

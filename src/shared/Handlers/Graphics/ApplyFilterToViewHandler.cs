@@ -70,7 +70,7 @@ namespace RvtMcp.Plugin.Handlers
                     $"View '{view.Name}' ({view.ViewType}) does not allow graphics overrides; filters cannot be applied.",
                     filterIdRaw, filter.Name, resolvedViewId, view.Name, false);
 
-            using (var tx = new Transaction(doc, "RvtMcp: apply filter to view"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: apply filter to view"))
             {
                 tx.Start();
                 try

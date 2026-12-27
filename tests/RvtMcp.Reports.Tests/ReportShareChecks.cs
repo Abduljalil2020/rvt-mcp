@@ -24,7 +24,7 @@ internal static class ReportShareChecks
             body: "Check [the ducts](revit:#0).", links: new[] { DemoData.Link("the ducts", "d0", DemoData.Element(301, "Ducts")) },
             changes: DemoData.Changes(true, false, DemoData.Group("d0", null, new[] { DemoData.Changed(301, "Ducts") }, null)));
         report.Source = new ReportSource { HostYear = 2024 };
-        report.Share = new ReportShare { SourceProduct = "rvt-mcp", SourceReportId = "source-" + id, SharedBy = "Synthetic Sender",
+        report.Share = new ReportShare { SourceProduct = "abduljalil-mcp", SourceReportId = "source-" + id, SharedBy = "Synthetic Sender",
             SharedNote = "Please check level 3.", ImportedUtc = "2026-12-15T08:00:00.0000000Z" };
         return report;
     }

@@ -109,7 +109,7 @@ namespace RvtMcp.Plugin
         {
             var others = loadedCompilers.Where(c => !string.IsNullOrEmpty(c.Item2) &&
                 !string.Equals(Path.GetDirectoryName(c.Item2), ownDirectory, StringComparison.OrdinalIgnoreCase)).ToArray();
-            return "rvt-mcp could not load its C# compiler. " +
+            return "abduljalil-mcp could not load its C# compiler. " +
                 (others.Length == 0 ? "" : "Another Revit add-in already loaded " +
                     string.Join("; ", others.Select(c => CompilerAssembly + " " + c.Item1 + " from " + AddinFolder(Path.GetDirectoryName(c.Item2)))) + ". ") +
                 "This is an add-in conflict inside Revit, not a script error: do not rewrite the script; report it to the user. Detail: " + detail;

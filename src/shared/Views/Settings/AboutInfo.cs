@@ -25,25 +25,26 @@ namespace RvtMcp.Plugin.Views.Settings
             if (string.IsNullOrWhiteSpace(version))
                 version = assembly.GetName().Version?.ToString() ?? "0.0.0";
 
-            var repository = "https://github.com/bimwright/rvt-mcp";
+            var repository = "https://github.com/abduljalil2020/rvt-mcp";
             return new AboutInfo
             {
-                ProductName = "rvt-mcp",
+                ProductName = "Abduljalil MCP",
                 PluginInformationalVersion = version,
                 RevitYear = revitYear ?? "-",
                 LicenseId = "Apache-2.0",
                 LicenseSourceUrl = CreateLicenseSourceUrl(version),
                 RepositoryUrl = repository,
                 IssuesUrl = repository + "/issues",
-                Author = "Khoa Le",
-                Copyright = "Copyright 2026 Khoa Le",
+                Author = "Abduljalil",
+                // The original copyright notice is required by the Apache-2.0 licence. Keep it.
+                Copyright = "Copyright 2026 Khoa Le (original rvt-mcp code)",
             };
         }
 
         public static string CreateLicenseSourceUrl(string informationalVersion)
         {
             var version = string.IsNullOrWhiteSpace(informationalVersion) ? "0.0.0" : informationalVersion.Trim();
-            return "https://github.com/bimwright/rvt-mcp/blob/" + CreateReference(version) + "/LICENSE";
+            return "https://github.com/abduljalil2020/rvt-mcp/blob/" + CreateReference(version) + "/LICENSE";
         }
 
         private static string CreateReference(string version)

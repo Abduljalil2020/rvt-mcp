@@ -47,7 +47,7 @@ public sealed class ClientSandboxProtocolTests
             var (toolError, tool) = await call("revit_get_current_view_info");
             Assert.True(toolError);
             Assert.Equal(ClientSandboxGuidance.Message, tool.Value<string>("error"));
-            Assert.StartsWith("CLIENT_SANDBOXED: rvt-mcp is running inside your MCP client's sandbox", tool.Value<string>("error"));
+            Assert.StartsWith("CLIENT_SANDBOXED: abduljalil-mcp is running inside your MCP client's sandbox", tool.Value<string>("error"));
             Assert.Equal("CLIENT_SANDBOXED", tool["target"].Value<string>("code"));
             Assert.False(tool["target"].Value<bool>("sent"));
             Assert.Equal("not_started", tool["target"].Value<string>("outcome"));

@@ -74,7 +74,7 @@ namespace RvtMcp.Plugin.Handlers
 
             if (!dryRun)
             {
-                using (var tx = new Transaction(doc, "RvtMcp: delete saved selection"))
+                using (var tx = new Transaction(doc, "Abduljalil MCP: delete saved selection"))
                 {
                     tx.Start();
                     try

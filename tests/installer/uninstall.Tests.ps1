@@ -47,7 +47,7 @@ function Test([string]$Name, [scriptblock]$Body) {
 }
 $discoveryNames = @('revit-2024.json','revit-2027.json','revit-2024-12345.json','revit-2027-23456.json','revit-2027-34567.json')
 $removableNames = @('rvt','server','spill') + $discoveryNames
-$keptNames = @('rvtmcp.config.json','locales','bake.db','bake.db-wal','baked','usage.jsonl','bake-audit.jsonl','firm-profiles','shared-parameters.txt','.migrated-from-bimwright','logs','revit-mcp.log','mcp-calls.jsonl','send-code-journal.jsonl','journal','captures','mcp-calls.version','notes.txt','custom')
+$keptNames = @('rvtmcp.config.json','locales','bake.db','bake.db-wal','baked','usage.jsonl','bake-audit.jsonl','firm-profiles','shared-parameters.txt','.migrated-from-abduljalil','logs','revit-mcp.log','mcp-calls.jsonl','send-code-journal.jsonl','journal','captures','mcp-calls.version','notes.txt','custom')
 function New-RootFixture {
     $root = Join-Path $testRoot ([guid]::NewGuid().ToString('N'))
     # Both server layouts: nested rvt\server (legacy root) and flat server\
@@ -62,13 +62,13 @@ function New-RootFixture {
     Set-Content "$root/bake-audit.jsonl" '{}'
     Set-Content "$root/firm-profiles/f.json" '{}'
     Set-Content "$root/shared-parameters.txt" 'p'
-    Set-Content "$root/.migrated-from-bimwright" 'm'
+    Set-Content "$root/.migrated-from-abduljalil" 'm'
     Set-Content "$root/revit-mcp.log" 'l'
     Set-Content "$root/mcp-calls.jsonl" 'l'
     Set-Content "$root/send-code-journal.jsonl" 'l'
     Set-Content "$root/logs/a.log" 'l'
-    Set-Content "$root/rvt/server/0.6.2/rvt-mcp.exe" 'exe'
-    Set-Content "$root/server/current/rvt-mcp.exe" 'exe'
+    Set-Content "$root/rvt/server/0.6.2/abduljalil-mcp.exe" 'exe'
+    Set-Content "$root/server/current/abduljalil-mcp.exe" 'exe'
     foreach ($name in $discoveryNames) { Set-Content -LiteralPath (Join-Path $root $name) '{}' }
     Set-Content "$root/spill/x.json" '{}'
     Set-Content "$root/journal/j.json" '{}'
@@ -125,9 +125,9 @@ try {
     }
     Test 'Uninstall removes both descriptor formats from current and legacy roots without touching siblings' {
         $fam = Join-Path $testRoot "fam-$([guid]::NewGuid().ToString('N'))"
-        $roots = @("$fam/Bimwright/rvt-mcp", "$fam/RvtMcp")
-        New-Item -ItemType Directory -Path ($roots + @("$fam/Bimwright/ipt-mcp")) -Force | Out-Null
-        Set-Content -LiteralPath "$fam/Bimwright/ipt-mcp/revit-2027-23456.json" '{}'
+        $roots = @("$fam/Abduljalil/abduljalil-mcp", "$fam/AbduljalilMcp")
+        New-Item -ItemType Directory -Path ($roots + @("$fam/Abduljalil/ipt-mcp")) -Force | Out-Null
+        Set-Content -LiteralPath "$fam/Abduljalil/ipt-mcp/revit-2027-23456.json" '{}'
         foreach ($root in $roots) {
             foreach ($name in $discoveryNames) { Set-Content -LiteralPath (Join-Path $root $name) '{}' }
             Set-Content -LiteralPath "$root/rvtmcp.config.json" '{}'
@@ -136,7 +136,7 @@ try {
             Assert-RootContents $root @('rvtmcp.config.json')
             Assert ($script:handled -contains 'step4-discovery' -and $script:failed.Count -eq 0) 'Cleanup not reported as successful'
         }
-        Assert (Test-Path -LiteralPath "$fam/Bimwright/ipt-mcp/revit-2027-23456.json") 'Sibling discovery file removed'
+        Assert (Test-Path -LiteralPath "$fam/Abduljalil/ipt-mcp/revit-2027-23456.json") 'Sibling discovery file removed'
     }
     Test 'Uninstall keeps lookalike filenames and directories instead of using a broad discovery glob' {
         $root = New-RootFixture
@@ -170,7 +170,7 @@ try {
     Test 'Uninstall root holding only removable items is removed' {
         $root = Join-Path $testRoot ([guid]::NewGuid().ToString('N'))
         New-Item -ItemType Directory -Path "$root/rvt/server/0.6.2", "$root/spill" -Force | Out-Null
-        Set-Content "$root/rvt/server/0.6.2/rvt-mcp.exe" 'exe'
+        Set-Content "$root/rvt/server/0.6.2/abduljalil-mcp.exe" 'exe'
         Set-Content "$root/spill/x.json" '{}'
         Set-Content "$root/revit-2027.json" '{}'
         $script:handled=@(); $script:skipped=@(); $script:failed=@()
@@ -190,7 +190,7 @@ try {
     Test 'Uninstall handles a root path containing brackets' {
         $root = Join-Path $testRoot 'root[1]'
         [IO.Directory]::CreateDirectory((Join-Path $root 'rvt\server\0.6.2')) | Out-Null
-        [IO.File]::WriteAllText((Join-Path $root 'rvt\server\0.6.2\rvt-mcp.exe'), 'exe')
+        [IO.File]::WriteAllText((Join-Path $root 'rvt\server\0.6.2\abduljalil-mcp.exe'), 'exe')
         [IO.File]::WriteAllText((Join-Path $root 'revit-2027.json'), '{}')
         [IO.File]::WriteAllText((Join-Path $root 'bake.db'), 'db')
         $script:handled=@(); $script:skipped=@(); $script:failed=@()
@@ -201,13 +201,13 @@ try {
     }
     Test 'Uninstall keeps a server copy that is still running and removes the rest' {
         $root = New-RootFixture
-        Copy-Item -LiteralPath "$env:WINDIR\System32\PING.EXE" -Destination "$root/rvt/server/0.6.2/rvt-mcp.exe" -Force
-        $proc = Start-Process -FilePath "$root\rvt\server\0.6.2\rvt-mcp.exe" -ArgumentList '-n','30','127.0.0.1' -WindowStyle Hidden -PassThru
+        Copy-Item -LiteralPath "$env:WINDIR\System32\PING.EXE" -Destination "$root/rvt/server/0.6.2/abduljalil-mcp.exe" -Force
+        $proc = Start-Process -FilePath "$root\rvt\server\0.6.2\abduljalil-mcp.exe" -ArgumentList '-n','30','127.0.0.1' -WindowStyle Hidden -PassThru
         try {
             Start-Sleep -Milliseconds 500
             $script:handled=@(); $script:skipped=@(); $script:failed=@()
             Invoke-Step4 -Root $root 3>$null 6>$null
-            Assert (Test-Path -LiteralPath "$root/rvt/server/0.6.2/rvt-mcp.exe") 'Running server copy was deleted'
+            Assert (Test-Path -LiteralPath "$root/rvt/server/0.6.2/abduljalil-mcp.exe") 'Running server copy was deleted'
             Assert ($script:failed -contains 'step4-discovery') 'In-use copy not reported as failure'
             Assert (-not (Test-Path -LiteralPath "$root/spill")) 'Spill cache was not removed'
             foreach ($name in $discoveryNames) { Assert (-not (Test-Path -LiteralPath (Join-Path $root $name))) "Discovery file $name survived alongside an in-use server" }
@@ -220,50 +220,50 @@ try {
     }
     Test 'Uninstall -Purge keeps the root while a server copy is still running' {
         $root = New-RootFixture
-        Copy-Item -LiteralPath "$env:WINDIR\System32\PING.EXE" -Destination "$root/rvt/server/0.6.2/rvt-mcp.exe" -Force
-        $proc = Start-Process -FilePath "$root\rvt\server\0.6.2\rvt-mcp.exe" -ArgumentList '-n','30','127.0.0.1' -WindowStyle Hidden -PassThru
+        Copy-Item -LiteralPath "$env:WINDIR\System32\PING.EXE" -Destination "$root/rvt/server/0.6.2/abduljalil-mcp.exe" -Force
+        $proc = Start-Process -FilePath "$root\rvt\server\0.6.2\abduljalil-mcp.exe" -ArgumentList '-n','30','127.0.0.1' -WindowStyle Hidden -PassThru
         try {
             Start-Sleep -Milliseconds 500
             $script:handled=@(); $script:skipped=@(); $script:failed=@()
             Invoke-Step4 -Root $root -Purge 3>$null 6>$null
-            Assert (Test-Path -LiteralPath "$root/rvt/server/0.6.2/rvt-mcp.exe") 'Running server copy was deleted'
+            Assert (Test-Path -LiteralPath "$root/rvt/server/0.6.2/abduljalil-mcp.exe") 'Running server copy was deleted'
             Assert (-not (Test-Path -LiteralPath "$root/rvtmcp.config.json") -and -not (Test-Path -LiteralPath "$root/logs")) '-Purge did not remove the rest'
             Assert ($script:failed -contains 'step4-discovery') 'In-use copy not reported as failure'
         } finally { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue; $null = $proc.WaitForExit(5000) }
     }
-    Test 'Uninstall -Purge removes product roots but never the Bimwright parent or siblings' {
+    Test 'Uninstall -Purge removes product roots but never the Abduljalil parent or siblings' {
         $fam = Join-Path $testRoot "fam-$([guid]::NewGuid().ToString('N'))"
-        New-Item -ItemType Directory -Path "$fam/Bimwright/rvt-mcp/server/current", "$fam/Bimwright/ipt-mcp", "$fam/Bimwright/Dwg", "$fam/RvtMcp/rvt/server/current" -Force | Out-Null
-        Set-Content -LiteralPath "$fam/Bimwright/rvt-mcp/server/current/rvt-mcp.exe" 'exe'
-        Set-Content -LiteralPath "$fam/Bimwright/rvt-mcp/rvtmcp.config.json" '{}'
-        Set-Content -LiteralPath "$fam/Bimwright/ipt-mcp/keep.txt" 'k'
-        Set-Content -LiteralPath "$fam/Bimwright/Dwg/keep.txt" 'k'
-        Set-Content -LiteralPath "$fam/RvtMcp/rvtmcp.config.json" '{}'
+        New-Item -ItemType Directory -Path "$fam/Abduljalil/abduljalil-mcp/server/current", "$fam/Abduljalil/ipt-mcp", "$fam/Abduljalil/Dwg", "$fam/AbduljalilMcp/rvt/server/current" -Force | Out-Null
+        Set-Content -LiteralPath "$fam/Abduljalil/abduljalil-mcp/server/current/abduljalil-mcp.exe" 'exe'
+        Set-Content -LiteralPath "$fam/Abduljalil/abduljalil-mcp/rvtmcp.config.json" '{}'
+        Set-Content -LiteralPath "$fam/Abduljalil/ipt-mcp/keep.txt" 'k'
+        Set-Content -LiteralPath "$fam/Abduljalil/Dwg/keep.txt" 'k'
+        Set-Content -LiteralPath "$fam/AbduljalilMcp/rvtmcp.config.json" '{}'
         $script:handled=@(); $script:skipped=@(); $script:failed=@()
-        Invoke-Step4 -Root "$fam/Bimwright/rvt-mcp" -Purge
-        Invoke-Step4 -Root "$fam/RvtMcp" -Purge
-        Assert (-not (Test-Path -LiteralPath "$fam/Bimwright/rvt-mcp")) 'new root survived -Purge'
-        Assert (-not (Test-Path -LiteralPath "$fam/RvtMcp")) 'legacy root survived -Purge'
-        Assert (Test-Path -LiteralPath "$fam/Bimwright") 'Bimwright family parent removed'
-        Assert ((Get-Content -LiteralPath "$fam/Bimwright/ipt-mcp/keep.txt" -Raw).Trim() -eq 'k') 'ipt-mcp sibling touched'
-        Assert ((Get-Content -LiteralPath "$fam/Bimwright/Dwg/keep.txt" -Raw).Trim() -eq 'k') 'Dwg sibling touched'
+        Invoke-Step4 -Root "$fam/Abduljalil/abduljalil-mcp" -Purge
+        Invoke-Step4 -Root "$fam/AbduljalilMcp" -Purge
+        Assert (-not (Test-Path -LiteralPath "$fam/Abduljalil/abduljalil-mcp")) 'new root survived -Purge'
+        Assert (-not (Test-Path -LiteralPath "$fam/AbduljalilMcp")) 'legacy root survived -Purge'
+        Assert (Test-Path -LiteralPath "$fam/Abduljalil") 'Abduljalil family parent removed'
+        Assert ((Get-Content -LiteralPath "$fam/Abduljalil/ipt-mcp/keep.txt" -Raw).Trim() -eq 'k') 'ipt-mcp sibling touched'
+        Assert ((Get-Content -LiteralPath "$fam/Abduljalil/Dwg/keep.txt" -Raw).Trim() -eq 'k') 'Dwg sibling touched'
     }
     Test 'Uninstall of the new layout removes server\ and discovery files, keeps data' {
         $fam = Join-Path $testRoot "fam-$([guid]::NewGuid().ToString('N'))"
-        New-Item -ItemType Directory -Path "$fam/Bimwright/rvt-mcp/server/current", "$fam/Bimwright/rvt-mcp/server/0.6.2", "$fam/Bimwright/rvt-mcp/spill", "$fam/Bimwright/ipt-mcp" -Force | Out-Null
-        Set-Content -LiteralPath "$fam/Bimwright/rvt-mcp/server/current/rvt-mcp.exe" 'exe'
-        Set-Content -LiteralPath "$fam/Bimwright/rvt-mcp/server/0.6.2/rvt-mcp.exe" 'exe'
-        Set-Content -LiteralPath "$fam/Bimwright/rvt-mcp/revit-2027.json" '{}'
-        Set-Content -LiteralPath "$fam/Bimwright/rvt-mcp/spill/x.json" '{}'
-        Set-Content -LiteralPath "$fam/Bimwright/rvt-mcp/rvtmcp.config.json" '{}'
-        Set-Content -LiteralPath "$fam/Bimwright/ipt-mcp/keep.txt" 'k'
+        New-Item -ItemType Directory -Path "$fam/Abduljalil/abduljalil-mcp/server/current", "$fam/Abduljalil/abduljalil-mcp/server/0.6.2", "$fam/Abduljalil/abduljalil-mcp/spill", "$fam/Abduljalil/ipt-mcp" -Force | Out-Null
+        Set-Content -LiteralPath "$fam/Abduljalil/abduljalil-mcp/server/current/abduljalil-mcp.exe" 'exe'
+        Set-Content -LiteralPath "$fam/Abduljalil/abduljalil-mcp/server/0.6.2/abduljalil-mcp.exe" 'exe'
+        Set-Content -LiteralPath "$fam/Abduljalil/abduljalil-mcp/revit-2027.json" '{}'
+        Set-Content -LiteralPath "$fam/Abduljalil/abduljalil-mcp/spill/x.json" '{}'
+        Set-Content -LiteralPath "$fam/Abduljalil/abduljalil-mcp/rvtmcp.config.json" '{}'
+        Set-Content -LiteralPath "$fam/Abduljalil/ipt-mcp/keep.txt" 'k'
         $script:handled=@(); $script:skipped=@(); $script:failed=@()
-        Invoke-Step4 -Root "$fam/Bimwright/rvt-mcp"
-        Assert (-not (Test-Path -LiteralPath "$fam/Bimwright/rvt-mcp/server")) 'server dir not removed'
-        Assert (-not (Test-Path -LiteralPath "$fam/Bimwright/rvt-mcp/revit-2027.json")) 'discovery file not removed'
-        Assert (-not (Test-Path -LiteralPath "$fam/Bimwright/rvt-mcp/spill")) 'spill not removed'
-        Assert (Test-Path -LiteralPath "$fam/Bimwright/rvt-mcp/rvtmcp.config.json") 'personal data removed'
-        Assert ((Get-Content -LiteralPath "$fam/Bimwright/ipt-mcp/keep.txt" -Raw).Trim() -eq 'k') 'sibling product touched'
+        Invoke-Step4 -Root "$fam/Abduljalil/abduljalil-mcp"
+        Assert (-not (Test-Path -LiteralPath "$fam/Abduljalil/abduljalil-mcp/server")) 'server dir not removed'
+        Assert (-not (Test-Path -LiteralPath "$fam/Abduljalil/abduljalil-mcp/revit-2027.json")) 'discovery file not removed'
+        Assert (-not (Test-Path -LiteralPath "$fam/Abduljalil/abduljalil-mcp/spill")) 'spill not removed'
+        Assert (Test-Path -LiteralPath "$fam/Abduljalil/abduljalil-mcp/rvtmcp.config.json") 'personal data removed'
+        Assert ((Get-Content -LiteralPath "$fam/Abduljalil/ipt-mcp/keep.txt" -Raw).Trim() -eq 'k') 'sibling product touched'
     }
     Test 'IC-PKG-02 uninstall.ps1 wrapper forwards parameters and exit code to uninstall-all.ps1' {
         $wrapDir = Join-Path $testRoot ('wrap-' + [guid]::NewGuid().ToString('N'))

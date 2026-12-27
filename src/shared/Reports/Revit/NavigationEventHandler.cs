@@ -260,7 +260,7 @@ namespace RvtMcp.Plugin.Reports.Revit
             ReportActivityLog.Record(obj, AuthToken.RevitVersion);
         }
 
-        public string GetName() => "Bimwright Reports navigation";
+        public string GetName() => "Abduljalil Reports navigation";
 
         public void Dispose()
         {

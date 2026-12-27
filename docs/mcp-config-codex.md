@@ -1,6 +1,6 @@
 # MCP Configuration for OpenAI Codex (CLI, Desktop, IDE Extension)
 
-> **Audience:** anyone wiring `rvt-mcp.exe` (or any other stdio MCP server) into one of OpenAI's Codex clients.
+> **Audience:** anyone wiring `abduljalil-mcp.exe` (or any other stdio MCP server) into one of OpenAI's Codex clients.
 > **Last verified:** 2026-09-25 against `developers.openai.com/codex/mcp`, `developers.openai.com/codex/config-reference`, and the open `openai/codex` issue tracker.
 > **Canonical procedure:** [mcp-client-wiring.md](mcp-client-wiring.md) - this file is the deeper per-vendor reference.
 
@@ -41,18 +41,18 @@ Codex uses **TOML**, not JSON. The MCP server registry lives under tables named 
 ### Minimal stdio entry for RvtMcp
 
 ```toml
-[mcp_servers.rvt-mcp]
-command = "C:\\Users\\<user>\\AppData\\Local\\Bimwright\\rvt-mcp\\server\\current\\rvt-mcp.exe"
+[mcp_servers.abduljalil-mcp]
+command = "C:\\Users\\<user>\\AppData\\Local\\Abduljalil\\abduljalil-mcp\\server\\current\\abduljalil-mcp.exe"
 args = []
 ```
 
 ### Full entry with all knobs
 
 ```toml
-[mcp_servers.rvt-mcp]
-command = "C:\\Users\\<user>\\AppData\\Local\\Bimwright\\rvt-mcp\\server\\current\\rvt-mcp.exe"
+[mcp_servers.abduljalil-mcp]
+command = "C:\\Users\\<user>\\AppData\\Local\\Abduljalil\\abduljalil-mcp\\server\\current\\abduljalil-mcp.exe"
 args = ["--target", "2024"]         # optional: pin a Revit calendar year (4 digits, never R-codes)
-cwd = "%LOCALAPPDATA%\\Bimwright\\rvt-mcp"      # optional: working dir for the process
+cwd = "%LOCALAPPDATA%\\Abduljalil\\abduljalil-mcp"      # optional: working dir for the process
 
 # Lifecycle
 enabled = true                       # default true; set false to keep entry but disable
@@ -66,13 +66,13 @@ disabled_tools = ["revit_send_code_to_revit"]   # deny list - applied after allo
 default_tools_approval_mode = "auto" # "auto" | "prompt" | "approve" (auto = no prompt, approve = always ask)
 
 # Per-tool approval override
-[mcp_servers.rvt-mcp.tools.revit_batch_execute]
+[mcp_servers.abduljalil-mcp.tools.revit_batch_execute]
 approval_mode = "prompt"             # ask before each revit_batch_execute call even if server default is "auto"
 
 # Environment variables passed to the server process
-[mcp_servers.rvt-mcp.env]
-BIMWRIGHT_READ_ONLY = "0"
-BIMWRIGHT_TOOLSETS = "query,create,view,sheets,families"
+[mcp_servers.abduljalil-mcp.env]
+ABDULJALIL_READ_ONLY = "0"
+ABDULJALIL_TOOLSETS = "query,create,view,sheets,families"
 ```
 
 `tool_timeout_sec` is the client's own deadline. IFC export defaults to a 600-second plugin wait; other long tools also accept up to 900 seconds. Use a client deadline above that budget plus transport grace, as in the example. Increasing `timeout_seconds` on the tool cannot override a shorter client deadline. The client default in the reference below is unchanged.
@@ -127,16 +127,16 @@ You can edit `config.toml` by hand OR use the CLI:
 
 ```bash
 # Basic stdio
-codex mcp add rvt-mcp -- "%LOCALAPPDATA%\\Bimwright\\rvt-mcp\\server\\current\\rvt-mcp.exe"
+codex mcp add abduljalil-mcp -- "%LOCALAPPDATA%\\Abduljalil\\abduljalil-mcp\\server\\current\\abduljalil-mcp.exe"
 
 # With env vars
-codex mcp add rvt-mcp \
-  --env BIMWRIGHT_READ_ONLY=0 \
-  --env BIMWRIGHT_TOOLSETS=query,create,view \
-  -- "%LOCALAPPDATA%\\Bimwright\\rvt-mcp\\server\\current\\rvt-mcp.exe"
+codex mcp add abduljalil-mcp \
+  --env ABDULJALIL_READ_ONLY=0 \
+  --env ABDULJALIL_TOOLSETS=query,create,view \
+  -- "%LOCALAPPDATA%\\Abduljalil\\abduljalil-mcp\\server\\current\\abduljalil-mcp.exe"
 
 # Pin a specific Revit year
-codex mcp add rvt-mcp-2024 -- "%LOCALAPPDATA%\\Bimwright\\rvt-mcp\\server\\current\\rvt-mcp.exe" --target 2024
+codex mcp add abduljalil-mcp-2024 -- "%LOCALAPPDATA%\\Abduljalil\\abduljalil-mcp\\server\\current\\abduljalil-mcp.exe" --target 2024
 ```
 
 The `--` separates Codex's own flags from the command + args passed to the MCP server, identical convention to `claude mcp add`.
@@ -145,7 +145,7 @@ Other commands:
 
 ```bash
 codex mcp list             # show all configured servers
-codex mcp remove rvt-mcp   # delete entry
+codex mcp remove abduljalil-mcp   # delete entry
 # Inside an active session:
 /mcp                       # show connection status + tools
 ```
@@ -163,7 +163,7 @@ Codex supports per-project config overrides at `<project-root>/.codex/config.tom
 In `~/.codex/config.toml`:
 
 ```toml
-[projects."D:/Projects/bimwright/rvt-mcp"]
+[projects."D:/Projects/abduljalil2020/rvt-mcp"]
 trust_level = "trusted"
 ```
 
@@ -196,13 +196,13 @@ Status as of 2026-05-22: **issue still open**, no patch released. If your instal
 The installer **no longer edits client configs** - connect Codex with the procedure in [mcp-client-wiring.md](mcp-client-wiring.md):
 
 ```powershell
-codex mcp add rvt-mcp -- "$env:LOCALAPPDATA\Bimwright\rvt-mcp\server\current\rvt-mcp.exe"
-codex mcp get rvt-mcp --json
+codex mcp add abduljalil-mcp -- "$env:LOCALAPPDATA\Abduljalil\abduljalil-mcp\server\current\abduljalil-mcp.exe"
+codex mcp get abduljalil-mcp --json
 ```
 
 It writes to **user-scope** `~/.codex/config.toml`, which is the only file Codex Desktop reads. CLI and IDE extension also read this file, so a single registration covers all three Codex surfaces. ✅
 
-Watch for legacy entries from the previous `bimwright-rvt-r22..r27` naming - report them and remove only with the user's consent. Orphan `[mcp_servers.<name>.env]` tables left behind by hand edits break the whole config with `invalid transport`.
+Watch for legacy entries from the previous `abduljalil-rvt-r22..r27` naming - report them and remove only with the user's consent. Orphan `[mcp_servers.<name>.env]` tables left behind by hand edits break the whole config with `invalid transport`.
 
 After wiring:
 

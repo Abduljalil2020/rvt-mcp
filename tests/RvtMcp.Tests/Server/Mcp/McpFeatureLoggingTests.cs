@@ -351,7 +351,7 @@ public sealed class McpFeatureLoggingTests : IDisposable
 
     private string ReadLog()
     {
-        var path = Path.Combine(_root, "Bimwright", "rvt-mcp", "rvt-mcp.log");
+        var path = Path.Combine(_root, "Abduljalil", "abduljalil-mcp", "abduljalil-mcp.log");
         Assert.True(File.Exists(path), "Expected DiagnosticLog file at " + path);
         return File.ReadAllText(path);
     }

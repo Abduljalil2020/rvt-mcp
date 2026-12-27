@@ -34,9 +34,16 @@ public sealed class McpAddinDiscoveryTests : IDisposable
     [Fact]
     public void Own_plugin_and_official_Autodesk_MCP_do_not_trigger_coexistence()
     {
-        Manifest("RvtMcp", "RvtMcp.Plugin.App", "{d50b0e16-5a4e-47e6-87ea-fa2890c758e3}");
+        Manifest("Abduljalil MCP", "RvtMcp.Plugin.App", assembly: Path.Combine(Direct, "AbduljalilMcp.Plugin.dll"));
         Manifest("Autodesk Revit Public MCP Server", "Autodesk.RevitMcpServer.Addin.Application", "92B7CFF4-4B9A-4F84-85EB-4024F8BA97F9", "ADSK", clientId: true);
         Assert.Empty(Scan());
+    }
+
+    [Fact]
+    public void Original_rvt_mcp_installed_beside_this_plugin_is_reported()
+    {
+        Manifest("rvt-mcp", "RvtMcp.Plugin.App", assembly: Path.Combine(Direct, "RvtMcp.Plugin.dll"));
+        Assert.Equal(new[] { "rvt-mcp" }, Scan());
     }
 
     [Fact]
@@ -50,7 +57,7 @@ public sealed class McpAddinDiscoveryTests : IDisposable
     [Fact]
     public void PyRevit_loader_never_triggers_coexistence_but_another_MCP_still_does()
     {
-        // Issue #68: pyRevit's MCP server is the separate `pyrevit mcp` CLI; its loader add-in must not turn rvt-mcp off.
+        // Issue #68: pyRevit's MCP server is the separate `pyrevit mcp` CLI; its loader add-in must not turn abduljalil-mcp off.
         Manifest("pyRevit MCP", "PyRevitLoader.PyRevitLoaderApplication", "B39107C3-A1D7-47F4-A5A1-532DDF6EDB5D", "eirannejad");
         Manifest("Other MCP", "AnotherVendor.McpServer.Application");
         Assert.Equal(new[] { "Other MCP" }, Scan());
