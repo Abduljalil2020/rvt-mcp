@@ -63,7 +63,7 @@ namespace RvtMcp.Plugin.Handlers
                 return CommandResult.Fail("A " + source.ViewType + " view named '" + newName + "' already exists. Choose another new_name.");
 
             View copy;
-            using (var tx = new Transaction(doc, "RvtMcp: duplicate view"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: duplicate view"))
             {
                 tx.Start();
                 try

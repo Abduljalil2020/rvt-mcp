@@ -84,9 +84,9 @@ namespace RvtMcp.Plugin.Views.Settings
             _toolsViewModel = toolsViewModel ?? throw new ArgumentNullException(nameof(toolsViewModel));
             _aboutInfo = AboutInfoProvider.Create(Assembly.GetExecutingAssembly(), _viewModel.RevitYear);
             DataContext = _viewModel;
-            Width = 660;
+            Width = 840;
             Height = 640;
-            MinWidth = 594;
+            MinWidth = 760;
             MinHeight = 480;
             MaxWidth = Width * 1.1;
             MaxHeight = Height * 1.1;
@@ -103,20 +103,25 @@ namespace RvtMcp.Plugin.Views.Settings
             ScrollBarFadeBehavior.SetIsEnabled(this, true);
 
             var root = new Grid();
-            root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(SettingsStyles.SidebarWidth) });
+            root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
             root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-            root.Children.Add(BuildHeader());
-            _tabs = new TabControl { Margin = new Thickness(20, 6, 20, 0) };
+            // The dark navigation column runs the full height; the footer belongs to the page beside it.
+            var sidebar = new Border { Background = BimwrightStyles.Ink };
+            Grid.SetRowSpan(sidebar, 2);
+            root.Children.Add(sidebar);
+            _tabs = new TabControl { Tag = BuildHeader() };
+            Grid.SetColumnSpan(_tabs, 2);
             AddTab(SettingsTab.General, BuildGeneral(), scroll: true);
             AddTab(SettingsTab.Toast, BuildToast(), scroll: true);
             // The grid scrolls itself; an outer ScrollViewer would defeat row virtualization.
             AddTab(SettingsTab.Tools, BuildTools(), scroll: false);
             AddTab(SettingsTab.About, BuildAbout(), scroll: true);
-            Grid.SetRow(_tabs, 1);
             root.Children.Add(_tabs);
             var footer = BuildFooter();
-            Grid.SetRow(footer, 2);
+            Grid.SetRow(footer, 1);
+            Grid.SetColumn(footer, 1);
             root.Children.Add(footer);
             Content = root;
             BindControls();
@@ -237,6 +242,7 @@ namespace RvtMcp.Plugin.Views.Settings
         {
             var item = new TabItem
             {
+                Tag = SettingsStyles.TabIcon(key),
                 // Scrolling pages borrow the right gutter so the scrollbar never touches the cards.
                 Content = scroll
                     ? new ScrollViewer { Content = content, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = false, Margin = new Thickness(0, 0, -16, 0) }
@@ -248,13 +254,21 @@ namespace RvtMcp.Plugin.Views.Settings
 
         private UIElement BuildHeader()
         {
-            var subtitle = new Run { FontWeight = FontWeights.Normal, Foreground = SettingsStyles.Secondary };
+            var subtitle = new TextBlock { FontSize = 12, Foreground = BimwrightStyles.OnInkSoft, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 2, 0, 0) };
             _localizedText.Add(() => subtitle.Text = SettingsText.Text("settings.header.subtitle", "Settings"));
-            var header = new TextBlock { FontSize = 16, FontWeight = FontWeights.SemiBold, Margin = new Thickness(20, 14, 20, 0), ToolTip = BrandAssets.ProductTag };
-            header.Inlines.Add(new Run(BrandAssets.WordmarkLeft) { Foreground = SettingsStyles.BrandBim });
-            header.Inlines.Add(new Run(BrandAssets.WordmarkRight) { Foreground = SettingsStyles.BrandWright });
-            header.Inlines.Add(new Run("  |  ") { FontWeight = FontWeights.Normal, Foreground = SettingsStyles.NeutralDot });
-            header.Inlines.Add(subtitle);
+            var name = new TextBlock { FontSize = 15, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, FlowDirection = FlowDirection.LeftToRight };
+            name.Inlines.Add(new Run(BrandAssets.WordmarkLeft) { Foreground = SettingsStyles.Surface });
+            name.Inlines.Add(new Run(BrandAssets.WordmarkRight) { Foreground = BimwrightStyles.Amber });
+            var header = new StackPanel { Margin = new Thickness(12, 22, 12, 20), ToolTip = BrandAssets.ProductTag };
+            // The mark's own square is as dark as the sidebar, so it sits on a light plate.
+            header.Children.Add(new Border
+            {
+                Width = 52, Height = 52, CornerRadius = new CornerRadius(14), Background = BimwrightStyles.InkRaised, Margin = new Thickness(0, 0, 0, 10),
+                FlowDirection = FlowDirection.LeftToRight,
+                Child = new Image { Source = ReportAssets.Mark, Width = 40, Height = 40 }
+            });
+            header.Children.Add(name);
+            header.Children.Add(subtitle);
             return header;
         }
 
@@ -731,7 +745,7 @@ namespace RvtMcp.Plugin.Views.Settings
         private static StackPanel Page() => new StackPanel { Margin = new Thickness(0, 0, 16, 4) };
 
         private static TextBlock SectionTitleText() =>
-            new TextBlock { FontSize = 14, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6) };
+            new TextBlock { FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = SettingsStyles.Blue, Margin = new Thickness(4, 0, 4, 6) };
 
         private static TextBlock RowLabelText() =>
             new TextBlock { FontSize = 13, TextWrapping = TextWrapping.Wrap };
@@ -811,7 +825,7 @@ namespace RvtMcp.Plugin.Views.Settings
                 Background = SettingsStyles.Surface,
                 BorderBrush = SettingsStyles.Line,
                 BorderThickness = new Thickness(1),
-                CornerRadius = new CornerRadius(8),
+                CornerRadius = new CornerRadius(12),
                 Margin = new Thickness(0, 0, 0, 16),
                 Child = stack,
             };

@@ -131,7 +131,7 @@ namespace RvtMcp.Plugin.Handlers
             int succeeded = 0;
             int elementCount = targets.Count;
 
-            using (var tx = new Transaction(doc, "RvtMcp: clear element overrides"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: clear element overrides"))
             {
                 tx.Start();
                 try

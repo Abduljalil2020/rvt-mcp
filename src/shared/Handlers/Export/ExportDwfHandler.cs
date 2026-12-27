@@ -134,13 +134,13 @@ namespace RvtMcp.Plugin.Handlers
                 {
                     var dwfxOpts = new DWFXExportOptions();
                     dwfxOpts.ExportObjectData = true;
-                    ExportTransaction.Run(doc, "RvtMcp: export DWFx", () => doc.Export(outputFolder, baseName, viewSet, dwfxOpts));
+                    ExportTransaction.Run(doc, "Abduljalil MCP: export DWFx", () => doc.Export(outputFolder, baseName, viewSet, dwfxOpts));
                 }
                 else
                 {
                     var dwfOpts = new DWFExportOptions();
                     dwfOpts.ExportObjectData = true;
-                    ExportTransaction.Run(doc, "RvtMcp: export DWF", () => doc.Export(outputFolder, baseName, viewSet, dwfOpts));
+                    ExportTransaction.Run(doc, "Abduljalil MCP: export DWF", () => doc.Export(outputFolder, baseName, viewSet, dwfOpts));
                 }
             }
             catch (Exception ex)

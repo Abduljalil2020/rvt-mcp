@@ -155,7 +155,7 @@ namespace RvtMcp.Plugin.Handlers
             var errors = new List<object>();
             var successfullyChanged = 0;
 
-            using (var tx = new Transaction(doc, "RvtMcp: replace type"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: replace type"))
             {
                 try
                 {

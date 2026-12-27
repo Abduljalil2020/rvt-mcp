@@ -43,7 +43,7 @@ namespace RvtMcp.Plugin.Handlers
             var changed = new List<string>();
             var skipped = new List<object>();
 
-            using (var tx = new Transaction(doc, "RvtMcp: Set project info"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: Set project info"))
             {
                 tx.Start();
                 try

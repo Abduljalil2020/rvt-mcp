@@ -169,7 +169,7 @@ namespace RvtMcp.Plugin.Handlers
 
             var point = new XYZ(xMm.Value / ScheduleLayoutContract.MillimetersPerFoot, yMm.Value / ScheduleLayoutContract.MillimetersPerFoot, 0);
 
-            using (var tx = new Transaction(doc, "RvtMcp: place schedule on sheet"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: place schedule on sheet"))
             {
                 tx.Start();
                 try

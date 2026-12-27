@@ -100,7 +100,7 @@ namespace RvtMcp.Plugin.Handlers
                     + " view. Use a " + parentType.ViewFamily + " type" + (parentType.ViewFamily == ViewFamily.CeilingPlan ? "." : " or a Detail type."));
 
             View calloutView = null;
-            using (var tx = new Transaction(doc, "RvtMcp: create callout view"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: create callout view"))
             {
                 tx.Start();
                 try

@@ -156,7 +156,7 @@ namespace RvtMcp.Plugin.Handlers
             int succeeded = 0;
             var failed = new List<object>();
 
-            using (var tx = new Transaction(doc, "RvtMcp: override element graphics"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: override element graphics"))
             {
                 tx.Start();
                 try

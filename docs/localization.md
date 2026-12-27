@@ -22,7 +22,7 @@ Accepted values: `auto`, or one of the 16 shipped codes - `ar`, `en`, `zh-CN`,
 `auto`. A missing key inside a locale falls back to the English string; a
 missing catalog falls back to English entirely.
 
-Pick a language via the **Language** button in the ribbon slide-out (RvtMcp
+Pick a language via the **Language** button in the ribbon slide-out (Abduljalil MCP
 panel → expand the slide-out) - it opens **Settings → General → Language**.
 The language combo always shows the *effective* language, including when the
 env var is overriding. Selection persists across restarts unless

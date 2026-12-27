@@ -317,10 +317,9 @@ remaining title space. The taskbar title stays short and accessibility help reta
 the full host details. Host changes update the hovered text; stopped/unknown clears
 stale endpoints. Hide resets the hover state. Dragging, Wide double-click
 maximize/restore and the title system menu are preserved.
-The Reports/Settings stack uses original vector icons, tooltips and accessible
-names. An optional host-ribbon adapter hides labels and enlarges those two icons;
-if the host cannot support it, labelled commands remain available. MCP/History/Toast,
-Language and Bake Inbox behavior is preserved.
+The ribbon stacks Reports, History and Settings as three labelled rows with vector
+icons, tooltips and accessible names. Toast and Language are in the panel slide-out.
+In Wide the selected report comes first and the report list is on the other side.
 
 Wide and Compact keep separate transient reading bookmarks for the current report.
 Brief opacity effects and wheel easing honor Windows client-area animation preferences;

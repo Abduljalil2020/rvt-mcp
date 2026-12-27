@@ -4,13 +4,18 @@
 
 ## Ribbon Controls
 
-Open **Add-Ins -> RvtMcp** in Revit:
+Open **Add-Ins -> Abduljalil MCP** in Revit:
 
 - **MCP: ON / OFF** - start or stop the local transport listener (`autoStartTransport` remembers your choice across restarts).
+A separator, then three labelled rows:
+
 - **History** - search past tool calls in the session and review **Issues** (recorded warnings, errors, and failure decisions).
 - **Reports** - open agent-submitted task reports with clickable `revit:` links that select elements or open views.
+
+In the panel slide-out:
+
 - **Toast** - toggle live completion notifications (on by default).
-- **Language** (in the ribbon slide-out) - opens **Settings -> General -> Language** to switch among 15 supported UI languages (`ABDULJALIL_UI_LANGUAGE` overrides). Tool names and wire payloads always stay English. See [localization.md](localization.md).
+- **Language** - opens **Settings -> General -> Language** to switch among 15 supported UI languages (`ABDULJALIL_UI_LANGUAGE` overrides). Tool names and wire payloads always stay English. See [localization.md](localization.md).
 
 ## Activity Toasts
 

@@ -79,7 +79,7 @@ namespace RvtMcp.Plugin.Handlers
                     return Error(filterError, resolvedViewId, view.Name, null, null);
             }
 
-            using (var tx = new Transaction(doc, "RvtMcp: set view phase"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: set view phase"))
             {
                 tx.Start();
                 try

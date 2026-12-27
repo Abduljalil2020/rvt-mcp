@@ -82,7 +82,7 @@ namespace RvtMcp.Plugin.Handlers
             }
 
             var results = new List<object>();
-            using (var tx = new Transaction(doc, "RvtMcp: grid bubble elbow"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: grid bubble elbow"))
             {
                 tx.Start();
                 try

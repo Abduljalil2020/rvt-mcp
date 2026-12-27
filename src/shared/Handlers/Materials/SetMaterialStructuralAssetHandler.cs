@@ -133,7 +133,7 @@ namespace RvtMcp.Plugin.Handlers
             if (shearModulusMpa.HasValue)
                 fields["shear_modulus_mpa"] = new { status = "set", value = shearModulusMpa.Value };
 
-            using (var tx = new Transaction(doc, "RvtMcp: set material structural asset"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: set material structural asset"))
             {
                 tx.Start();
                 try

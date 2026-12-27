@@ -173,7 +173,7 @@ namespace RvtMcp.Plugin.Handlers
             }
             else
             {
-                using (var tx = new Transaction(doc, "RvtMcp: tag all by category"))
+                using (var tx = new Transaction(doc, "Abduljalil MCP: tag all by category"))
                 {
                     tx.Start();
                     try

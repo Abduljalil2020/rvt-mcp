@@ -171,7 +171,7 @@ namespace RvtMcp.Plugin.Handlers
             }
 
             double maxErrorMm;
-            using (var tx = new Transaction(doc, "RvtMcp: align viewports"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: align viewports"))
             {
                 tx.Start();
                 try

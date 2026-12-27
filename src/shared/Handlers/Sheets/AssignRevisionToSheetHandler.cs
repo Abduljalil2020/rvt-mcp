@@ -107,7 +107,7 @@ namespace RvtMcp.Plugin.Handlers
             var targetRevisionId = revision.Id;
             var sheetResultDtos = new List<object>();
 
-            using (var tx = new Transaction(doc, "RvtMcp: assign revision to sheet"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: assign revision to sheet"))
             {
                 tx.Start();
                 try

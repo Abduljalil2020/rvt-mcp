@@ -41,7 +41,7 @@ namespace RvtMcp.Plugin.Handlers
                 return CommandResult.Fail("start and end points are identical.");
             var line = Line.CreateBound(start, end);
 
-            using (var tx = new Transaction(doc, "RvtMcp: Create structural wall"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: Create structural wall"))
             {
                 tx.Start();
                 try

@@ -56,7 +56,7 @@ namespace RvtMcp.Plugin.Handlers
                     return CommandResult.Fail("Cannot modify crop bounds on a view with a non-rectangular edited crop boundary. Reset the crop shape first. Nothing was changed.");
             }
 
-            using (var tx = new Transaction(doc, "RvtMcp: Set view crop"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: Set view crop"))
             {
                 tx.Start();
                 try

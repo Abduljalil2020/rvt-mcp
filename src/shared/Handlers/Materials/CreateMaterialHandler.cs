@@ -85,7 +85,7 @@ namespace RvtMcp.Plugin.Handlers
             var materialClass = request.Value<string>("material_class");
             var materialCategory = request.Value<string>("material_category");
 
-            using (var tx = new Transaction(doc, "RvtMcp: create material"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: create material"))
             {
                 tx.Start();
                 try

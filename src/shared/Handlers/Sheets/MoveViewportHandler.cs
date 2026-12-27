@@ -79,7 +79,7 @@ namespace RvtMcp.Plugin.Handlers
             double errorMm = 0;
             if (!dryRun)
             {
-                using (var tx = new Transaction(doc, "RvtMcp: move viewport"))
+                using (var tx = new Transaction(doc, "Abduljalil MCP: move viewport"))
                 {
                     tx.Start();
                     try

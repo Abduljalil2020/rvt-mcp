@@ -130,7 +130,7 @@ namespace RvtMcp.Plugin.Handlers
 
             SelectionFilterElement filterElement = null;
 
-            using (var tx = new Transaction(doc, "RvtMcp: save selection"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: save selection"))
             {
                 tx.Start();
                 try

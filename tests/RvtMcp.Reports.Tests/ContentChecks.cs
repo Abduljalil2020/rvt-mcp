@@ -103,8 +103,8 @@ internal static class ContentChecks
         {
             var body = s.Wide.Body;
             var valves = BodyLinks(body).First();
-            Expect(Text(valves) == "6 valves V-01…V-06" && ColorOf(valves.Foreground) == Hex(0x007ACC) && valves.Cursor == Cursors.Hand,
-                "live link is blue with a hand cursor");
+            Expect(Text(valves) == "6 valves V-01…V-06" && ColorOf(valves.Foreground) == Hex(0x0E7C7B) && valves.Cursor == Cursors.Hand,
+                "live link is teal with a hand cursor");
             Expect((valves.ToolTip as ToolTip)?.Content == null, "link tooltip content is deferred until opening");
             Click(valves);
             var request = s.Navigation.Requests.Single();
@@ -149,7 +149,7 @@ internal static class ContentChecks
             s.Runtime.SetActive(DemoData.ActivePump);
             Pump();
             Expect(ReferenceEquals(body.Document, doc) && ReferenceEquals(BodyLinks(body).First(), connector), "same FlowDocument after the switch");
-            Expect(ColorOf(connector.Foreground) == Hex(0x007ACC) && TipLines(connector).Last() == L.T("reports.link.tip.select"),
+            Expect(ColorOf(connector.Foreground) == Hex(0x0E7C7B) && TipLines(connector).Last() == L.T("reports.link.tip.select"),
                 "the pump link turns live and its tooltip says a click selects");
             Expect(ColorOf(BodyLinks(body).ElementAt(1).Foreground) == Hex(0x94A3B8), "the DEMO-A link turns dim");
             Click(connector);
@@ -345,7 +345,7 @@ internal static class ContentChecks
             Click(view.QuickPreviewButton);
             Expect(s.ViewModel.IsQuickPreviewActive && view.QuickPreviewButton.IsChecked == true, "quick preview toggles ON for active model changes");
             Expect(s.Navigation.PreviewRequests.Last().RestoreOnly == false && s.Navigation.PreviewRequests.Last().Elements.Count > 0, "quick preview sends Added/Modified elements");
-            Expect(ColorOf(s.Window.StatusText.Foreground) == Hex(0x00548C) && ColorOf(s.Window.StatusDot.Fill) == Hex(0x007ACC), "quick preview isolate shows Success status");
+            Expect(ColorOf(s.Window.StatusText.Foreground) == Hex(0x0B5C5B) && ColorOf(s.Window.StatusDot.Fill) == Hex(0x0E7C7B), "quick preview isolate shows Success status");
             Click(view.QuickPreviewButton);
             Expect(!s.ViewModel.IsQuickPreviewActive && view.QuickPreviewButton.IsChecked == false && s.Navigation.PreviewRequests.Last().RestoreOnly,
                 "second click restores the active view");

@@ -44,27 +44,6 @@ namespace RvtMcp.Plugin
             }
         }
 
-        public static BitmapSource CreateHistoryIcon(int size)
-        {
-            using (var bmp = new Bitmap(size, size))
-            using (var g = Graphics.FromImage(bmp))
-            {
-                g.SmoothingMode = SmoothingMode.AntiAlias;
-                g.Clear(Color.Transparent);
-                using (var pen = new Pen(Color.FromArgb(60, 60, 60), Math.Max(size / 12f, 1.5f)))
-                {
-                    var m = size / 6;
-                    var lineH = (size - 2 * m) / 4f;
-                    for (int i = 0; i < 4; i++)
-                    {
-                        var y = m + (int)(i * lineH + lineH / 2);
-                        g.DrawLine(pen, m, y, size - m, y);
-                    }
-                }
-                return BitmapToBitmapSource(bmp);
-            }
-        }
-
         public static BitmapSource CreateInfoIcon(int size)
         {
             using (var bmp = new Bitmap(size, size))
@@ -165,12 +144,12 @@ namespace RvtMcp.Plugin
         public static BitmapSource CreateReportsIcon(int size) => Views.ReportAssets.Bitmap(Views.ReportAssets.Report, size);
 
         // Pre-generated icons cached for Ribbon use
-        public static BitmapSource McpOn32 { get; } = CreateCircleIcon(32, Color.FromArgb(76, 175, 80));
-        public static BitmapSource McpOn16 { get; } = CreateCircleIcon(16, Color.FromArgb(76, 175, 80));
-        public static BitmapSource McpOff32 { get; } = CreateCircleIcon(32, Color.FromArgb(244, 67, 54));
-        public static BitmapSource McpOff16 { get; } = CreateCircleIcon(16, Color.FromArgb(244, 67, 54));
-        public static BitmapSource History32 { get; } = CreateHistoryIcon(32);
-        public static BitmapSource History16 { get; } = CreateHistoryIcon(16);
+        public static BitmapSource McpOn32 { get; } = Views.ReportAssets.Bitmap(Views.ReportAssets.MarkOn, 32);
+        public static BitmapSource McpOn16 { get; } = Views.ReportAssets.Bitmap(Views.ReportAssets.MarkOn, 16);
+        public static BitmapSource McpOff32 { get; } = Views.ReportAssets.Bitmap(Views.ReportAssets.MarkOff, 32);
+        public static BitmapSource McpOff16 { get; } = Views.ReportAssets.Bitmap(Views.ReportAssets.MarkOff, 16);
+        public static BitmapSource History32 { get; } = Views.ReportAssets.Bitmap(Views.ReportAssets.History, 32);
+        public static BitmapSource History16 { get; } = Views.ReportAssets.Bitmap(Views.ReportAssets.History, 16);
         public static BitmapSource Reports32 { get; } = CreateReportsIcon(32);
         public static BitmapSource Reports16 { get; } = CreateReportsIcon(16);
         public static BitmapSource Info32 { get; } = CreateInfoIcon(32);

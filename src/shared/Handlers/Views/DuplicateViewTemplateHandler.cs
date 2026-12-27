@@ -57,7 +57,7 @@ namespace RvtMcp.Plugin.Handlers
             int controlledCount = 0;
             int nonControlledCount = 0;
 
-            using (var tx = new Transaction(doc, "RvtMcp: duplicate view template"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: duplicate view template"))
             {
                 tx.Start();
                 try

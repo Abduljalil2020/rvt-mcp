@@ -79,7 +79,7 @@ namespace RvtMcp.Plugin.Handlers
                 });
             }
 
-            using (var tx = new Transaction(doc, "RvtMcp: rename type"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: rename type"))
             {
                 TransactionStatus status;
                 try

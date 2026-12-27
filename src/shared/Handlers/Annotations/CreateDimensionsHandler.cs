@@ -297,7 +297,7 @@ namespace RvtMcp.Plugin.Handlers
             }
 
             Dimension dimension = null;
-            using (var tx = new Transaction(doc, "RvtMcp: create dimensions"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: create dimensions"))
             {
                 tx.Start();
                 try

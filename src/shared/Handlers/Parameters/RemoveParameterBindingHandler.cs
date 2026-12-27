@@ -167,7 +167,7 @@ namespace RvtMcp.Plugin.Handlers
             }
             else
             {
-                using (var tx = new Transaction(doc, "RvtMcp: remove parameter binding"))
+                using (var tx = new Transaction(doc, "Abduljalil MCP: remove parameter binding"))
                 {
                     tx.Start();
 

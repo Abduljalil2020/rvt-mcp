@@ -121,7 +121,7 @@ namespace RvtMcp.Plugin.Handlers
 
             try
             {
-                ExportTransaction.Run(doc, "RvtMcp: export IFC", () => doc.Export(outputFolder, fileName, opts));
+                ExportTransaction.Run(doc, "Abduljalil MCP: export IFC", () => doc.Export(outputFolder, fileName, opts));
             }
             catch (Exception ex)
             {

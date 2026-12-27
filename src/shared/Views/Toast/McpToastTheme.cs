@@ -145,8 +145,8 @@ namespace RvtMcp.Plugin.Views.Toast
 
         private static ToastPalette CreateLight()
         {
-            var bim = Brush("#0C3F76");
-            var wright = Brush("#589039");
+            var bim = Brush("#12343B");
+            var wright = Brush("#C27C0E");
             // Pure vertical overhead rim lighting so top and bottom edges stay uniform across the full capsule
             // width (a diagonal gradient dimmed the horizontal waist and made the rounded ends look wider).
             var rim = Linear(new Point(0.5, 0), new Point(0.5, 1),
@@ -177,10 +177,10 @@ namespace RvtMcp.Plugin.Views.Toast
                 primary: Brush("#0F172A"),
                 success: Brush("#15803D"),
                 error: Brush("#DC2626"),
-                capture: Brush("#0284C7"),
+                capture: Brush("#0F8B88"),
                 dotSuccess: Brush("#16A34A"),
                 dotError: Brush("#DC2626"),
-                dotCapture: Brush("#0284C7"),
+                dotCapture: Brush("#0F8B88"),
                 dotReport: Brush("#7C3AED"),
                 activityBorder: Brush("#D8DEE8"),
                 activityCardBackground: Brush("#D8FFFFFF"),
@@ -236,18 +236,18 @@ namespace RvtMcp.Plugin.Views.Toast
             return new ToastPalette(
                 isDark: true,
                 background: Brush("#121622"),
-                text: Brush("#F8FAFC"),
+                text: Brush("#FBFAF6"),
                 textSecondary: Brush("#94A3B8"),
                 closeIcon: Brush("#94A3B8"),
                 closeHoverBackground: Brush("#24FFFFFF"),
                 closeHoverBorder: Brush("#2EFFFFFF"),
-                primary: Brush("#F8FAFC"),
+                primary: Brush("#FBFAF6"),
                 success: Brush("#4ADE80"),
                 error: Brush("#F87171"),
-                capture: Brush("#38BDF8"),
+                capture: Brush("#4FD1C5"),
                 dotSuccess: Brush("#4ADE80"),
                 dotError: Brush("#F87171"),
-                dotCapture: Brush("#38BDF8"),
+                dotCapture: Brush("#4FD1C5"),
                 dotReport: Brush("#A78BFA"),
                 activityBorder: Brush("#1EFFFFFF"),
                 activityCardBackground: Brush("#12FFFFFF"),

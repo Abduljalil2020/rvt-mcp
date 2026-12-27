@@ -174,7 +174,7 @@ namespace RvtMcp.Plugin.Handlers
             long? headerTextTypeId = null;
             long? titleTextTypeId = null;
 
-            using (var tx = new Transaction(doc, "RvtMcp: set schedule appearance"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: set schedule appearance"))
             {
                 tx.Start();
                 try

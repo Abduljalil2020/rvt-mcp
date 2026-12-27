@@ -49,7 +49,7 @@ namespace RvtMcp.Plugin.Views
                   VerticalAlignment='Center' Margin='0,0,8,0'/>
           </Border>
           <ControlTemplate.Triggers>
-            <Trigger Property='IsMouseOver' Value='True'><Setter TargetName='Chrome' Property='BorderBrush' Value='#007ACC'/></Trigger>
+            <Trigger Property='IsMouseOver' Value='True'><Setter TargetName='Chrome' Property='BorderBrush' Value='#0E7C7B'/></Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
       </ToggleButton.Template>
@@ -108,9 +108,9 @@ namespace RvtMcp.Plugin.Views
             var template = (ControlTemplate)style.Setters.OfType<Setter>().Single(s => s.Property == TemplateProperty).Value;
             var preview = new Trigger { Property = PreviewItem.IsPreviewedProperty, Value = true };
             preview.Setters.Add(new Setter(Border.BackgroundProperty,
-                new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xE5, 0xF2, 0xFF)), "Row"));
+                new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xE1, 0xF1, 0xEF)), "Row"));
             preview.Setters.Add(new Setter(Border.BorderBrushProperty,
-                new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x7A, 0xB7, 0xEA)), "Row"));
+                new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x7C, 0xC4, 0xBE)), "Row"));
             template.Triggers.Add(preview);
             return style;
         }

@@ -80,7 +80,7 @@ namespace RvtMcp.Plugin.Handlers
             if (problems.Count > 0)
                 return CommandResult.Fail("Nothing was changed. Fix or leave out these tags: " + string.Join("; ", problems) + ".");
 
-            using (var tx = new Transaction(doc, "RvtMcp: move tags"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: move tags"))
             {
                 tx.Start();
                 var current = moves[0].TagId;

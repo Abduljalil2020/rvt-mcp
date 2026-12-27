@@ -38,15 +38,20 @@ namespace RvtMcp.Plugin.Views
     xmlns=""http://schemas.microsoft.com/winfx/2006/xaml/presentation""
     xmlns:x=""http://schemas.microsoft.com/winfx/2006/xaml"">
     <Style TargetType=""{x:Type TabControl}"">
-        <Setter Property=""Background"" Value=""White""/>
+        <Setter Property=""Background"" Value=""#FFF6F4EF""/>
         <Setter Property=""BorderThickness"" Value=""0""/>
         <Setter Property=""Padding"" Value=""0""/>
         <Setter Property=""Template"">
             <Setter.Value>
                 <ControlTemplate TargetType=""{x:Type TabControl}"">
                     <DockPanel SnapsToDevicePixels=""True"" UseLayoutRounding=""True"">
-                        <Border DockPanel.Dock=""Top"" Background=""#FFF7F8FA"" BorderBrush=""#FFE0E0E0"" BorderThickness=""0,0,0,1"" SnapsToDevicePixels=""True"">
-                            <TabPanel IsItemsHost=""True"" Margin=""16,8,16,0"" Background=""Transparent""/>
+                        <Border DockPanel.Dock=""Top"" Background=""#FF12343B"" SnapsToDevicePixels=""True"">
+                            <DockPanel LastChildFill=""False"" Margin=""16,9,16,9"">
+                                <ContentPresenter DockPanel.Dock=""Left"" Content=""{TemplateBinding Tag}"" VerticalAlignment=""Center""/>
+                                <Border DockPanel.Dock=""Right"" Background=""#FF1D4850"" CornerRadius=""9"" Padding=""3"">
+                                    <StackPanel IsItemsHost=""True"" Orientation=""Horizontal""/>
+                                </Border>
+                            </DockPanel>
                         </Border>
                         <ContentPresenter ContentSource=""SelectedContent""/>
                     </DockPanel>
@@ -57,30 +62,25 @@ namespace RvtMcp.Plugin.Views
     <Style TargetType=""{x:Type TabItem}"">
         <Setter Property=""FontFamily"" Value=""Segoe UI""/>
         <Setter Property=""FontSize"" Value=""13""/>
-        <Setter Property=""Foreground"" Value=""#FF64748B""/>
+        <Setter Property=""Foreground"" Value=""#FFA9C2C5""/>
         <Setter Property=""Background"" Value=""Transparent""/>
-        <Setter Property=""Padding"" Value=""2,8""/>
+        <Setter Property=""Padding"" Value=""18,6""/>
         <Setter Property=""Margin"" Value=""0""/>
         <Setter Property=""FocusVisualStyle"" Value=""{x:Null}""/>
         <Setter Property=""Template"">
             <Setter.Value>
                 <ControlTemplate TargetType=""{x:Type TabItem}"">
-                    <Border Margin=""0,0,22,0"" Background=""Transparent"">
-                        <Border x:Name=""Head"" Background=""{TemplateBinding Background}""
-                                Padding=""{TemplateBinding Padding}""
-                                Margin=""0,0,0,-1""
-                                BorderThickness=""0,0,0,2"" BorderBrush=""Transparent"">
-                            <ContentPresenter ContentSource=""Header"" RecognizesAccessKey=""True"" HorizontalAlignment=""Center"" VerticalAlignment=""Center""/>
-                        </Border>
+                    <Border x:Name=""Head"" Background=""Transparent"" CornerRadius=""7"" Padding=""{TemplateBinding Padding}"" Cursor=""Hand"">
+                        <ContentPresenter ContentSource=""Header"" RecognizesAccessKey=""True"" HorizontalAlignment=""Center"" VerticalAlignment=""Center""/>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property=""IsMouseOver"" Value=""True"">
-                            <Setter Property=""Foreground"" Value=""#FF1E293B""/>
+                            <Setter Property=""Foreground"" Value=""#FFFFFFFF""/>
                         </Trigger>
                         <Trigger Property=""IsSelected"" Value=""True"">
-                            <Setter Property=""Foreground"" Value=""#FF007ACC""/>
+                            <Setter Property=""Foreground"" Value=""#FF12343B""/>
                             <Setter Property=""FontWeight"" Value=""SemiBold""/>
-                            <Setter TargetName=""Head"" Property=""BorderBrush"" Value=""#FF007ACC""/>
+                            <Setter TargetName=""Head"" Property=""Background"" Value=""#FFF2A93B""/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -89,6 +89,20 @@ namespace RvtMcp.Plugin.Views
     </Style>
 </ResourceDictionary>";
             return (ResourceDictionary)XamlReader.Parse(xaml);
+        }
+
+        /// <summary>Product mark and wordmark for the dark header band.</summary>
+        internal static UIElement Brand()
+        {
+            var name = new TextBlock { FontFamily = new FontFamily("Segoe UI"), FontSize = 15, FontWeight = FontWeights.SemiBold,
+                VerticalAlignment = VerticalAlignment.Center, FlowDirection = FlowDirection.LeftToRight, Margin = new Thickness(10, 0, 10, 0) };
+            name.Inlines.Add(new Run(BrandAssets.WordmarkLeft) { Foreground = Brushes.White });
+            name.Inlines.Add(new Run(BrandAssets.WordmarkRight) { Foreground = BimwrightStyles.Amber });
+            var brand = new StackPanel { Orientation = Orientation.Horizontal };
+            brand.Children.Add(new Border { Width = 32, Height = 32, CornerRadius = new CornerRadius(9), Background = BimwrightStyles.InkRaised,
+                Child = new Image { Source = ReportAssets.Mark, Width = 26, Height = 26, FlowDirection = FlowDirection.LeftToRight } });
+            brand.Children.Add(name);
+            return brand;
         }
 
         internal static ToolTip Tip(string text)

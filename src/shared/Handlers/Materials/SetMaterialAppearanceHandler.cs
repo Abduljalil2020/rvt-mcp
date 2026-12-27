@@ -199,7 +199,7 @@ namespace RvtMcp.Plugin.Handlers
 
             var changed = new Dictionary<string, string>();
 
-            using (var tx = new Transaction(doc, "RvtMcp: set material appearance"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: set material appearance"))
             {
                 tx.Start();
                 try

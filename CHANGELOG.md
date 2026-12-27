@@ -36,6 +36,8 @@ Install only the [latest GitHub Release](https://github.com/bimwright/rvt-mcp/re
 
 - This fork is **Abduljalil MCP**. It installs beside the original `rvt-mcp` without touching it: its own add-in IDs, `AbduljalilMcp` add-in folder, `%LOCALAPPDATA%\Abduljalil\abduljalil-mcp` data folder, `abduljalil-mcp` server name and `ABDULJALIL_*` environment variables. Licence and original copyright are kept in `LICENSE` and `NOTICE`.
 - Arabic interface, right to left, and the default language. The other 15 languages remain; `"auto"` follows Revit.
+- New look and arrangement for the add-in: petrol, amber and warm paper colours with a new icon set; one large On/Off button with Reports, History and Settings as labelled rows and Toast in the slide-out; Settings with a side navigation; History with a brand header and the run result before the inputs; Reports with the open report first and the list on the other side.
+- The CI installer artifacts, Revit's Undo entries and default schedule names now say **Abduljalil MCP**.
 - `revit_save_document(save_as_path)` now also does Save As for a saved local project. Existing files are never overwritten; families, workshared and cloud models are still refused.
 - New `revit_duplicate_view`, `revit_move_tags`, `revit_move_viewport` and `revit_set_grid_bubble_elbow`.
 - `revit_create_callout_view` uses the parent view's own type by default and reads plan coordinates as model X/Y. Before, it picked the first detail, section or plan type in the project, which Revit refused for some plans.

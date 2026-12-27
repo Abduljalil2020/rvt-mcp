@@ -410,7 +410,7 @@ begin
   if CurPageID <> wpFinished then
     exit;
   { "Installed" is all Setup can vouch for; the steps below are what is left. }
-  WizardForm.FinishedHeadingLabel.Caption := 'abduljalil-mcp {#Version} is installed';
+  WizardForm.FinishedHeadingLabel.Caption := '{#Product} {#Version} is installed';
   Text := '';
   for I := 0 to FactCount('clients') - 1 do
     if Fact('clients', 'action' + IntToStr(I)) = 'failed' then

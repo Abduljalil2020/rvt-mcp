@@ -28,7 +28,7 @@ namespace RvtMcp.Plugin.Handlers
             if (view == null) return CommandResult.Fail("Could not resolve view.");
             if (view.IsTemplate) return CommandResult.Fail("Cannot modify a view template.");
 
-            using (var tx = new Transaction(doc, "RvtMcp: Set view scale"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: Set view scale"))
             {
                 tx.Start();
                 try

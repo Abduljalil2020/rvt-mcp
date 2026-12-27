@@ -156,7 +156,7 @@ namespace RvtMcp.Plugin.Handlers
 
             var overridesSet = new List<string>();
 
-            using (var tx = new Transaction(doc, "RvtMcp: set filter overrides"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: set filter overrides"))
             {
                 tx.Start();
                 try

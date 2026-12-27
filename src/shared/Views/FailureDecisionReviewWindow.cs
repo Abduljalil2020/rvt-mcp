@@ -13,7 +13,7 @@ namespace RvtMcp.Plugin.Views
     /// </summary>
     internal sealed class FailureDecisionReviewWindow : Window
     {
-        private static readonly Brush Text = Brush("#1E293B"), Secondary = Brush("#64748B"), Line = Brush("#E2E8F0"),
+        private static readonly Brush Text = Brush("#1E293B"), Secondary = Brush("#64748B"), Line = Brush("#E5E0D5"),
             Page = Brush("#F5F7FA"), Card = Brushes.White, WarningBack = Brush("#FFF7E6"), WarningLine = Brush("#F0B44C"), WarningText = Brush("#7A4B00");
 
         internal FailureDecisionReviewWindow(Window owner, string action, string warning, string constraintsHeading, string constraints, string details, string reason)

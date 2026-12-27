@@ -6,7 +6,7 @@ namespace RvtMcp.Plugin.Views.Toast
 {
     /// <summary>
     /// Vertical subset of abduljalil-mcp BimwrightStyles: 8 DIP overlay track, rounded
-    /// #CBD5E1 thumb, #AEB8C5 hover / #94A3B8 drag, resting opacity 0.22, no arrows.
+    /// #CFC8B9 thumb, #AEB8C5 hover / #94A3B8 drag, resting opacity 0.22, no arrows.
     /// Keep this self-contained; public gateways do not build against each other.
     /// </summary>
     internal static class ToastScrollBarStyles
@@ -29,7 +29,7 @@ namespace RvtMcp.Plugin.Views.Toast
     </Setter.Value></Setter>
   </Style>
   <Style x:Key='ToastScrollThumb' TargetType='{x:Type Thumb}'>
-    <Setter Property='Background' Value='#CBD5E1'/>
+    <Setter Property='Background' Value='#CFC8B9'/>
     <Setter Property='Focusable' Value='False'/>
     <Setter Property='Template'><Setter.Value>
       <ControlTemplate TargetType='{x:Type Thumb}'>

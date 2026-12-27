@@ -146,7 +146,7 @@ namespace RvtMcp.Plugin.Handlers
             if (level == null)
                 return CommandResult.Fail("No level found in the project.");
 
-            using (var tx = new Transaction(doc, "RvtMcp: create lighting fixture"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: create lighting fixture"))
             {
                 tx.Start();
                 try

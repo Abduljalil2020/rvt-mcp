@@ -116,7 +116,7 @@ namespace RvtMcp.Plugin.Handlers
                 connectors[i] = connector;
             }
 
-            using (var tx = new Transaction(doc, "RvtMcp: create MEP fitting"))
+            using (var tx = new Transaction(doc, "Abduljalil MCP: create MEP fitting"))
             {
                 tx.Start();
                 try
