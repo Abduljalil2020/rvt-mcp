@@ -40,7 +40,7 @@ namespace RvtMcp.Plugin.Documents
         {
             _path = Path.GetFullPath(path ?? DefaultPath);
             using (var sha = SHA256.Create())
-                _mutexName = "Local\\RvtMcp.BackupLimits." + BitConverter.ToString(
+                _mutexName = "Local\\AbduljalilMcp.BackupLimits." + BitConverter.ToString(
                     sha.ComputeHash(Encoding.UTF8.GetBytes(_path.ToUpperInvariant()))).Replace("-", "");
         }
 

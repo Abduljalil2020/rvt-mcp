@@ -98,16 +98,21 @@ public sealed class ToggleMcpCommandTests : IDisposable
     [Theory]
     [InlineData(true, 0, true)]
     [InlineData(false, 0, false)]
-    [InlineData(true, 1, false)]
+    [InlineData(null, 0, true)]
+    [InlineData(null, 1, false)]
+    [InlineData(true, 1, true)]
     [InlineData(false, 1, false)]
-    public void Actual_startup_block_prioritizes_coexistence_without_overwriting_preference(bool preference, int otherMcpCount, bool expectedStart)
+    public void Actual_startup_block_waits_beside_another_MCP_until_the_user_turned_it_on(bool? preference, int otherMcpCount, bool expectedStart)
     {
-        Assert.True(RvtMcpConfig.TrySaveAutoStartTransport(preference, out var error, _path), error);
+        if (preference.HasValue)
+            Assert.True(RvtMcpConfig.TrySaveAutoStartTransport(preference.Value, out var error, _path), error);
+        else
+            File.WriteAllText(_path, "{}");
         var before = File.ReadAllBytes(_path);
         var startup = Probe.Value.DeclaringType!.Assembly.GetType("McpStartupProbe")!.GetMethod("Run")!;
-        var result = JObject.Parse((string)startup.Invoke(null, new object[] { preference, otherMcpCount })!);
+        var result = JObject.Parse((string)startup.Invoke(null, new object?[] { preference, otherMcpCount })!);
         Assert.Equal(expectedStart, result.Value<bool>("started"));
-        Assert.Equal(preference, result.Value<bool>("preference"));
+        Assert.Equal(preference, result.Value<bool?>("preference"));
         Assert.Equal(before, File.ReadAllBytes(_path));
     }
 
@@ -135,7 +140,7 @@ public sealed class ToggleMcpCommandTests : IDisposable
 using System;
 using RvtMcp.Plugin;
 public static class McpStartupProbe {
- public static string Run(bool preference, int otherMcpCount) {
+ public static string Run(bool? preference, int otherMcpCount) {
   var Config = new RvtMcpConfig { AutoStartTransport = preference };
   McpAddinDiscovery.OtherCount = otherMcpCount;
   var started = false;
@@ -191,6 +196,7 @@ namespace RvtMcp.Plugin.Localization { public static class L {
   foreach (var arg in args) if (arg.Name == "count") return "MCP count=" + arg.Value;
   return "Preference could not be saved; this session is still using the new state.";
  }
+ public static string NativeDialog(string text) => text;
 } }
 namespace RvtMcp.Plugin {
  public static class AuthToken { public static string RevitVersion = "2027"; }

@@ -58,7 +58,7 @@ namespace RvtMcp.Failures
             catch (UnauthorizedAccessException) { return null; }
         }
 
-        private static string Name(string target) => @"Local\RvtMcp.DialogContext." + target;
+        private static string Name(string target) => @"Local\AbduljalilMcp.DialogContext." + target;
 
         public void Dispose() { _view.Dispose(); _map.Dispose(); }
     }

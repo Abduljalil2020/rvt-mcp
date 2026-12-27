@@ -17,7 +17,7 @@
   "ribbon.toggle.tooltip.running": "خادم MCP يعمل على {connectionInfo}\nالبرنامج المتصل: {client}\nآخر أمر: {lastCmd}\nاضغط للإيقاف",
   "ribbon.toggle.tooltip.stopped": "خادم MCP متوقف\nاضغط للتشغيل",
   "mcp.coexistence.title": "أكثر من إضافة MCP",
-  "mcp.coexistence.notice": "عدد إضافات MCP الأخرى المثبتة في Revit: {count:n}. اطلب من المساعد استخدام اسم MCP الصحيح لتجنب الأخطاء.",
+  "mcp.coexistence.notice": "عدد إضافات MCP المثبتة في Revit: {count:n}. اطلب من المساعد استخدام اسم MCP الصحيح لتجنب الأخطاء.",
   "ribbon.toggle.client.connected": "متصل",
   "ribbon.toggle.client.waiting": "في الانتظار",
   "ribbon.toggle.lastCmd.none": "لا يوجد",

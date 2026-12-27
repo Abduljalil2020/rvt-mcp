@@ -27,8 +27,8 @@ namespace RvtMcp.Plugin.Commands
 
             var td = new TaskDialog(Localization.L.T("dialog.connectionInfo.title"))
             {
-                MainInstruction = Localization.L.T("dialog.connectionInfo.copied"),
-                MainContent = $"{info}\n" + Localization.L.T("dialog.connectionInfo.discoveryFile", ("path", discoveryFile))
+                MainInstruction = Localization.L.NativeDialog(Localization.L.T("dialog.connectionInfo.copied")),
+                MainContent = Localization.L.NativeDialog($"{info}\n" + Localization.L.T("dialog.connectionInfo.discoveryFile", ("path", discoveryFile)))
             };
             td.Show();
 

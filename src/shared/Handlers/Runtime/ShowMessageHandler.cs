@@ -48,7 +48,7 @@ namespace RvtMcp.Plugin.Handlers
                 return CommandResult.Fail("max_echo_chars must be between 1 and the hard maximum of 4096.");
 
             Failures.FailureControl.OwnDialogPending = true;
-            try { TaskDialog.Show(title, displayMessage); }
+            try { TaskDialog.Show(title, Localization.L.NativeDialog(displayMessage)); }
             finally { Failures.FailureControl.OwnDialogPending = false; }
             var echoedMessage = echoMessage
                 ? wireMessage.Substring(0, Math.Min(wireMessage.Length, maxEchoChars))

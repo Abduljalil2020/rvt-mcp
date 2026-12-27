@@ -39,7 +39,7 @@ namespace RvtMcp.Plugin
             string key;
             using (var hash = SHA256.Create())
                 key = BitConverter.ToString(hash.ComputeHash(Encoding.UTF8.GetBytes(Path.GetFullPath(current).ToUpperInvariant()))).Replace("-", "");
-            using (var gate = new Mutex(false, @"Local\RvtMcp.Migration." + key))
+            using (var gate = new Mutex(false, @"Local\AbduljalilMcp.Migration." + key))
             {
                 bool acquired = false;
                 try

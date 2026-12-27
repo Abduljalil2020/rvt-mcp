@@ -20,6 +20,13 @@ namespace RvtMcp.Tests
             null);
 
         [Fact]
+        public void Native_dialog_text_embeds_only_the_lines_that_hold_Arabic()
+        {
+            Assert.Equal("Pipe: 1\n\u202Bملف (2).\u200F\u202C", L.NativeDialog("Pipe: 1\nملف (2)."));
+            Assert.Equal("Plain (1)", L.NativeDialog("Plain (1)"));
+        }
+
+        [Fact]
         public void T_BeforeInit_ReturnsKey()
         {
             Assert.Equal("some.key", L.T("some.key"));

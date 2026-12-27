@@ -140,7 +140,7 @@ namespace RvtMcp.Tests
             var source = File.ReadAllText(Path.Combine(GetRepoRoot(),
                 "src", "shared", "Handlers", "Runtime", "ShowMessageHandler.cs"));
 
-            Assert.Contains("TaskDialog.Show(title, displayMessage)", source);
+            Assert.Contains("TaskDialog.Show(title, Localization.L.NativeDialog(displayMessage))", source);
             Assert.Contains("message_char_count = wireMessage.Length", source);
         }
 

@@ -712,15 +712,15 @@ namespace RvtMcp.Tests
 
             if (Path.DirectorySeparatorChar == '\\')
             {
-                Assert.StartsWith(@"Local\RvtMcp.Discovery.", discoveryName, StringComparison.Ordinal);
-                Assert.StartsWith(@"Local\RvtMcp.Log.", logMutexName, StringComparison.Ordinal);
+                Assert.StartsWith(@"Local\AbduljalilMcp.Discovery.", discoveryName, StringComparison.Ordinal);
+                Assert.StartsWith(@"Local\AbduljalilMcp.Log.", logMutexName, StringComparison.Ordinal);
                 Assert.Equal(discoveryName, DiscoveryCoordination.Name(tempDir.ToUpperInvariant(), "2027"));
                 Assert.Equal(logMutexName, BoundedLogFile.MutexName(logPath.ToUpperInvariant()));
             }
             else
             {
-                Assert.StartsWith("RvtMcp.Discovery.", discoveryName, StringComparison.Ordinal);
-                Assert.StartsWith("RvtMcp.Log.", logMutexName, StringComparison.Ordinal);
+                Assert.StartsWith("AbduljalilMcp.Discovery.", discoveryName, StringComparison.Ordinal);
+                Assert.StartsWith("AbduljalilMcp.Log.", logMutexName, StringComparison.Ordinal);
             }
 
             var discoveryRan = false;

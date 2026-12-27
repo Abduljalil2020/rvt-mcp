@@ -72,7 +72,7 @@ namespace RvtMcp.Plugin.Documents
         {
             string name;
             using (var sha = SHA256.Create())
-                name = "Local\\RvtMcp.CheckpointIndex." + BitConverter.ToString(
+                name = "Local\\AbduljalilMcp.CheckpointIndex." + BitConverter.ToString(
                     sha.ComputeHash(Encoding.UTF8.GetBytes(path.ToUpperInvariant()))).Replace("-", "");
             using (var mutex = new Mutex(false, name))
             {

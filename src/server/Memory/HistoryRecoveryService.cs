@@ -14,13 +14,13 @@ namespace RvtMcp.Server.Memory
         public HistoryCallLease(string callId)
         {
             if (!ChangeHistoryTransfer.IsId(callId)) throw new ArgumentException("Invalid history call identifier.");
-            _handle = new EventWaitHandle(false, EventResetMode.ManualReset, @"Local\RvtMcp.History." + callId);
+            _handle = new EventWaitHandle(false, EventResetMode.ManualReset, @"Local\AbduljalilMcp.History." + callId);
         }
         public static bool IsActive(string callId)
         {
             if (!ChangeHistoryTransfer.IsId(callId)) return false;
             if (!OperatingSystem.IsWindows()) return false;
-            if (!EventWaitHandle.TryOpenExisting(@"Local\RvtMcp.History." + callId, out var handle)) return false;
+            if (!EventWaitHandle.TryOpenExisting(@"Local\AbduljalilMcp.History." + callId, out var handle)) return false;
             handle.Dispose(); return true;
         }
         public void Dispose() => _handle.Dispose();

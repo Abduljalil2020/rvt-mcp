@@ -6,6 +6,6 @@
     <FullClassName>RvtMcp.Plugin.App</FullClassName>
     <AddInId>{c313809f-be94-4dff-aeea-8cb51798a1c4}</AddInId>
     <VendorId>abduljalil</VendorId>
-    <VendorDescription>Revit MCP Gateway</VendorDescription>
+    <VendorDescription>Abduljalil MCP</VendorDescription>
   </AddIn>
 </RevitAddIns>
