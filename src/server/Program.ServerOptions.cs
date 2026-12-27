@@ -22,7 +22,7 @@ namespace RvtMcp.Server
             opts.ServerInfo = new ModelContextProtocol.Protocol.Implementation
             {
                 Name = "abduljalil-mcp",
-                Title = "Revit MCP",
+                Title = "Abduljalil MCP",
                 Version = ServerInformationalVersion,
                 Description = "Model Context Protocol gateway for Autodesk Revit 2022-2027",
                 WebsiteUrl = "https://github.com/abduljalil2020/rvt-mcp"
