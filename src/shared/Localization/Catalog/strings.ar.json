@@ -21,7 +21,7 @@
   "ribbon.toggle.client.connected": "متصل",
   "ribbon.toggle.client.waiting": "في الانتظار",
   "ribbon.toggle.lastCmd.none": "لا يوجد",
-  "ribbon.history.text": "السجل ({count:n})",
+  "ribbon.history.text": "السجل ({count:n})\u200f",
   "ribbon.history.tooltip": "عرض سجل أوامر MCP",
   "ribbon.toast.text": "الإشعارات",
   "ribbon.toast.tooltip.enabled": "إشعارات نشاط MCP مفعّلة\nتظهر إشعارات عند تشغيل أدوات الذكاء الاصطناعي\nاضغط للإيقاف",
