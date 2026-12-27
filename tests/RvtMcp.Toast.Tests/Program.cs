@@ -185,7 +185,7 @@ internal static class Program
                 var miniPill = (Border)typeof(McpToastWindow).GetField("_miniPill", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(window);
                 var miniStatusPill = (Border)typeof(McpToastWindow).GetField("_miniStatusPill", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(window);
                 var counterRow = (Viewbox)typeof(McpToastWindow).GetField("_counterRow", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(window);
-                if (PlainText(titleBlock) != "abduljalil-mcp · PID " + processId)
+                if (PlainText(titleBlock) != "Abduljalil MCP · PID " + processId)
                     throw new Exception("The activity card must name the product and owning process PID in its title: " + PlainText(titleBlock));
                 if (toolBlock.Text != "List Rooms")
                     throw new Exception("The primary line must name the latest tool.");
@@ -304,7 +304,7 @@ internal static class Program
     private static void CheckBrandingFollowsPreference()
     {
         string expectedTitle;
-        using (var process = System.Diagnostics.Process.GetCurrentProcess()) expectedTitle = "abduljalil-mcp · PID " + process.Id;
+        using (var process = System.Diagnostics.Process.GetCurrentProcess()) expectedTitle = "Abduljalil MCP · PID " + process.Id;
         var show = false;
         var aggregator = new ActivityAggregator();
         var manager = new McpToastManager(Dispatcher.CurrentDispatcher, aggregator, showBranding: () => show);
@@ -356,7 +356,7 @@ internal static class Program
         var plain = new McpToastWindow(snapshot, null, null, null, null, null);
         try
         {
-            if (TitleText(plain) != "abduljalil-mcp" + pidSuffix)
+            if (TitleText(plain) != "Abduljalil MCP" + pidSuffix)
                 throw new Exception("A card without instance metadata must still name its owning process PID.");
         }
         finally { plain.CloseImmediate(); }

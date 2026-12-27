@@ -1085,7 +1085,7 @@ function Set-McpConfigEntry {
     # Repoint entries whose command is under the old %LOCALAPPDATA%\AbduljalilMcp root
     # (any server folder, including its own current\) or at a versioned copy
     # under the new %LOCALAPPDATA%\Abduljalil\abduljalil-mcp root (never its current\).
-    $legacyRx = '(?i)(?<=")(?:[^"]*?rvtmcp(?:\\{2}|\\)+rvt(?:\\{2}|\\)+server(?:\\{2}|\\)+[^"\\]+(?:\\{2}|\\)+abduljalil-mcp\.exe|[^"]*?abduljalil-mcp(?:\\{2}|\\)+server(?:\\{2}|\\)+(?!current(?:\\{2}|\\)+)[^"\\]+(?:\\{2}|\\)+abduljalil-mcp\.exe)(?=")'
+    $legacyRx = '(?i)(?<=")(?:[^"]*?abduljalilmcp(?:\\{2}|\\)+rvt(?:\\{2}|\\)+server(?:\\{2}|\\)+[^"\\]+(?:\\{2}|\\)+abduljalil-mcp\.exe|[^"]*?abduljalil-mcp(?:\\{2}|\\)+server(?:\\{2}|\\)+(?!current(?:\\{2}|\\)+)[^"\\]+(?:\\{2}|\\)+abduljalil-mcp\.exe)(?=")'
 
     if (-not (Test-Path -LiteralPath $full)) {
         if ($Remove) { return 'absent' }
@@ -1246,7 +1246,7 @@ function Set-CodexConfigCommand {
     $value = $commands[0].Groups['value']
     $command = try { if ($value.Value.StartsWith('"')) { $value.Value | ConvertFrom-Json } else { $value.Value.Substring(1, $value.Value.Length - 2) } } catch { return 'custom' }
     if (Test-SamePath $command $Exe) { return 'already' }
-    if ($command -notmatch '(?i)(?:[\\/]RvtMcp[\\/]rvt|[\\/]Abduljalil[\\/]abduljalil-mcp)[\\/]server[\\/][^\\/]+[\\/]abduljalil-mcp\.exe$') { return 'custom' }
+    if ($command -notmatch '(?i)(?:[\\/]AbduljalilMcp[\\/]rvt|[\\/]Abduljalil[\\/]abduljalil-mcp)[\\/]server[\\/][^\\/]+[\\/]abduljalil-mcp\.exe$') { return 'custom' }
     if (-not $PSCmdlet.ShouldProcess($Path, 'Repoint only the Codex abduljalil-mcp command; keep args/env/other tables')) { return 'previewed' }
     $offset = $table.Groups['body'].Index + $value.Index
     Save-ClientConfigText $Path ($text.Remove($offset, $value.Length).Insert($offset, ($Exe | ConvertTo-Json -Compress))) $text

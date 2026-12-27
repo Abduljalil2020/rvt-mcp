@@ -146,7 +146,7 @@ internal static class RecentActivityVisualTests
             if (Program.PlainText(title) != "abduljalil-mcp 2027 · Codex · PID " + processId)
                 throw new Exception("An update from another agent must rename the title.");
             window.SetIdentityTitle(null);
-            if (Program.PlainText(title) != "abduljalil-mcp · PID " + processId)
+            if (Program.PlainText(title) != "Abduljalil MCP · PID " + processId)
                 throw new Exception("No identity must fall back to the product name.");
 
             cursor = new Point(90, 90); Raise(window, Mouse.MouseLeaveEvent);

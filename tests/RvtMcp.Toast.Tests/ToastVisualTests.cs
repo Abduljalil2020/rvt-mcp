@@ -512,7 +512,7 @@ internal static class ToastVisualTests
     private static void CheckHiddenBrand()
     {
         string expectedTitle;
-        using (var process = System.Diagnostics.Process.GetCurrentProcess()) expectedTitle = "abduljalil-mcp · PID " + process.Id;
+        using (var process = System.Diagnostics.Process.GetCurrentProcess()) expectedTitle = "Abduljalil MCP · PID " + process.Id;
         var cursor = new Point(10, 10);
         var window = new McpToastWindow(
             new ActivitySnapshot(1, false, 9, 0, 0, "List Rooms", "Done", true, false),
@@ -1356,7 +1356,7 @@ internal static class ToastVisualTests
         if (McpToastWindow.ExtractHostIdentity("abduljalil-mcp 2027 · Claude") != "abduljalil-mcp 2027"
             || McpToastWindow.ExtractHostIdentity("abduljalil-mcp 2024 · Codex · PID 4242") != "abduljalil-mcp 2024"
             || McpToastWindow.ExtractHostIdentity("abduljalil-mcp 2022") != "abduljalil-mcp 2022"
-            || McpToastWindow.ExtractHostIdentity("") != "abduljalil-mcp")
+            || McpToastWindow.ExtractHostIdentity("") != "Abduljalil MCP")
             throw new Exception("ExtractHostIdentity must keep only '<product> <year>' without agent or PID.");
 
         var previousHold = McpToastWindow.HostIntroHoldForTests;

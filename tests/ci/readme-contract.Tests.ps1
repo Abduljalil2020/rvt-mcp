@@ -27,7 +27,7 @@ function New-ValidFixture([string]$Root) {
         requiredHeadings = @('Overview', 'Capabilities', 'Showcase', 'Quick Start', 'Architecture', 'Supported Versions', 'Tools', 'Safety and Permissions', 'Documentation', 'The abduljalil Family', 'License')
         optionalHeadings = @('Showcase')
         requiredLanguages = @('README.md', 'README.vi.md', 'README.zh-CN.md', 'README.ja.md')
-        familyRepos = @('abduljalil-mcp', 'dwg-mcp', 'nwd-mcp', 'ipt-mcp', 'bim-wiki')
+        familyRepos = @('rvt-mcp', 'dwg-mcp', 'nwd-mcp', 'ipt-mcp', 'bim-wiki')
         expectedTotalTools = 2
         expectedDefaultTools = 2
         expectedReadOnlyAllTools = 1
@@ -117,10 +117,10 @@ See [docs/install.md](docs/install.md).
 ## The abduljalil Family
 
 - [abduljalil-mcp](https://github.com/abduljalil2020/rvt-mcp)
-- [dwg-mcp](https://github.com/bimwright/dwg-mcp)
-- [nwd-mcp](https://github.com/bimwright/nwd-mcp)
-- [ipt-mcp](https://github.com/bimwright/ipt-mcp)
-- [bim-wiki](https://github.com/bimwright/bim-wiki)
+- [dwg-mcp](https://github.com/abduljalil2020/dwg-mcp)
+- [nwd-mcp](https://github.com/abduljalil2020/nwd-mcp)
+- [ipt-mcp](https://github.com/abduljalil2020/ipt-mcp)
+- [bim-wiki](https://github.com/abduljalil2020/bim-wiki)
 
 ## License
 
@@ -211,7 +211,7 @@ Assert-RuleFails 'i18n-heading-mismatch' 'DOC-I18N-01' { param($d)
 }
 Assert-RuleFails 'missing-family-repo' 'DOC-FAM-01' { param($d)
     $p = Join-Path $d 'README.md'
-    (Get-Content -LiteralPath $p -Raw) -replace 'https://github.com/bimwright/bim-wiki', 'https://example.com' | Set-Content -LiteralPath $p -Encoding UTF8
+    (Get-Content -LiteralPath $p -Raw) -replace 'https://github.com/abduljalil2020/bim-wiki', 'https://example.com' | Set-Content -LiteralPath $p -Encoding UTF8
 }
 Assert-RuleFails 'tool-count-mismatch' 'DOC-TOOL-01' { param($d)
     Add-Content -LiteralPath (Join-Path $d 'src/server/Tools.cs') -Value "`npublic class Extra { [McpServerTool(Name = `"revit_three`", ReadOnly = false)] public void C(){} }"
